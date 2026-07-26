@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: "jp-pr-calculator: Japan permanent-residency new-criteria simulator (unofficial)"
+message: "If you use this tool or its parameter set, please cite it using these metadata."
+type: software
+authors:
+  - family-names: Yip
+    given-names: "Kam Lung Sam"
+    alias: "Sam Yip"
+    website: "https://www.samyip.net"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # add if available — strengthens citability
+version: 1.0.0
+date-released: 2026-07-26
+license: MIT
+license-url: "https://github.com/samyipstt/jp-pr-calculator/blob/main/LICENSE"
+repository-code: "https://github.com/samyipstt/jp-pr-calculator"
+url: "https://www.samyip.net/jp-pr-calculator/"
+abstract: >-
+  A single-file, dependency-free, trilingual (Japanese / Traditional Chinese / English) calculator
+  modelling the REPORTED 2026 tightening of Japan's permanent-residency (永住許可) criteria as
+  described by the Yomiuri Shimbun (25 July 2026), Asahi Shimbun (24 July 2026) and Kyodo News. It
+  evaluates two gates — an income gate against the average Japanese household income (default
+  benchmark: 国民生活基礎調査 全世帯平均所得, ¥5,752,000 for 2024) and a pension gate against the
+  projected entitlement of a 30-year Employees' Pension enrollee at that income — and converts any
+  pension shortfall into an indicative asset requirement. No official guideline text had been
+  published at the time of release; the pension projection model, the two basic-pension readings
+  (P1/P2) and the shortfall-to-assets conversion are the author's constructions and are flagged as
+  such in the interface. Government figures are cited individually with verbatim source quotations
+  retained in Japanese.
+keywords:
+  - Japan
+  - permanent residency
+  - 永住許可
+  - immigration policy
+  - pension
+  - Hong Kong diaspora
+  - calculator
