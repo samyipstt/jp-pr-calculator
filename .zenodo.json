@@ -1,0 +1,38 @@
+{
+  "title": "jp-pr-calculator: Japan permanent-residency new-criteria simulator (unofficial)",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "publication_date": "2026-07-29",
+  "language": "jpn",
+  "access_right": "open",
+  "license": "mit",
+  "description": "<p><strong>This release models a REPORTED DRAFT, not enacted law.</strong> At the time of release the Immigration Services Agency had published no official guideline text; a revision was reported for 1 October 2026. Cite the concept DOI, which always resolves to the newest version, unless you specifically mean this draft-stage snapshot.</p><p>A single-file, dependency-free, trilingual (Japanese / Traditional Chinese / English) calculator modelling the tightening of Japan's permanent-residency (永住許可) criteria as reported by the Yomiuri Shimbun (25 July 2026), Asahi Shimbun (24 July 2026) and Kyodo News.</p><p>It evaluates two gates. <strong>Income</strong>: the applicant's annual income against the average Japanese household, defaulting to the all-household average income of the Comprehensive Survey of Living Conditions (国民生活基礎調査), ¥5,752,000 for 2024, with alternative statistics selectable because the government has not stated which one applies. <strong>Pension</strong>: the applicant's projected entitlement against that of a 30-year Employees' Pension enrollee at the same income, converting any shortfall into an indicative financial-asset requirement.</p><p>The arithmetic is deterministic and is mirrored by an independent Python generator (<code>scripts/generate_fastview.py</code>), so the reference tables and the interactive result cannot diverge. Every displayed figure resolves to a parameter in <code>params/params.json</code> carrying its publisher, URL and, where applicable, a verbatim Japanese quotation; quotations are never translated, since a translated quotation is no longer the evidence.</p><p><strong>Author's constructions, flagged as such in the interface and not official method:</strong> the pension projection model; the two readings of the benchmark's basic-pension component (P1 counting 360/480 months, P2 assuming the full amount); and the conversion of an annual pension shortfall into a required asset holding (default 25 years), for which the reporting gives no rule.</p><p>Dual-licensed: MIT for the code, CC BY 4.0 for the compiled parameter set and prose (see <code>LICENSE</code> and <code>LICENSE-CONTENT.md</code>). Embedded typefaces (Manrope, Fira Code) are third-party works under the SIL Open Font License 1.1. Live deployment: https://www.samyip.net/jp-pr-calculator/ (that copy additionally carries the author's site-analytics tag; this release is built without it).</p>",
+  "notes": "Policy status at time of deposit: REPORTED DRAFT ONLY. Sources are press reporting of an unpublished revision to the guideline on permanent-residency permission. The guideline in force at deposit (revised 24 February 2026) contains no numeric income or pension threshold. The Yomiuri and Asahi accounts of the effective timing differ; that discrepancy is real and is reproduced verbatim in the tool rather than reconciled. A version reflecting the official text is planned once it is published.",
+  "creators": [
+    {
+      "name": "Yip, Kam-lung Sam",
+      "orcid": "0009-0006-3813-636X",
+      "affiliation": "Center for Asian Studies, Kanagawa University; College of Law and Politics, Rikkyo University"
+    }
+  ],
+  "keywords": [
+    "Japan",
+    "permanent residency",
+    "immigration policy",
+    "public pension",
+    "Employees' Pension Insurance",
+    "migration",
+    "Hong Kong diaspora",
+    "policy simulation",
+    "research software",
+    "reproducible research"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://www.samyip.net/jp-pr-calculator/",
+      "relation": "isVariantFormOf",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

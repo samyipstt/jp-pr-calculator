@@ -1,0 +1,241 @@
+{
+  "generated_from": "scripts/generate_fastview.py",
+  "H_used": 5752000,
+  "benchmark_P1": 1581273,
+  "benchmark_P2": 1793097,
+  "table_a": [
+    {
+      "years": 10,
+      "P1": {
+        "x_min": null,
+        "feasible": false,
+        "shortfall_at_H": 1054182,
+        "assets_at_H": 26354556
+      },
+      "P2": {
+        "x_min": null,
+        "feasible": false,
+        "shortfall_at_H": 1266006,
+        "assets_at_H": 31650156
+      }
+    },
+    {
+      "years": 15,
+      "P1": {
+        "x_min": null,
+        "feasible": false,
+        "shortfall_at_H": 790637,
+        "assets_at_H": 19765917
+      },
+      "P2": {
+        "x_min": null,
+        "feasible": false,
+        "shortfall_at_H": 1002461,
+        "assets_at_H": 25061517
+      }
+    },
+    {
+      "years": 20,
+      "P1": {
+        "x_min": 10560348,
+        "feasible": true,
+        "shortfall_at_H": 527091,
+        "assets_at_H": 13177278
+      },
+      "P2": {
+        "x_min": null,
+        "feasible": false,
+        "shortfall_at_H": 738915,
+        "assets_at_H": 18472878
+      }
+    },
+    {
+      "years": 25,
+      "P1": {
+        "x_min": 7675339,
+        "feasible": true,
+        "shortfall_at_H": 263546,
+        "assets_at_H": 6588639
+      },
+      "P2": {
+        "x_min": 9221218,
+        "feasible": true,
+        "shortfall_at_H": 475370,
+        "assets_at_H": 11884239
+      }
+    },
+    {
+      "years": 30,
+      "P1": {
+        "x_min": 5752000,
+        "feasible": true,
+        "shortfall_at_H": 0,
+        "assets_at_H": 0
+      },
+      "P2": {
+        "x_min": 7040232,
+        "feasible": true,
+        "shortfall_at_H": 211824,
+        "assets_at_H": 5295600
+      }
+    },
+    {
+      "years": 35,
+      "P1": {
+        "x_min": 5752000,
+        "feasible": true,
+        "shortfall_at_H": 0,
+        "assets_at_H": 0
+      },
+      "P2": {
+        "x_min": 5752000,
+        "feasible": true,
+        "shortfall_at_H": 0,
+        "assets_at_H": 0
+      }
+    },
+    {
+      "years": 40,
+      "P1": {
+        "x_min": 5752000,
+        "feasible": true,
+        "shortfall_at_H": 0,
+        "assets_at_H": 0
+      },
+      "P2": {
+        "x_min": 5752000,
+        "feasible": true,
+        "shortfall_at_H": 0,
+        "assets_at_H": 0
+      }
+    }
+  ],
+  "table_b": [
+    {
+      "arrival_age": 22,
+      "apply_age": 32,
+      "years_by_65": 43,
+      "x_min": 5752000,
+      "feasible": true,
+      "shortfall_at_H": 0,
+      "assets_at_H": 0
+    },
+    {
+      "arrival_age": 25,
+      "apply_age": 35,
+      "years_by_65": 40,
+      "x_min": 5752000,
+      "feasible": true,
+      "shortfall_at_H": 0,
+      "assets_at_H": 0
+    },
+    {
+      "arrival_age": 28,
+      "apply_age": 38,
+      "years_by_65": 37,
+      "x_min": 5752000,
+      "feasible": true,
+      "shortfall_at_H": 0,
+      "assets_at_H": 0
+    },
+    {
+      "arrival_age": 30,
+      "apply_age": 40,
+      "years_by_65": 35,
+      "x_min": 5752000,
+      "feasible": true,
+      "shortfall_at_H": 0,
+      "assets_at_H": 0
+    },
+    {
+      "arrival_age": 33,
+      "apply_age": 43,
+      "years_by_65": 32,
+      "x_min": 5752000,
+      "feasible": true,
+      "shortfall_at_H": 0,
+      "assets_at_H": 0
+    },
+    {
+      "arrival_age": 35,
+      "apply_age": 45,
+      "years_by_65": 30,
+      "x_min": 5752000,
+      "feasible": true,
+      "shortfall_at_H": 0,
+      "assets_at_H": 0
+    },
+    {
+      "arrival_age": 38,
+      "apply_age": 48,
+      "years_by_65": 27,
+      "x_min": 6820522,
+      "feasible": true,
+      "shortfall_at_H": 158127,
+      "assets_at_H": 3953183
+    },
+    {
+      "arrival_age": 40,
+      "apply_age": 50,
+      "years_by_65": 25,
+      "x_min": 7675339,
+      "feasible": true,
+      "shortfall_at_H": 263546,
+      "assets_at_H": 6588639
+    },
+    {
+      "arrival_age": 43,
+      "apply_age": 53,
+      "years_by_65": 22,
+      "x_min": 9248980,
+      "feasible": true,
+      "shortfall_at_H": 421673,
+      "assets_at_H": 10541822
+    },
+    {
+      "arrival_age": 45,
+      "apply_age": 55,
+      "years_by_65": 20,
+      "x_min": 10560348,
+      "feasible": true,
+      "shortfall_at_H": 527091,
+      "assets_at_H": 13177278
+    },
+    {
+      "arrival_age": 48,
+      "apply_age": 58,
+      "years_by_65": 17,
+      "x_min": null,
+      "feasible": false,
+      "shortfall_at_H": 685218,
+      "assets_at_H": 17130461
+    },
+    {
+      "arrival_age": 50,
+      "apply_age": 60,
+      "years_by_65": 15,
+      "x_min": null,
+      "feasible": false,
+      "shortfall_at_H": 790637,
+      "assets_at_H": 19765917
+    },
+    {
+      "arrival_age": 53,
+      "apply_age": 63,
+      "years_by_65": 12,
+      "x_min": null,
+      "feasible": false,
+      "shortfall_at_H": 948764,
+      "assets_at_H": 23719100
+    },
+    {
+      "arrival_age": 55,
+      "apply_age": 65,
+      "years_by_65": 10,
+      "x_min": null,
+      "feasible": false,
+      "shortfall_at_H": 1054182,
+      "assets_at_H": 26354556
+    }
+  ]
+}

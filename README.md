@@ -59,6 +59,31 @@ interactive result cannot drift apart.
 - The Yomiuri and Asahi accounts of the *effective timing* differ. That discrepancy is real, is
   quoted verbatim in the tool, and is deliberately left unreconciled.
 
+## What's in here
+
+```
+index.html                     the tool — one self-contained file, no build step, no dependencies
+params/params.json             every displayed figure, with publisher, URL and verbatim quotation
+params/fastview.json           the reference tables, generated (never hand-edited)
+scripts/generate_fastview.py   deterministic generator; mirrors the in-page maths independently
+research/RESEARCH.md           the verified findings behind params.json, with confidence markings
+CITATION.cff · .zenodo.json    citation and deposit metadata
+LICENSE · LICENSE-CONTENT.md   MIT (code) · CC BY 4.0 (data and prose)
+```
+
+### Reproducing the figures
+
+The arithmetic exists twice, on purpose: once in the page and once in Python. Re-derive the
+reference tables from the parameters and check them against what the tool ships:
+
+```sh
+python3 scripts/generate_fastview.py     # rewrites params/fastview.json and prints the tables
+git diff --exit-code params/fastview.json   # no diff = the published tables reproduce exactly
+```
+
+The generator carries sanity anchors (the required income at exactly 360 months must equal the
+benchmark itself; the curve must be monotonic), so a silent break in the maths fails loudly.
+
 ## Usage
 
 Open `index.html` in a browser, or drop it on any static host — it is one file. Nothing is
@@ -100,7 +125,13 @@ under the SIL Open Font License 1.1.
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff).
+See [`CITATION.cff`](CITATION.cff). Releases are archived on Zenodo; cite the **concept DOI**,
+which always resolves to the newest version, unless you specifically mean the draft-stage
+snapshot you are reading.
+
+> **If you cite this, cite what it is.** Version 1.0.0 models a *reported draft*. No official
+> guideline text existed when it was released; a revision was reported for 1 October 2026. A
+> version reflecting the official text will follow once that text is published.
 
 ## Author
 

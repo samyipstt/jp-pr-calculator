@@ -4,12 +4,15 @@ message: "If you use this tool or its parameter set, please cite it using these 
 type: software
 authors:
   - family-names: Yip
-    given-names: "Kam Lung Sam"
+    given-names: "Kam-lung Sam"
     alias: "Sam Yip"
+    orcid: "https://orcid.org/0009-0006-3813-636X"
     website: "https://www.samyip.net"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"  # add if available — strengthens citability
+    affiliation: >-
+      Visiting Researcher, Center for Asian Studies, Kanagawa University, Japan;
+      Education and Research Coordinator, College of Law and Politics, Rikkyo University, Japan
 version: 1.0.0
-date-released: 2026-07-26
+date-released: 2026-07-29
 license: MIT
 license-url: "https://github.com/samyipstt/jp-pr-calculator/blob/main/LICENSE"
 repository-code: "https://github.com/samyipstt/jp-pr-calculator"
@@ -26,6 +29,10 @@ abstract: >-
   (P1/P2) and the shortfall-to-assets conversion are the author's constructions and are flagged as
   such in the interface. Government figures are cited individually with verbatim source quotations
   retained in Japanese.
+  IMPORTANT — this release models a REPORTED DRAFT, not enacted law. At the time of release no
+  official guideline text had been published; a revision was reported for 1 October 2026. Cite the
+  concept DOI (which always resolves to the newest version) unless you specifically mean this
+  draft-stage snapshot.
 keywords:
   - Japan
   - permanent residency
