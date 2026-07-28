@@ -1,9 +1,16 @@
 {
   "meta": {
     "generated": "2026-07-25",
+    "version": "1.0.0",
     "generator": "jppr-cal (Sam Yip, samyip.net)",
+    "author": "Yip, Kam-lung Sam",
+    "orcid": "0009-0006-3813-636X",
+    "url": "https://www.samyip.net/jp-pr-calculator/",
+    "repo": "https://github.com/samyipstt/jp-pr-calculator",
+    "doi_concept": null,
+    "doi_version": null,
     "policy_status": "REPORTED DRAFT — Yomiuri 2026-07-25 / Asahi 2026-07-24 / Kyodo 2026-07-25. The guideline in force (revised 2026-02-24) contains NO numeric income or pension threshold. Reported revision date 2026-10-01.",
-    "provenance": "research/raw-findings-20260725.json (4 web-grounded agents, primary go.jp sources, verbatim quotes)"
+    "provenance": "Verified findings in research/RESEARCH.md. Every figure below carries its publisher, source URL and, where applicable, a verbatim Japanese quotation. The raw multi-agent research log is retained privately and is not part of the public release."
   },
   "calc": {
     "H_default": 5752000,
