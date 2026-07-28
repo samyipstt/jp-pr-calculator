@@ -1,5 +1,7 @@
 # jp-pr-calculator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21650248.svg)](https://doi.org/10.5281/zenodo.21650248)
+
 An unofficial calculator for the **reported** 2026 tightening of Japan's permanent-residency
 (永住許可) requirements. Trilingual — 日本語 / 繁體中文 / English — in a single self-contained HTML
 file: no build step, no dependencies, no external network requests.
@@ -125,7 +127,7 @@ under the SIL Open Font License 1.1.
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). Releases are archived on Zenodo; cite the **concept DOI**,
+See [`CITATION.cff`](CITATION.cff). Concept DOI: [10.5281/zenodo.21650248](https://doi.org/10.5281/zenodo.21650248). Releases are archived on Zenodo; cite the **concept DOI**,
 which always resolves to the newest version, unless you specifically mean the draft-stage
 snapshot you are reading.
 
