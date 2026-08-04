@@ -4,6 +4,7 @@
 
 
 
+
 An unofficial calculator for the **drafted** 2026 tightening of Japan's permanent-residency
 (永住許可) requirements. Trilingual — 日本語 / 繁體中文 / English — in a single self-contained HTML
 file: no build step, no dependencies, no external network requests.
