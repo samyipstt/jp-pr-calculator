@@ -9,7 +9,7 @@
     "repo": "https://github.com/samyipstt/jp-pr-calculator",
     "doi_concept": "10.5281/zenodo.21650248",
     "doi_version": "10.5281/zenodo.21791889",
-    "policy_status": "PUBLISHED DRAFT — 出入国在留管理庁「永住許可に関するガイドライン改定案」公表 2026-08-04, e-Gov public comment case 315000140 (deadline 2026-09-04 00:00 JST). v2.0.0 is built on the PRIMARY text (13pp PDF, archived by the author), not on press reporting. Two structural corrections follow from it: (1) the pension is judged 同一生計世帯単位, with the bar raised by the spouse's Category-3 equivalent so a non-earning spouse is exactly neutral; (2) a shortfall may be met by 補填資産 (offsetting financial assets) on an age-dependent threshold — NO figures are published, so this is described but not quantified. Revision date is still blank (○月○日) in the draft.",
+    "policy_status": "PUBLISHED DRAFT — 出入国在留管理庁「永住許可に関するガイドライン改定案」公表 2026-08-04, e-Gov public comment case 315000140 (deadline 2026-09-04 00:00 JST). This version is built on the PRIMARY text (13pp PDF, archived by the author), not on press reporting. Two structural corrections follow from it: (1) the pension is judged 同一生計世帯単位, with the bar raised by the spouse's Category-3 equivalent so a non-earning spouse is exactly neutral; (2) a shortfall may be met by 補填資産 (offsetting financial assets) on an age-dependent threshold — NO figures are published, so this is described but not quantified. Revision date is still blank (○月○日) in the draft.",
     "provenance": "Verified findings in research/RESEARCH.md. Every figure below carries its publisher, source URL and, where applicable, a verbatim Japanese quotation. The raw multi-agent research log is retained privately and is not part of the public release."
   },
   "calc": {
