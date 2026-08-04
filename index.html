@@ -77,6 +77,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .wrap{max-width:76rem;margin:0 auto;padding:0 var(--sp3)}
 header.top{padding:var(--sp4) 0 var(--sp3);border-bottom:1px solid var(--line)}
 header.top .row{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--sp3);flex-wrap:wrap}
+header.top .row>div:first-child{flex:1 1 34rem;min-width:0}
+header.top .row>div:last-child{flex:0 0 auto}
+.hdr-ctl{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:flex-end}
+@media(max-width:640px){.hdr-ctl{justify-content:flex-start}}
 h1{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.3rem)}
 .sub{color:var(--ink-soft);margin-top:var(--sp1);font-size:.95rem}
 .credit{color:var(--ink-soft);font-size:.85rem;margin-top:var(--sp1)}
@@ -86,7 +90,13 @@ h1{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.3rem)}
 .langbar button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
 .langbar button:hover,.themebtn:hover,.homebtn:hover{background:var(--accent-soft)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.disclaimer{background:var(--accent-soft);border-top:3px solid var(--accent);border-bottom:1px solid var(--line);padding:var(--sp3) 0}
+.disclaimer{background:var(--accent-soft);border-bottom:1px solid var(--line);padding:.7rem 0}
+.dis-line{margin:0;font-size:.84rem;line-height:1.65}
+.dis-line b{color:var(--accent)}
+.dis-more{margin-left:.4rem;font-size:.8rem;white-space:nowrap}
+.dis-det{border:none;background:transparent;margin-top:.3rem}
+.dis-det summary{padding:0;font-weight:600;font-size:.8rem;color:var(--ink-soft)}
+.dis-det .inner{padding:.4rem 0 0}
 .disclaimer h2{font-size:1rem;color:var(--accent);margin-bottom:.5rem}
 .disclaimer p{margin:.3rem 0;font-size:.92rem}
 .disclaimer .timing-label{font-size:.82rem;color:var(--ink-soft);margin-top:.6rem}
@@ -130,6 +140,46 @@ th,td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:left;wh
 thead th{color:var(--ink-soft);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
 tbody tr:hover{background:var(--surface)}
 .scrollbox{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+.chartwrap{overflow-x:auto}
+.chartwrap svg{display:block;max-width:100%;height:auto}
+.figcap{font-size:.78rem;color:var(--ink-soft);margin:.4rem 0 var(--sp3)}
+.explain-sec{border-left:3px solid var(--line);padding:0 0 0 var(--sp3);margin:var(--sp3) 0}
+.explain-sec h3{font-size:1rem;margin:0 0 .4rem}
+.explain-sec p{font-size:.92rem;margin:0}
+.explain-sec.verified{border-left-color:var(--green)}
+.explain-sec.interpretation{border-left-color:var(--amber)}
+.explain-sec.assumed{border-left-color:var(--amber)}
+.st{display:inline-block;font-size:.68rem;font-weight:700;padding:.08rem .45rem;border-radius:2px;
+  letter-spacing:.03em;margin-left:.45rem;vertical-align:.15em}
+.st.verified{background:var(--green-soft);color:var(--green)}
+.st.reported{background:var(--accent-soft);color:var(--accent)}
+.st.mixed{background:var(--accent-soft);color:var(--accent)}
+.st.interpretation{background:var(--amber-soft);color:var(--amber)}
+.st.assumed{background:var(--amber-soft);color:var(--amber)}
+.ord-note{font-size:.83rem;color:var(--ink-soft);margin-top:.6rem;line-height:1.75}
+.ord-note b{color:var(--ink)}
+td.hit{color:var(--red);font-weight:700}
+.mx-sync{display:flex;align-items:center;gap:.6rem;margin:0 0 var(--sp2);flex-wrap:wrap}
+.mxbtn{font-family:var(--sans);font-size:.8rem;font-weight:600;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);padding:.32rem .8rem;border-radius:2px;cursor:pointer}
+.mxbtn:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+#mx-sync-note{font-size:.78rem;color:var(--ink-soft)}
+#matrix-section table{font-size:.8rem;border-collapse:separate;border-spacing:1px}
+#matrix-section th{font-weight:600;font-size:.72rem;color:var(--ink-soft);white-space:nowrap;
+  padding:.3rem .4rem;text-align:center;border:none}
+#matrix-section th.rh{text-align:right}
+#matrix-section td{padding:.34rem .45rem;text-align:center;border:none;border-radius:2px;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+td.ok{background:var(--green-soft);color:var(--green)}
+td.short{background:var(--amber-soft);color:var(--amber)}
+td.no{background:var(--red-soft);color:var(--red)}
+td.edge-d{outline:2px solid var(--accent);outline-offset:-2px;font-weight:700}
+td.edge-h{border-top:3px solid var(--red)!important;font-weight:700}
+#matrix-section td{font-size:.74rem}
+.mx-key{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;margin:.6rem 0 0;color:var(--ink-soft)}
+.mx-key span{display:inline-flex;align-items:center;gap:.35rem}
+.mx-key i{width:.9rem;height:.9rem;border-radius:2px;display:inline-block}
+#ordinary-section h3{font-size:1rem;margin:var(--sp4) 0 var(--sp2)}
 .infeasible{color:var(--red);font-weight:600}
 .assumeflag{color:var(--amber);font-size:.78rem}
 details{border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:0}
@@ -159,6 +209,54 @@ footer{padding:var(--sp4) 0;color:var(--ink-soft);font-size:.82rem;text-align:ce
 .sharebtn[disabled]{opacity:.55;cursor:progress}
 .share-help{font-size:.78rem;color:var(--ink-soft);margin:.45rem 0 0}
 .share-status{display:block;font-size:.78rem;color:var(--green);font-weight:600;margin-top:.3rem;min-height:1.2em}
+#secnav{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line);
+  box-shadow:0 1px 6px rgba(0,0,0,.06)}
+#secnav .inner{max-width:76rem;margin:0 auto;padding:.5rem var(--sp3);display:flex;gap:.3rem;
+  overflow-x:auto;align-items:center;scrollbar-width:thin}
+#secnav a{flex:0 0 auto;font-size:.8rem;text-decoration:none;color:var(--ink-soft);padding:.28rem .6rem;
+  border-radius:2px;white-space:nowrap;border:1px solid transparent}
+#secnav a:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--line)}
+#secnav a.here{background:var(--accent);color:var(--paper)}
+section{scroll-margin-top:3.4rem}
+.cmp-easy{background:color-mix(in srgb,#2ea043 14%,var(--surface))}
+.cmp-mid{background:color-mix(in srgb,#d4a017 18%,var(--surface))}
+.cmp-hard{background:color-mix(in srgb,#cf222e 18%,var(--surface));font-weight:700}
+#compare-section .wall-note b{color:var(--ink)}
+.pcbox{background:var(--amber-soft);color:var(--ink);border:1px solid var(--amber);
+  border-left:4px solid var(--amber);border-radius:4px;padding:.9rem 1.1rem;margin:var(--sp3) 0}
+.pcbox h2{font-size:1rem;margin:0 0 .35rem;color:var(--ink)}
+.pcbox p{margin:.3rem 0;font-size:.9rem;line-height:1.7}
+.pcbox .days{display:inline-block;background:var(--amber);color:var(--paper);font-weight:700;
+  border-radius:3px;padding:.05rem .45rem;margin-left:.4rem;font-size:.82rem}
+.pcbox a{font-weight:600;overflow-wrap:anywhere}
+@media print{.pcbox{display:none}}
+.wall-note{background:var(--amber-soft);color:var(--ink);border-left:4px solid var(--amber);padding:.8rem 1rem;
+  margin:.6rem 0;font-size:.86rem;line-height:1.7;max-width:none}
+.raw-alt{font-size:.7rem;color:var(--ink-soft);font-weight:400;margin-top:.15rem}
+.cmp-legend{margin:.5rem 0;font-size:.78rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.cmp-legend .key{padding:.15rem .5rem;border-radius:4px;border:1px solid var(--line)}
+.cmp-legend .key-note{color:var(--ink-soft);flex:1 1 100%;margin-top:.2rem}
+#cmp-gen,#cmp-ord{font-size:.82rem}
+#cmp-gen th,#cmp-gen td,#cmp-ord th,#cmp-ord td{padding:.4rem .5rem;vertical-align:top}
+#cmp-gen td{width:38%}#cmp-gen th[scope="row"]{width:24%}
+/* the global th,td rule sets nowrap for numeric tables; these cells are prose and must wrap */
+#cmp-gen th,#cmp-gen td,#cmp-ord td:last-child{white-space:normal}
+#cmp-gen{table-layout:fixed;width:100%}#cmp-gen td,#cmp-gen th{word-break:normal;overflow-wrap:anywhere}
+.cmp-chg th[scope="row"]{background:var(--amber-soft)}.cmp-new{background:rgba(99,91,255,.06)}
+.cmp-yard th,.cmp-yard td{color:var(--ink);font-weight:600;background:rgba(99,91,255,.06)}
+.cmp-ref th{font-weight:400;color:var(--ink-soft);font-size:.82rem}
+.cmp-ref td{color:var(--ink-soft);font-size:.82rem}.cmp-src{font-size:.75rem}
+.bg{margin:.45rem 0 0;font-size:.84rem;border:0;background:none;border-radius:0;padding:0}
+.bg>summary{cursor:pointer;color:var(--accent);font-weight:600;padding:0;background:none;
+  border:0;list-style:none;display:inline-flex;align-items:center;gap:.3rem}
+.bg>summary::-webkit-details-marker{display:none}
+.bg>summary::before{content:'▸';font-size:.8em;transition:transform .15s}
+.bg[open]>summary::before{transform:rotate(90deg)}
+.bg p{margin-top:.5rem;color:var(--ink-soft);line-height:1.75;max-width:none}
+.totop{display:block;text-align:right;font-size:.78rem;margin-top:var(--sp3);color:var(--ink-soft);
+  text-decoration:none}
+.totop:hover{color:var(--accent);text-decoration:underline}
+@media print{#secnav,.totop{display:none}}
 .cite{max-width:52rem;margin:var(--sp3) auto 0;padding-top:var(--sp2);border-top:1px solid var(--line);
   font-size:.76rem;color:var(--ink-soft);line-height:1.65;text-align:left}
 .cite .lbl{display:inline-block;font-weight:700;color:var(--accent);letter-spacing:.03em;margin-right:.4rem}
@@ -176,9 +274,9 @@ footer{padding:var(--sp4) 0;color:var(--ink-soft);font-size:.82rem;text-align:ce
     <div>
       <h1><span class="lang-ja">永住許可 新基準シミュレーター（非公式）</span><span class="lang-zh">日本永住許可 新基準試算工具（非官方）</span><span class="lang-en">Japan PR New-Criteria Simulator (Unofficial)</span></h1>
       <p class="sub">
-        <span class="lang-ja">2026年7月25日時点の報道に基づく試算ツール。法令ではありません。</span>
-        <span class="lang-zh">根據2026年7月25日報道製作的試算工具。並非法令。</span>
-        <span class="lang-en">A calculator based on news reports as of 25 July 2026. Not law.</span>
+        <span class="lang-ja">2026年8月4日公表の入管庁「永住許可に関するガイドライン改定案」（一次資料）に基づく試算ツール。法令ではありません。意見公募中（e-Gov 案件315000140・2026年9月4日まで）。</span>
+        <span class="lang-zh">根據入管庁2026年8月4日公布的「永住許可相關指引修訂草案」（一次資料）製作的試算工具。並非法令。正在徵求意見（e-Gov 案件315000140・至2026年9月4日）。</span>
+        <span class="lang-en">A calculator based on the Immigration Services Agency's draft revised permanent-residency guideline, published 4 August 2026 (primary text). Not law. Open for public comment until 4 September 2026 (e-Gov case 315000140).</span>
       </p>
       <p class="credit">
         <span class="lang-ja">作成：Sam Yip　<a href="https://x.com/hksamyip" target="_blank" rel="noopener">X / Twitter @hksamyip</a></span>
@@ -186,8 +284,8 @@ footer{padding:var(--sp4) 0;color:var(--ink-soft);font-size:.82rem;text-align:ce
         <span class="lang-en">By Sam Yip　<a href="https://x.com/hksamyip" target="_blank" rel="noopener">X / Twitter @hksamyip</a></span>
       </p>
     </div>
-    <div style="display:flex;flex-direction:column;gap:.5rem;align-items:flex-end">
-      <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+    <div class="hdr-ctl">
+      <div style="display:contents">
         <div class="langbar" role="group" aria-label="言語選択 / 語言選擇 / Language">
           <button type="button" id="btn-ja" aria-pressed="true">日本語</button>
           <button type="button" id="btn-zh" aria-pressed="false">繁體中文</button>
@@ -202,26 +300,48 @@ footer{padding:var(--sp4) 0;color:var(--ink-soft);font-size:.82rem;text-align:ce
       </button>
     </div>
   </div>
+  <div class="wrap">
+    <details class="bg">
+      <summary id="bg-h"></summary>
+      <p id="bg-body"></p>
+    </details>
+  </div>
 </header>
 
 <div class="disclaimer">
   <div class="wrap">
-    <h2><span class="lang-ja">⚠ 重要な注意</span><span class="lang-zh">⚠ 重要提示</span><span class="lang-en">⚠ Important notice</span></h2>
-    <p><span class="lang-ja">この試算は、読売新聞（2026年7月25日）と朝日新聞（2026年7月24日）の報道をもとにしたものです。内容はまだ「案」の段階で、法令にも正式なガイドラインにもなっていません。政府は「日本人世帯の平均収入」がどの統計を指すのかも明らかにしていません。数字はあくまで目安として見ていただき、実際の永住申請は専門家にご相談ください。</span>
-    <span class="lang-zh">此工具的試算，是根據讀賣新聞（2026年7月25日）與朝日新聞（2026年7月24日）的報道。相關內容仍屬草案階段，尚未成為法律或正式指引；政府亦未說明「日本人住戶平均收入」以哪一項統計為準。數字僅供參考，實際的永住申請請諮詢專業人士。</span>
-    <span class="lang-en">These estimates are based on how the Yomiuri Shimbun (25 July 2026) and Asahi Shimbun (24 July 2026) reported the plan. It is still a draft, not law and not an official guideline, and the government has not even said which income statistic "the average Japanese household" is meant to track. Treat the figures as a rough guide, and consult an immigration specialist about your own case.</span></p>
-    <p class="timing-label"><strong><span class="lang-ja">適用時期に関する両紙の原文（引用そのまま）：</span><span class="lang-zh">兩報有關適用時期的原文（照錄引文）：</span><span class="lang-en">The two papers' original wording on effective timing (quoted verbatim, in Japanese):</span></strong></p>
-    <p id="timing-quotes"></p>
-    <p class="timing-label"><span class="lang-ja">（以下は筆者によるまとめであり、引用ではありません）</span><span class="lang-zh">（以下為筆者撮要，並非引文）</span><span class="lang-en">(The following is the author's summary, not a quotation.)</span></p>
-    <p id="timing-note"></p>
+    <p class="dis-line">
+      <b><span class="lang-ja">⚠ これは法令ではありません。</span><span class="lang-zh">⚠ 這並非法令。</span><span class="lang-en">⚠ This is not law.</span></b>
+      <span class="lang-ja">2026年8月4日に公表された改定案の全文（e-Gov 案件315000140）に基づく試算です。意見公募中の案であり、確定した基準ではありません。年収水準の具体的な金額は案にも示されていないため、公表統計を代入しています。実際の申請は専門家にご相談ください。</span>
+      <span class="lang-zh">此為根據2026年8月4日公布的修訂草案全文（e-Gov案件315000140）所作的試算。該案正在徵集意見，並非已確定的基準。年收水準的具體金額於草案中亦未列出，故代入公布統計。實際申請請諮詢專業人士。</span>
+      <span class="lang-en">An estimate based on the full text of the draft published on 4 August 2026 (e-Gov case 315000140). It is a draft out for comment, not a settled standard. The draft publishes no figure for the income level, so published statistics are substituted. Consult a specialist about your own case.</span>
+      <a href="#sources-section" class="dis-more"><span class="lang-ja">出典一覧</span><span class="lang-zh">資料來源</span><span class="lang-en">sources</span></a>
+    </p>
+    <details class="dis-det">
+      <summary><span class="lang-ja">適用時期 ― 改定案の規定と、報道との違い（原文を表示）</span><span class="lang-zh">適用時期 ― 草案的規定與報道之別（顯示原文）</span><span class="lang-en">Timing — what the draft says, and how the reports differed (show the wording)</span></summary>
+      <div class="inner">
+        <p id="timing-quotes"></p>
+        <p class="timing-label"><span class="lang-ja">（以下は筆者によるまとめであり、引用ではありません）</span><span class="lang-zh">（以下為筆者撮要，並非引文）</span><span class="lang-en">(The following is the author's summary, not a quotation.)</span></p>
+        <p id="timing-note"></p>
+      </div>
+    </details>
   </div>
 </div>
 
+
+<nav id="secnav" aria-label="section navigation"><div class="inner" id="secnav-inner"></div></nav>
+
 <main class="wrap">
+
+<div class="wrap"><aside class="pcbox" id="pc-box" hidden>
+  <h2 id="pc-box-h"></h2>
+  <p id="pc-box-body"></p>
+  <p id="pc-box-links"></p>
+</aside></div>
 
 <section id="calc-section" aria-labelledby="calc-h">
   <h2 id="calc-h"><span class="lang-ja">個別試算</span><span class="lang-zh">個人試算</span><span class="lang-en">Individual estimate</span></h2>
-  <p class="lead"><span class="lang-ja">年齢・年収・年金加入歴を入力すると、報道内容に基づく二つの基準（年収基準・年金基準）に対する見込みを試算します。</span><span class="lang-zh">輸入年齡、年收及年金加入年資，即可根據報道內容試算兩項基準（年收基準與年金基準）的達標情況。</span><span class="lang-en">Enter your age, income, and pension history to estimate how you would fare against the two reported criteria (income and pension).</span></p>
+  <p class="lead"><span class="lang-ja">年齢・年収・年金加入歴を入力すると、改定案に基づく二つの基準（年収基準・年金基準）に対する見込みを試算します。</span><span class="lang-zh">輸入年齡、年收及年金加入年資，即可根據修訂草案試算兩項基準（年收基準與年金基準）的達標情況。</span><span class="lang-en">Enter your age, income, and pension history to estimate how you would fare against the two reported criteria (income and pension).</span></p>
   <div class="calc-grid">
     <form id="calc-form">
       <div class="field">
@@ -245,7 +365,16 @@ footer{padding:var(--sp4) 0;color:var(--ink-soft);font-size:.82rem;text-align:ce
       </div>
       <div class="field">
         <label for="in-endage"><span class="lang-ja">何歳まで厚生年金で働く予定か</span><span class="lang-zh">預計工作至厚生年金加入年齡</span><span class="lang-en">Age until which you plan to work under Employees' Pension</span></label>
-        <input type="number" id="in-endage" min="18" max="70" value="65">
+        <div class="two-col">
+          <select id="in-endage-preset"></select>
+          <input type="number" id="in-endage" min="15" max="70" value="60">
+        </div>
+        <p class="help" id="endage-help"></p>
+      </div>
+      <div class="field">
+        <label for="in-claim-age"><span class="lang-ja">年金の受給開始年齢（繰上げ・繰下げ）</span><span class="lang-zh">年金開始受領年齡（提前・延後）</span><span class="lang-en">Age at which the pension is claimed (early or deferred)</span></label>
+        <select id="in-claim-age"></select>
+        <p class="help" id="claim-help"></p>
       </div>
       <div class="field">
         <label for="in-teikibin"><span class="lang-ja">ねんきん定期便の報酬比例部分見込額（万円/年・任意）</span><span class="lang-zh">年金定期通知的報酬比例部分預計金額（萬日圓/年・選填）</span><span class="lang-en">Earnings-related portion from your Pension Coverage Notice (× ¥10,000/yr, optional)</span></label>
@@ -253,8 +382,69 @@ footer{padding:var(--sp4) 0;color:var(--ink-soft);font-size:.82rem;text-align:ce
         <p class="help"><span class="lang-ja">入力すると過去分の推計値の代わりに使用します。空欄なら現在の年収から推計します。</span><span class="lang-zh">填寫後將取代過去部分的推算值。留空則以目前年收推算。</span><span class="lang-en">If entered, this replaces the estimate for past years. Left blank, past years are estimated from your current income.</span></p>
       </div>
       <div class="field">
+        <label for="in-mode-hh"><span class="lang-ja">年収基準の考え方</span><span class="lang-zh">年收基準的計算方式</span><span class="lang-en">How the income bar is set</span></label>
+        <select id="in-mode-hh">
+          <option value="household" selected></option>
+          <option value="single"></option>
+        </select>
+        <p class="help" id="hh-mode-help"></p>
+      </div>
+      <div class="field" id="wrap-benchmark">
         <label for="in-benchmark"><span class="lang-ja">平均収入の基準統計</span><span class="lang-zh">平均收入的基準統計</span><span class="lang-en">Benchmark statistic for average income</span></label>
         <select id="in-benchmark"></select>
+      </div>
+      <div id="hh-fields" hidden>
+        <div class="field">
+          <label for="in-hh-scale"><span class="lang-ja">世帯人数スケール</span><span class="lang-zh">世帯人數換算方式</span><span class="lang-en">Household-size scale</span></label>
+          <select id="in-hh-scale"></select>
+          <p class="help" id="hh-scale-note"></p>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="in-hh-size"><span class="lang-ja">世帯人数（申請者を含む）</span><span class="lang-zh">世帯人數（包括申請人）</span><span class="lang-en">Household size (including the applicant)</span></label>
+            <input type="number" id="in-hh-size" min="1" max="12" value="1">
+          </div>
+          <div class="field">
+            <label for="in-hh-abroad"><span class="lang-ja">うち海外に住む扶養親族</span><span class="lang-zh">其中居於海外的受扶養親族</span><span class="lang-en">of whom, dependants living abroad</span></label>
+            <input type="number" id="in-hh-abroad" min="0" max="11" value="0">
+            <p class="help" id="hh-abroad-help"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="in-pension-unit"><span class="lang-ja">年金基準の判定単位 <span class="badge">改定案で明記</span></span><span class="lang-zh">年金基準的判定單位 <span class="badge">改定案已明確</span></span><span class="lang-en">Pension test assessed on <span class="badge">stated in the draft</span></span></label>
+          <select id="in-pension-unit"></select>
+          <p class="help" id="punit-help"></p>
+        </div>
+        <div id="sp-block" hidden>
+          <div class="two-col">
+            <div class="field">
+              <label for="in-sp-income"><span class="lang-ja">配偶者の年収（万円）</span><span class="lang-zh">配偶的年收（萬日圓）</span><span class="lang-en">Spouse's annual income (× ¥10,000)</span></label>
+              <input type="number" id="in-sp-income" min="0" step="10" value="0">
+              <p class="help" id="sp-inc-help"></p>
+            </div>
+            <div class="field" id="sp-mode-wrap">
+              <label for="in-sp-mode"><span class="lang-ja">配偶者の年金の見積り方</span><span class="lang-zh">配偶年金的估算方式</span><span class="lang-en">How to estimate the spouse's pension</span></label>
+              <select id="in-sp-mode"></select>
+              <p class="help" id="sp-help"></p>
+            </div>
+          </div>
+          <div class="field" id="sp-manual" hidden>
+            <label for="in-sp-years"><span class="lang-ja">配偶者の厚生年金 加入年数（年）</span><span class="lang-zh">配偶的厚生年金加入年數（年）</span><span class="lang-en">Spouse's years in the Employees' Pension</span></label>
+            <input type="number" id="in-sp-years" min="0" max="50" step="1" value="0">
+            <p class="help" id="sp-years-help"></p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="in-fam-income"><span class="lang-ja">同一世帯の家族の年収（合算対象・万円）</span><span class="lang-zh">同一世帯家人的年收（可合算・萬日圓）</span><span class="lang-en">Family income counted (× ¥10,000)</span></label>
+            <input type="number" id="in-fam-income" min="0" step="10" value="0">
+          </div>
+          <div class="field">
+            <label for="in-fam-shikakugai"><span class="lang-ja">うち資格外活動による収入（合算しない・万円）</span><span class="lang-zh">其中資格外活動所得（不合算・萬日圓）</span><span class="lang-en">of which from 資格外活動 (NOT counted, × ¥10,000)</span></label>
+            <input type="number" id="in-fam-shikakugai" min="0" step="10" value="0">
+            <p class="help" id="shikakugai-help"></p>
+          </div>
+        </div>
       </div>
       <div class="field">
         <label><span class="lang-ja">基礎年金の解釈</span><span class="lang-zh">基礎年金的解讀</span><span class="lang-en">Basic pension interpretation</span></label>
@@ -295,13 +485,51 @@ footer{padding:var(--sp4) 0;color:var(--ink-soft);font-size:.82rem;text-align:ce
   </div>
 </section>
 
+<section id="matrix-section" aria-labelledby="mx-h">
+  <h2 id="mx-h"><span class="lang-ja">早見マトリクス：本人と配偶者の年収の組み合わせ</span><span class="lang-zh">快速對照矩陣：本人與配偶年收的組合</span><span class="lang-en">Quick matrix: applicant and spouse income combinations</span></h2>
+  <p class="lead" id="mx-lead"></p>
+  <p class="mx-sync"><button type="button" id="mx-refresh" class="mxbtn"></button><span id="mx-sync-note"></span></p>
+  <div class="scrollbox"><table id="mx-table"></table></div>
+  <div class="mx-key" id="mx-key"></div>
+  <p class="ord-note" id="mx-note"></p>
+</section>
+
+<section id="compare-section" aria-labelledby="cmp-h">
+  <h2 id="cmp-h"><span class="lang-ja">一目でわかる比較 ― 基準はどれだけ上がったのか</span><span class="lang-zh">一目了然的比較 ― 標準提高了多少</span><span class="lang-en">The comparison at a glance — how far the bar moved</span></h2>
+  <p class="lead" id="cmp-lead"></p>
+  <h3 id="cmp-h-a"></h3>
+  <div class="scrollbox"><table id="cmp-gen"></table></div>
+  <p class="ord-note" id="cmp-gen-trans"></p>
+  <p class="ord-note" id="cmp-gen-note"></p>
+  <h3 id="cmp-h-b"></h3>
+  <p class="wall-note" id="cmp-wall"></p>
+  <div class="scrollbox"><table id="cmp-ord"></table></div>
+  <p class="cmp-legend" id="cmp-legend"></p>
+  <p class="ord-note" id="cmp-ord-note"></p>
+</section>
+
+<section id="ordinary-section" aria-labelledby="ord-h">
+  <h2 id="ord-h"><span class="lang-ja">普通に働き、普通に家族を持つと何が起きるか</span><span class="lang-zh">普通地工作、普通地建立家庭，會發生甚麼</span><span class="lang-en">What happens to an ordinary worker with an ordinary family</span></h2>
+  <p class="lead" id="ord-lead"></p>
+  <div class="chartwrap" id="ord-chart"></div>
+  <p class="figcap" id="ord-figcap"></p>
+  <h3 id="ord-h2"></h3>
+  <div class="scrollbox"><table id="ord-table"></table></div>
+  <p class="ord-note" id="ord-note"></p>
+  <h3 id="ord-h3"></h3>
+  <div class="scrollbox"><table id="teinen-table"></table></div>
+  <p class="ord-note" id="teinen-note"></p>
+</section>
+
 <section id="fastview-section" aria-labelledby="fv-h">
   <h2 id="fv-h"><span class="lang-ja">早見表</span><span class="lang-zh">快速對照表</span><span class="lang-en">Quick-reference tables</span></h2>
   <p class="lead" id="fv-lead"></p>
-  <h3 style="margin:1rem 0 .5rem"><span class="lang-ja">表A：65歳までの厚生年金加入年数 → 最低年収</span><span class="lang-zh">表A：至65歲的厚生年金加入年數 → 最低年收</span><span class="lang-en">Table A: Employees' Pension years by 65 → minimum income</span></h3>
+  <h3 style="margin:1rem 0 .5rem"><span class="lang-ja">表A：厚生年金加入年数 → <b>年金基準（ゲート2）</b>を満たす最低年収</span><span class="lang-zh">表A：厚生年金加入年數 → 滿足<b>年金基準（閘門2）</b>的最低年收</span><span class="lang-en">Table A: years in the Employees' Pension → income needed to clear the <b>pension gate (gate 2)</b></span></h3>
   <div class="scrollbox"><table id="table-a"></table></div>
-  <h3 style="margin:1.6rem 0 .5rem"><span class="lang-ja">表B：来日年齢 → 原則10年ルートでの試算</span><span class="lang-zh">表B：來日年齡 → 一般10年路線試算</span><span class="lang-en">Table B: age on arrival → estimate on the general 10-year route</span></h3>
+  <p class="wall-note" id="fv-gate-note"></p>
+  <h3 style="margin:1.6rem 0 .5rem"><span class="lang-ja">表B：来日年齢 → 原則10年ルートで<b>年金基準（ゲート2）</b>を満たす最低年収</span><span class="lang-zh">表B：來日年齡 → 一般10年路線下滿足<b>年金基準（閘門2）</b>的最低年收</span><span class="lang-en">Table B: age on arrival → income needed to clear the <b>pension gate (gate 2)</b> on the 10-year route</span></h3>
   <div class="scrollbox"><table id="table-b"></table></div>
+  <p class="wall-note" id="fv-gate-note-b"></p>
 </section>
 
 <section id="routes-section" aria-labelledby="rt-h">
@@ -316,6 +544,12 @@ footer{padding:var(--sp4) 0;color:var(--ink-soft);font-size:.82rem;text-align:ce
     <summary id="md-h"><span class="lang-ja">計算モデルの詳細（数式・簡略化・未確定事項）</span><span class="lang-zh">計算模型詳情（公式・簡化・未確定事項）</span><span class="lang-en">Calculation model (formulas, simplifications, open questions)</span></summary>
     <div class="inner" id="model-body"></div>
   </details>
+</section>
+
+<section id="explain-section" aria-labelledby="ex-h">
+  <h2 id="ex-h"><span class="lang-ja">新基準案の読み方</span><span class="lang-zh">新基準案的解讀</span><span class="lang-en">Reading the draft criteria</span></h2>
+  <p class="lead" id="ex-lead"></p>
+  <div id="explain-body"></div>
 </section>
 
 <section id="sources-section" aria-labelledby="src-h">
@@ -341,7 +575,7 @@ footer{padding:var(--sp4) 0;color:var(--ink-soft);font-size:.82rem;text-align:ce
 
 </div>
 
-<script type="application/json" id="params-data">{"meta":{"generated":"2026-07-25","version":"1.0.0","generator":"jppr-cal (Sam Yip, samyip.net)","author":"Yip, Kam-lung Sam","orcid":"0009-0006-3813-636X","url":"https://www.samyip.net/jp-pr-calculator/","repo":"https://github.com/samyipstt/jp-pr-calculator","doi_concept":"10.5281/zenodo.21650248","doi_version":"10.5281/zenodo.21650249","policy_status":"REPORTED DRAFT — Yomiuri 2026-07-25 / Asahi 2026-07-24 / Kyodo 2026-07-25. The guideline in force (revised 2026-02-24) contains NO numeric income or pension threshold. Reported revision date 2026-10-01.","provenance":"Verified findings in research/RESEARCH.md. Every figure below carries its publisher, source URL and, where applicable, a verbatim Japanese quotation. The raw multi-agent research log is retained privately and is not part of the public release."},"calc":{"H_default":5752000,"F":847296,"F_fiscal_year":"令和8年度 (FY2026)","k":0.005481,"cap_m":650000,"cap_b":1500000,"n_bonus":2,"y_cap":25},"benchmarks":[{"id":"kiso_all","label_ja":"国民生活基礎調査 全世帯平均所得（既定・報道の文言に最も近い）","label_zh":"國民生活基礎調查 全體住戶平均所得（預設，最接近報道用語）","label_en":"Comprehensive Survey of Living Conditions — average income, all households (default; closest to the reported wording)","value":5752000,"year":"2024年所得（2025年調査、2026-07-15公表）","publisher":"厚生労働省","url":"https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/03.pdf","quote":"2024（令和６）年の１世帯当たり平均所得金額は、「全世帯」が 575 万 2 千円となっている。","confidence":"fetched-and-read"},{"id":"kiso_median","label_ja":"国民生活基礎調査 中央値（参考：全世帯の61.5%は平均以下）","label_zh":"國民生活基礎調查 中位數（參考：61.5%住戶低於平均）","label_en":"Comprehensive Survey of Living Conditions — median income (61.5% of households fall below the mean)","value":4510000,"year":"2024年所得","publisher":"厚生労働省","url":"https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/03.pdf","quote":"中央値…は 451 万円であり、平均所得金額（575 万 2 千円）以下の割合は 61.5％となっている。","confidence":"fetched-and-read"},{"id":"kiso_children","label_ja":"国民生活基礎調査 児童のいる世帯平均","label_zh":"國民生活基礎調查 有兒童住戶平均","label_en":"Comprehensive Survey of Living Conditions — average, households with children","value":8573000,"year":"2024年所得","publisher":"厚生労働省","url":"https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/03.pdf","quote":"「児童のいる世帯」が 857 万 3 千円となっている。","confidence":"fetched-and-read"},{"id":"kiso_nonelderly","label_ja":"国民生活基礎調査 高齢者世帯以外の世帯平均","label_zh":"國民生活基礎調查 高齡住戶以外住戶平均","label_en":"Comprehensive Survey of Living Conditions — average, non-elderly households","value":7007000,"year":"2024年所得","publisher":"厚生労働省","url":"https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/03.pdf","quote":"「高齢者世帯以外の世帯」が 700 万 7 千円となっている。","confidence":"fetched-and-read"},{"id":"nta_wage","label_ja":"国税庁 民間給与実態統計 平均給与（給与所得者個人ベース）","label_zh":"國稅廳 民間薪俸實態統計 平均薪俸（受薪者個人基準）","label_en":"National Tax Agency — average salary (individual wage-earner basis)","value":4780000,"year":"令和6年分（2024年）","publisher":"国税庁","url":"https://www.nta.go.jp/information/release/kokuzeicho/2025/minkan_2025/pdf/01.pdf","quote":"平均給与は 478 万円（前年比 3.9％増）。","confidence":"fetched-and-read"},{"id":"kakei_workers","label_ja":"家計調査 勤労者世帯実収入×12（月65万3,901円、年換算は筆者の計算）","label_zh":"家計調查 受僱住戶實收入×12（月653,901日圓，年換算為筆者計算）","label_en":"Family Income and Expenditure Survey — worker households, monthly income ×12 (annualization is the author's)","value":7846812,"year":"2025年平均","publisher":"総務省統計局","url":"https://www.stat.go.jp/data/kakei/sokuhou/tsuki/pdf/fies_gaikyo2025.pdf","quote":"実収入は、１世帯当たり１か月平均653,901円で…（年換算値は公表値ではなく12倍した参考値）","confidence":"fetched-and-read; annualization is our arithmetic"}],"pension_sources":[{"item":"老齢基礎年金 満額 令和8年度（67歳以下）","item_en":"Basic old-age pension, full amount, FY2026 (age 67 and under)","value":"月額70,608円（年額847,296円）","publisher":"日本年金機構","url":"https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html","quote":"国民年金（老齢基礎年金（満額））※1　70,608円","confidence":"fetched-and-read"},{"item":"老齢基礎年金 満額 令和7年度（参考）","item_en":"Basic old-age pension, full amount, FY2025 (reference)","value":"月額69,308円（年額831,700円）","publisher":"日本年金機構","url":"https://www.nenkin.go.jp/oshirase/taisetu/2025/202504/040102.html","quote":"国民年金（老齢基礎年金（満額））※1　69,308円","confidence":"fetched-and-read"},{"item":"報酬比例部分の計算式（平成15年4月以後）","item_en":"Earnings-related pension formula (from April 2003)","value":"平均標準報酬額 × 5.481/1000 × 被保険者期間の月数","publisher":"日本年金機構","url":"https://www.nenkin.go.jp/service/yougo/hagyo/hoshuhirei.html","quote":"平成15年4月以後：平均標準報酬額×5.481/1000×被保険者期間の月数","confidence":"fetched-and-read"},{"item":"標準報酬月額の上限","item_en":"Standard monthly remuneration cap","value":"65万円（第32等級）。2025年改正法により2027年9月68万円、2028年9月71万円、2029年9月75万円へ段階引上げ予定","publisher":"社労士系二次資料（複数一致）；厚労省一次PDFは取得不能","url":"https://www.chukidan.jp/navi/column/insurance/13503/","quote":"2027年9月：68万円へ引き上げ（33等級新設）、2028年9月：71万円へ引き上げ（34等級新設）、2029年9月：75万円へ引き上げ（35等級新設）","confidence":"secondary-converging"},{"item":"標準賞与額の上限","item_en":"Standard bonus cap","value":"150万円/回（厚年法第24条の4）","publisher":"社労士系二次資料","url":"https://kurasim.com/blog/bonus-social-insurance-explained","quote":"厚生年金は支給1回あたりの上限が150万円（厚年法第24条の4）","confidence":"secondary"},{"item":"厚生年金モデル年金 令和8年度（夫婦2人、参考）","item_en":"Employees' Pension model benefit, FY2026 (couple, reference)","value":"月額237,279円","publisher":"日本年金機構","url":"https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html","quote":"厚生年金（夫婦2人分の老齢基礎年金を含む標準的な年金額）※2　237,279円","confidence":"fetched-and-read"}],"policy":{"yomiuri":{"title":"外国人の永住許可要件を厳格化、「日本人の平均上回る年収水準」新指針に明記へ","date":"2026-07-25","url":"https://www.yomiuri.co.jp/politics/20260725-GYT1T00137/","income_quote":"日本人世帯の平均収入を上回る水準に継続して達している","pension_quote":"将来の年金の受給見込み額が厚生年金に30年加入した水準に達している、または不足分を賄えるだけの資産を有していること","timing_quote":"年収要件は１０月、その他は来年４月から適用する方針だ","spouse_quote":"日本人・永住者の配偶者の特例について、婚姻期間を3年から5年に、在留期間を1年から3年に、それぞれ延ばす方針","negative_quote":"義務教育の年齢の子どもを就学させていない場合や、日本の制度・慣習への理解が不十分な場合は消極的に評価する"},"asahi":{"title":"外国人の永住許可、「厚生年金30年水準」要求 入管庁が厳格化案","date":"2026-07-24","url":"https://news.yahoo.co.jp/articles/56b3334a41749eecfca395752cd41cb944865434","pension_quote":"年金の受給見込み額がこの年収水準で厚生年金に30年加入していた場合に受給できる額に達していることを原則求める","timing_quote":"10月1日付で改定し、来年4月の申請分から適用する方針だが、収入の水準については今年4月以降の申請にも適用する"},"kyodo":{"title":"政府、外国人の永住許可要件厳格化へ","date":"2026-07-25","url":"https://www.topics.or.jp/articles/-/1468487","quote":"年収が日本人世帯の平均を上回ることなどを原則として求める。"},"timing_discrepancy_note_ja":"適用時期については、2紙で書き方が違います。読売は「年収要件は10月から、その他は来年4月から」。朝日は「10月1日に改定し、来年4月の申請分から適用。ただし収入の水準は今年4月以降の申請にもさかのぼって適用」としています。実際にいつ、どの申請から効くのかは、正式なガイドラインを待つ必要があります。","timing_discrepancy_note_zh":"兩報對生效時間的說法並不一致。讀賣指年收要件由10月起、其餘由明年4月起實施；朝日則指引於10月1日修訂、由明年4月的申請起適用，但收入水準會追溯至今年4月起的申請。實際由何時、哪一批申請開始生效，仍要待正式指引公布才能確定。","timing_discrepancy_note_en":"The two papers do not agree on when this takes effect. Yomiuri says the income rule starts in October and everything else next April. Asahi says the guideline is revised on 1 October and applies to filings from next April, but that the income standard reaches back to filings made from this April. Which reading is correct will only be clear once the official guideline is published.","current_guideline":{"title":"永住許可に関するガイドライン（令和8年2月24日改訂）","url":"https://www.moj.go.jp/isa/applications/resources/nyukan_nyukan50.html","note_ja":"現行ガイドラインに数値基準はありません。「日常生活において公共の負担にならず、その有する資産又は技能等から見て将来において安定した生活が見込まれること」という定性基準のみです。","spouse_exemption_quote":"ただし、日本人、永住者又は特別永住者の配偶者又は子である場合には、（１）及び（２）に適合することを要しない。","spouse_exemption_note_ja":"現行制度では日本人等の配偶者・子は独立生計要件（２）自体が免除されています。新しい年収・年金基準がこの免除をどう扱うかは報道されていません。","spouse_exemption_note_zh":"現行制度下日本人等的配偶及子女獲豁免獨立生計要件（２）。新的年收與年金基準將如何處理此項豁免，報道並未提及。","spouse_exemption_note_en":"Under the current system, spouses and children of Japanese nationals and the like are exempt from the independent-livelihood requirement (2) itself. How the new income and pension criteria will treat this exemption has not been reported.","continuity_quote":"原則として引き続き１０年以上本邦に在留していること。ただし、この期間のうち、就労資格（在留資格「技能実習」及び「特定技能１号」を除く。）又は居住資格をもって引き続き５年以上在留していることを要する。","continuity_quote_2":"現に有している在留資格について、出入国管理及び難民認定法施行規則別表第２に規定されている最長の在留期間をもって在留していること。","continuity_note_ja":"「引き続き」は中断のない在留を指します。10年のうち任意の5年を合算する趣旨ではなく、就労資格・居住資格による5年の期間は申請時点まで継続している必要があります（要件ウにより、申請時に有する在留資格が最長の在留期間であることも求められます）。なお、どの程度の出国で「引き続き」が途切れるかは、ガイドライン本文には定められていません。","continuity_note_zh":"「引き続き（持續）」指未曾中斷的在留。並非在10年之中任取5年合併計算，以工作資格或居住資格計算的5年期間必須持續至申請時點（根據要件ウ，申請時所持的在留資格亦須為最長的在留期間）。至於離境多久會令「持續」中斷，指引本文並未訂明。","continuity_note_en":"「引き続き」 means residence without interruption. It is not a matter of adding up any five years within the ten: the five years on a work or residential status must run continuously up to the time of application (requirement (c) additionally demands that the status held at that point carry the maximum period of stay). How long an absence from Japan breaks that continuity is not specified in the guideline itself."},"which_statistic_note_ja":"「日本人世帯の平均収入」がどの統計を指すかは公表されていません。本ツールは最も文言に近い国民生活基礎調査の全世帯平均を既定値とし、他の統計も選択できます。","which_statistic_note_zh":"「日本人住戶平均收入」指哪一項統計並未公布。本工具以字面上最接近的國民生活基礎調查全體住戶平均為預設值，並可選擇其他統計。","which_statistic_note_en":"The government has not published which statistic \"the average income of Japanese households\" refers to. This tool uses the all-household average of the Comprehensive Survey of Living Conditions, the figure closest to the reported wording, as the default; other statistics can be selected.","asset_rule_note_ja":"年金不足分を補う金融資産の換算方法は公表されていません。本ツールの「不足額×年数」換算は筆者の仮定です。","asset_rule_note_zh":"以金融資產補足年金差額的換算方法並未公布。本工具的「差額×年數」換算屬筆者假設。","asset_rule_note_en":"The method for converting a pension shortfall into required financial assets has not been published. This tool's \"shortfall × years\" conversion is the author's assumption.","fee_note_ja":"別件として、令和8年入管法等改正法（令和8年法律第32号、2026年6月5日公布）により、永住許可手数料の法律上の上限額が1万円から30万円へ引き上げられました（在留資格変更・期間更新は各10万円、施行は2027年3月31日までの間で政令が定める日）。具体的な金額は政令で定められ、政令案では約20万円と報じられています（二次資料）。低所得者等への減額・免除ガイドライン案の意見公募も2026年7月3日から実施されています。","fee_note_zh":"另一項修訂：根據令和8年入管法等改正法（令和8年法律第32號，2026年6月5日公布），永住許可手續費的法定上限由1萬日圓提高至30萬日圓（在留資格變更及期間更新各為10萬日圓，施行日期由政令在2027年3月31日前訂定）。具體金額由政令訂定，政令草案據報約為20萬日圓（二次資料）。就低收入者等的減免指引草案，亦已於2026年7月3日展開公眾諮詢。","fee_note_en":"Separately, the FY2026 amendment to the Immigration Control Act (Act No. 32 of 2026, promulgated 5 June 2026) raised the statutory cap on the permanent-residency fee from ¥10,000 to ¥300,000 (¥100,000 each for status changes and period renewals; the effective date is to be set by cabinet order on or before 31 March 2027). The specific amount is set by cabinet order and is reported at about ¥200,000 (secondary source). A public comment on a guideline for reducing or waiving fees for low-income applicants has also been open since 3 July 2026.","fee_sources":[{"item":"令和8年入管法等改正法について（手数料上限引上げ等）","item_en":"FY2026 amendment to the Immigration Control Act (fee-cap increase, etc.)","publisher":"出入国在留管理庁","url":"https://www.moj.go.jp/isa/01_00643.html","quote":"在留資格の変更許可等に係る手数料に関する改正規定 →令和９年３月３１日までの間において政令で定める日","confidence":"fetched-and-read"},{"item":"改正法の概要（手数料上限額：永住許可30万円）","item_en":"Outline of the amendment (fee cap: ¥300,000 for permanent residency)","publisher":"出入国在留管理庁","url":"https://www.moj.go.jp/isa/content/001464339.pdf","quote":"入管法上の手数料の額の上限額を以下のとおり引き上げる。〇 在留資格の変更許可 → １０万円 〇 在留期間の更新許可 → １０万円 〇 永住許可 → ３０万円","confidence":"fetched-and-read"},{"item":"手数料減額・免除ガイドライン案 意見公募（2026年7月3日掲載）","item_en":"Public comment on the fee reduction/waiver guideline (posted 3 July 2026)","publisher":"出入国在留管理庁","url":"https://www.moj.go.jp/isa/05_00055.html","quote":"経済的困難その他特別の理由により手数料を減額し、又は免除することが相当である者","confidence":"fetched-and-read"},{"item":"政令案の具体額（永住許可 約20万円）","item_en":"Specific amount in the cabinet-order draft (permanent residency ~¥200,000)","publisher":"行政書士法人Tree（二次資料）","url":"https://office-tree.jp/blog/immigration/zairyu-tesuryo-seireian-public-comment-2026/","quote":"永住20万円・更新最大7万5000円","confidence":"secondary"}],"hsp_note_ja":"高度専門職ポイント特例（70点3年・80点1年）が新基準の対象になるかは、2026年7月24日・25日時点のどの報道にも言及がありません。","hsp_note_zh":"高度專門職積分特例（70分3年・80分1年）是否受新基準規限，截至2026年7月24日至25日的報道均未提及。","hsp_note_en":"Whether the Highly Skilled Professional points route (70 points/3 years, 80 points/1 year) will be subject to the new criteria is not mentioned in any reporting as of 24–25 July 2026."},"routes":[{"id":"general","ja":"原則（就労等）","zh":"一般（工作等）","en":"General (employment, etc.)","period_ja":"原則として引き続き10年以上在留（うち就労資格・居住資格で引き続き5年以上、技能実習・特定技能1号を除く）","period_zh":"原則上持續在留10年以上（其中須以工作資格或居住資格持續在留5年以上，技能實習及特定技能1號除外）","period_en":"10+ years' continuous residence as a rule (of which 5+ years continuously on a work or residential status; Technical Intern Training and Specified Skilled Worker (i) excluded)","change_ja":"在留期間の変更報道なし。年収・年金基準の対象","change_zh":"在留期間未見變更報道。受年收與年金基準規限","change_en":"No reported change to the residence period. Subject to the income and pension criteria."},{"id":"spouse","ja":"日本人・永住者・特別永住者の配偶者","zh":"日本人・永住者・特別永住者的配偶","en":"Spouse of a Japanese national, permanent resident, or special permanent resident","period_ja":"現行：婚姻3年＋在留1年 → 案：婚姻5年＋在留3年","period_zh":"現行：婚姻3年＋在留1年 → 草案：婚姻5年＋在留3年","period_en":"Current: 3 years married + 1 year residence → Draft: 5 years married + 3 years residence","change_ja":"期間延長を読売が報道。現行は独立生計要件が免除（新基準での扱いは未報道）","change_zh":"讀賣報道年期延長。現行豁免獨立生計要件（新基準下如何處理未見報道）","change_en":"Yomiuri reports the periods will be extended. Currently exempt from the independent-livelihood requirement (treatment under the new criteria not reported)."},{"id":"child","ja":"日本人等の実子等","zh":"日本人等的親生子女等","en":"Biological child, etc., of a Japanese national or the like","period_ja":"在留1年以上","period_zh":"在留1年以上","period_en":"1+ year of residence","change_ja":"変更報道なし","change_zh":"未見變更報道","change_en":"No reported change."},{"id":"teijusha","ja":"定住者","zh":"定住者","en":"Long-Term Resident","period_ja":"定住者資格で在留5年以上","period_zh":"以定住者資格在留5年以上","period_en":"5+ years of residence on Long-Term Resident status","change_ja":"変更報道なし","change_zh":"未見變更報道","change_en":"No reported change."},{"id":"refugee","ja":"難民・補完的保護対象者","zh":"難民及補完保護對象","en":"Recognized refugee / person under complementary protection","period_ja":"認定後5年以上","period_zh":"獲認定後5年以上","period_en":"5+ years of residence after recognition","change_ja":"変更報道なし（現行は独立生計要件が免除）","change_zh":"未見變更報道（現行豁免獨立生計要件）","change_en":"No reported change (currently exempt from the independent-livelihood requirement)."},{"id":"hsp70","ja":"高度専門職ポイント70点","zh":"高度專門職積分70分","en":"Highly Skilled Professional, 70 points","period_ja":"70点以上を維持して3年","period_zh":"維持70分以上滿3年","period_en":"Maintain 70+ points for 3 years","change_ja":"新基準の適用有無は未報道","change_zh":"是否適用新基準未見報道","change_en":"Whether the new criteria apply is not reported."},{"id":"hsp80","ja":"高度専門職ポイント80点","zh":"高度專門職積分80分","en":"Highly Skilled Professional, 80 points","period_ja":"80点以上を維持して1年","period_zh":"維持80分以上滿1年","period_en":"Maintain 80+ points for 1 year","change_ja":"新基準の適用有無は未報道","change_zh":"是否適用新基準未見報道","change_en":"Whether the new criteria apply is not reported."},{"id":"jskip","ja":"特別高度人材（J-Skip）","zh":"特別高度人才（J-Skip）","en":"Special Highly Skilled Professional (J-Skip)","period_ja":"在留1年","period_zh":"在留1年","period_en":"1 year of residence","change_ja":"変更報道なし","change_zh":"未見變更報道","change_en":"No reported change."},{"id":"contribution","ja":"我が国への特別な貢献","zh":"對日本有特別貢獻","en":"Special contribution to Japan","period_ja":"在留5年以上","period_zh":"在留5年以上","period_en":"5+ years of residence","change_ja":"変更報道なし","change_zh":"未見變更報道","change_en":"No reported change."}],"practitioner_baseline":{"note_ja":"参考：現行実務の目安（行政書士等の経験則、公式基準ではありません）は単身で年収300万〜400万円程度、扶養1人につき50万〜80万円の上乗せとされてきました。新基準案の575万円水準はこの実務水準を大きく上回ります。","note_zh":"參考：現行實務指標（行政書士等的經驗法則，並非官方基準）為單身年收約300萬至400萬日圓，每名受養人另加50萬至80萬日圓。新基準案的575萬日圓水準遠高於此實務水準。","note_en":"For reference: the current practical rule of thumb (administrative scriveners' experience, not an official standard) has been roughly ¥3M–4M annual income for a single applicant, plus ¥500k–800k per dependent. The draft's ¥5.75M level is well above this practical benchmark.","sources":[{"url":"https://www.officeohno.com/challenge-permanent-resident/income/","quote":"目安となる年収額が、300万円／扶養家族1名で70～80万円程度、年収額の上乗せが必要"},{"url":"https://eijuu.kyoka-ok.com/content/nensyu.html","quote":"年収350万円前後／300万円でも厳しいです／扶養家族1人増える度に年収が50万円から70万円追加"},{"url":"https://visa-sos.com/16403453373887","quote":"法律上『300万円』という明確な基準はどこにも存在しません／400万円前後か、できれば400万円台前半程度"}]}}</script>
+<script type="application/json" id="params-data">{"meta":{"generated":"2026-08-04","version":"2.0.0","generator":"jppr-cal (Sam Yip, samyip.net)","author":"Yip, Kam-lung Sam","orcid":"0009-0006-3813-636X","url":"https://www.samyip.net/jp-pr-calculator/","repo":"https://github.com/samyipstt/jp-pr-calculator","doi_concept":"10.5281/zenodo.21650248","doi_version":"10.5281/zenodo.21650249","policy_status":"PUBLISHED DRAFT — 出入国在留管理庁「永住許可に関するガイドライン改定案」公表 2026-08-04, e-Gov public comment case 315000140 (deadline 2026-09-04 00:00 JST). v2.0.0 is built on the PRIMARY text (13pp PDF, archived by the author), not on press reporting. Two structural corrections follow from it: (1) the pension is judged 同一生計世帯単位, with the bar raised by the spouse's Category-3 equivalent so a non-earning spouse is exactly neutral; (2) a shortfall may be met by 補填資産 (offsetting financial assets) on an age-dependent threshold — NO figures are published, so this is described but not quantified. Revision date is still blank (○月○日) in the draft.","provenance":"Verified findings in research/RESEARCH.md. Every figure below carries its publisher, source URL and, where applicable, a verbatim Japanese quotation. The raw multi-agent research log is retained privately and is not part of the public release."},"calc":{"H_default":5752000,"F":847296,"F_fiscal_year":"令和8年度 (FY2026)","k":0.005481,"cap_m":650000,"cap_b":1500000,"n_bonus":2,"y_cap":25},"benchmarks":[{"id":"kiso_all","label_ja":"国民生活基礎調査 全世帯平均所得（既定・報道の文言に最も近い）","label_zh":"國民生活基礎調查 全體住戶平均所得（預設，最接近報道用語）","label_en":"Comprehensive Survey of Living Conditions — average income, all households (default; closest to the reported wording)","value":5752000,"year":"2024年所得（2025年調査、2026-07-15公表）","publisher":"厚生労働省","url":"https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/03.pdf","quote":"2024（令和６）年の１世帯当たり平均所得金額は、「全世帯」が 575 万 2 千円となっている。","confidence":"fetched-and-read"},{"id":"kiso_median","label_ja":"国民生活基礎調査 中央値（参考：全世帯の61.5%は平均以下）","label_zh":"國民生活基礎調查 中位數（參考：61.5%住戶低於平均）","label_en":"Comprehensive Survey of Living Conditions — median income (61.5% of households fall below the mean)","value":4510000,"year":"2024年所得","publisher":"厚生労働省","url":"https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/03.pdf","quote":"中央値…は 451 万円であり、平均所得金額（575 万 2 千円）以下の割合は 61.5％となっている。","confidence":"fetched-and-read"},{"id":"kiso_children","label_ja":"国民生活基礎調査 児童のいる世帯平均","label_zh":"國民生活基礎調查 有兒童住戶平均","label_en":"Comprehensive Survey of Living Conditions — average, households with children","value":8573000,"year":"2024年所得","publisher":"厚生労働省","url":"https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/03.pdf","quote":"「児童のいる世帯」が 857 万 3 千円となっている。","confidence":"fetched-and-read"},{"id":"kiso_nonelderly","label_ja":"国民生活基礎調査 高齢者世帯以外の世帯平均","label_zh":"國民生活基礎調查 高齡住戶以外住戶平均","label_en":"Comprehensive Survey of Living Conditions — average, non-elderly households","value":7007000,"year":"2024年所得","publisher":"厚生労働省","url":"https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/03.pdf","quote":"「高齢者世帯以外の世帯」が 700 万 7 千円となっている。","confidence":"fetched-and-read"},{"id":"nta_wage","label_ja":"国税庁 民間給与実態統計 平均給与（給与所得者個人ベース）","label_zh":"國稅廳 民間薪俸實態統計 平均薪俸（受薪者個人基準）","label_en":"National Tax Agency — average salary (individual wage-earner basis)","value":4780000,"year":"令和6年分（2024年）","publisher":"国税庁","url":"https://www.nta.go.jp/information/release/kokuzeicho/2025/minkan_2025/pdf/01.pdf","quote":"平均給与は 478 万円（前年比 3.9％増）。","confidence":"fetched-and-read"},{"id":"kakei_workers","label_ja":"家計調査 勤労者世帯実収入×12（月65万3,901円、年換算は筆者の計算）","label_zh":"家計調查 受僱住戶實收入×12（月653,901日圓，年換算為筆者計算）","label_en":"Family Income and Expenditure Survey — worker households, monthly income ×12 (annualization is the author's)","value":7846812,"year":"2025年平均","publisher":"総務省統計局","url":"https://www.stat.go.jp/data/kakei/sokuhou/tsuki/pdf/fies_gaikyo2025.pdf","quote":"実収入は、１世帯当たり１か月平均653,901円で…（年換算値は公表値ではなく12倍した参考値）","confidence":"fetched-and-read; annualization is our arithmetic"}],"pension_sources":[{"item":"老齢基礎年金 満額 令和8年度（67歳以下）","item_en":"Basic old-age pension, full amount, FY2026 (age 67 and under)","value":"月額70,608円（年額847,296円）","publisher":"日本年金機構","url":"https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html","quote":"国民年金（老齢基礎年金（満額））※1　70,608円","confidence":"fetched-and-read"},{"item":"老齢基礎年金 満額 令和7年度（参考）","item_en":"Basic old-age pension, full amount, FY2025 (reference)","value":"月額69,308円（年額831,700円）","publisher":"日本年金機構","url":"https://www.nenkin.go.jp/oshirase/taisetu/2025/202504/040102.html","quote":"国民年金（老齢基礎年金（満額））※1　69,308円","confidence":"fetched-and-read"},{"item":"報酬比例部分の計算式（平成15年4月以後）","item_en":"Earnings-related pension formula (from April 2003)","value":"平均標準報酬額 × 5.481/1000 × 被保険者期間の月数","publisher":"日本年金機構","url":"https://www.nenkin.go.jp/service/yougo/hagyo/hoshuhirei.html","quote":"平成15年4月以後：平均標準報酬額×5.481/1000×被保険者期間の月数","confidence":"fetched-and-read"},{"item":"標準報酬月額の上限","item_en":"Standard monthly remuneration cap","value":"65万円（第32等級）。2025年改正法により2027年9月68万円、2028年9月71万円、2029年9月75万円へ段階引上げ予定","publisher":"社労士系二次資料（複数一致）；厚労省一次PDFは取得不能","url":"https://www.chukidan.jp/navi/column/insurance/13503/","quote":"2027年9月：68万円へ引き上げ（33等級新設）、2028年9月：71万円へ引き上げ（34等級新設）、2029年9月：75万円へ引き上げ（35等級新設）","confidence":"secondary-converging"},{"item":"標準賞与額の上限","item_en":"Standard bonus cap","value":"150万円/回（厚年法第24条の4）","publisher":"社労士系二次資料","url":"https://kurasim.com/blog/bonus-social-insurance-explained","quote":"厚生年金は支給1回あたりの上限が150万円（厚年法第24条の4）","confidence":"secondary"},{"item":"厚生年金モデル年金 令和8年度（夫婦2人、参考）","item_en":"Employees' Pension model benefit, FY2026 (couple, reference)","value":"月額237,279円","publisher":"日本年金機構","url":"https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html","quote":"厚生年金（夫婦2人分の老齢基礎年金を含む標準的な年金額）※2　237,279円","confidence":"fetched-and-read"}],"policy":{"yomiuri":{"title":"外国人の永住許可要件を厳格化、「日本人の平均上回る年収水準」新指針に明記へ","date":"2026-07-25","url":"https://www.yomiuri.co.jp/politics/20260725-GYT1T00137/","income_quote":"日本人世帯の平均収入を上回る水準に継続して達している","pension_quote":"将来の年金の受給見込み額が厚生年金に30年加入した水準に達している、または不足分を賄えるだけの資産を有していること","timing_quote":"年収要件は１０月、その他は来年４月から適用する方針だ","spouse_quote":"日本人・永住者の配偶者の特例について、婚姻期間を3年から5年に、在留期間を1年から3年に、それぞれ延ばす方針","negative_quote":"義務教育の年齢の子どもを就学させていない場合や、日本の制度・慣習への理解が不十分な場合は消極的に評価する"},"asahi":{"title":"外国人の永住許可、「厚生年金30年水準」要求 入管庁が厳格化案","date":"2026-07-24","url":"https://news.yahoo.co.jp/articles/56b3334a41749eecfca395752cd41cb944865434","pension_quote":"年金の受給見込み額がこの年収水準で厚生年金に30年加入していた場合に受給できる額に達していることを原則求める","timing_quote":"10月1日付で改定し、来年4月の申請分から適用する方針だが、収入の水準については今年4月以降の申請にも適用する"},"kyodo":{"title":"政府、外国人の永住許可要件厳格化へ","date":"2026-07-25","url":"https://www.topics.or.jp/articles/-/1468487","quote":"年収が日本人世帯の平均を上回ることなどを原則として求める。"},"timing_discrepancy_note_ja":"改定案 第6は「本ガイドラインの改定は令和９年４月１日以降の申請から適用します。ただし、上記第２の４（２）【収入】及び第２の５（７）【公共の負担】は、本ガイドラインの改定日から６か月前の日以降の申請であって、かつ、改定日において申請中である案件にも適用します」と定めています。概要はこれを「令和９年４月から（収入に関する要素は本年１０月施行）」と要約しています。報道が「今年4月の申請分から」と書いたのは、改定日を2026年10月1日と仮定した場合の帰結です。正確には、改定日の6か月前以降に申請され、かつ改定日の時点でなお審査中の案件が対象となります。改定案の表紙は「最終改定令和８年○月○日」と日付が空欄で、改定日はまだ確定していません。","timing_discrepancy_note_zh":"修訂草案第6條訂明：「本指引的修訂自令和9年4月1日以後的申請適用。惟上述第2之4（2）【收入】及第2之5（7）【公共負擔】，亦適用於本指引修訂日起計6個月前之日以後提出、且於修訂日仍在審查中的案件。」概要將此撮要為「自令和9年4月起（收入相關要素於本年10月施行）」。報道所稱「自今年4月的申請起」，是假設修訂日為2026年10月1日的推論。準確而言，適用對象為修訂日6個月前以後提出、且於修訂日仍在審查中的案件。草案封面載「最終修訂令和8年○月○日」，日期從缺，修訂日尚未確定。","timing_discrepancy_note_en":"Section 6 of the draft provides that the revision applies to applications made on or after 1 April 2027, except that the income element (2-4(2)) and the public-burden element (2-5(7)) also apply to applications filed within the six months before the revision date that are still under examination on that date. The one-page summary renders this as 'from April 2027, with the income element taking effect in October this year'. The press line that it applies 'from applications made this April' follows only if the revision date is 1 October 2026. The cover of the draft still reads 'last revised [blank] 2026', so the revision date is not yet fixed.","current_guideline":{"title":"永住許可に関するガイドライン（令和8年2月24日改訂）","url":"https://www.moj.go.jp/isa/applications/resources/nyukan_nyukan50.html","note_ja":"現行ガイドラインに数値基準はありません。「日常生活において公共の負担にならず、その有する資産又は技能等から見て将来において安定した生活が見込まれること」という定性基準のみです。","spouse_exemption_quote":"ただし、日本人、永住者又は特別永住者の配偶者又は子である場合には、（１）及び（２）に適合することを要しない。","spouse_exemption_note_ja":"現行制度では日本人等の配偶者・子は独立生計要件（２）自体が免除されています。新しい年収・年金基準がこの免除をどう扱うかは報道されていません。","spouse_exemption_note_zh":"現行制度下日本人等的配偶及子女獲豁免獨立生計要件（２）。新的年收與年金基準將如何處理此項豁免，報道並未提及。","spouse_exemption_note_en":"Under the current system, spouses and children of Japanese nationals and the like are exempt from the independent-livelihood requirement (2) itself. How the new income and pension criteria will treat this exemption has not been reported.","continuity_quote":"原則として引き続き１０年以上本邦に在留していること。ただし、この期間のうち、就労資格（在留資格「技能実習」及び「特定技能１号」を除く。）又は居住資格をもって引き続き５年以上在留していることを要する。","continuity_quote_2":"現に有している在留資格について、出入国管理及び難民認定法施行規則別表第２に規定されている最長の在留期間をもって在留していること。","continuity_note_ja":"「引き続き」は中断のない在留を指します。10年のうち任意の5年を合算する趣旨ではなく、就労資格・居住資格による5年の期間は申請時点まで継続している必要があります（要件ウにより、申請時に有する在留資格が最長の在留期間であることも求められます）。なお、どの程度の出国で「引き続き」が途切れるかは、ガイドライン本文には定められていません。","continuity_note_zh":"「引き続き（持續）」指未曾中斷的在留。並非在10年之中任取5年合併計算，以工作資格或居住資格計算的5年期間必須持續至申請時點（根據要件ウ，申請時所持的在留資格亦須為最長的在留期間）。至於離境多久會令「持續」中斷，指引本文並未訂明。","continuity_note_en":"「引き続き」 means residence without interruption. It is not a matter of adding up any five years within the ten: the five years on a work or residential status must run continuously up to the time of application (requirement (c) additionally demands that the status held at that point carry the maximum period of stay). How long an absence from Japan breaks that continuity is not specified in the guideline itself."},"which_statistic_note_ja":"「日本人世帯の平均収入」がどの統計を指すかは公表されていません。本ツールは最も文言に近い国民生活基礎調査の全世帯平均を既定値とし、他の統計も選択できます。","which_statistic_note_zh":"「日本人住戶平均收入」指哪一項統計並未公布。本工具以字面上最接近的國民生活基礎調查全體住戶平均為預設值，並可選擇其他統計。","which_statistic_note_en":"The government has not published which statistic \"the average income of Japanese households\" refers to. This tool uses the all-household average of the Comprehensive Survey of Living Conditions, the figure closest to the reported wording, as the default; other statistics can be selected.","asset_rule_note_ja":"年金不足分を補う金融資産の換算方法は公表されていません。本ツールの「不足額×年数」換算は筆者の仮定です。","asset_rule_note_zh":"以金融資產補足年金差額的換算方法並未公布。本工具的「差額×年數」換算屬筆者假設。","asset_rule_note_en":"The method for converting a pension shortfall into required financial assets has not been published. This tool's \"shortfall × years\" conversion is the author's assumption.","fee_note_ja":"別件として、令和8年入管法等改正法（令和8年法律第32号、2026年6月5日公布）により、永住許可手数料の法律上の上限額が1万円から30万円へ引き上げられました。具体的な額を定める政令案は2026年7月3日に公表され、意見公募手続（パブリックコメント、e-Gov案件番号315000136）は2026年8月2日に締め切られました。政令案では永住許可は20万円、在留資格変更・期間更新は決定される在留期間に応じて1万円から7万5千円（電子申請は割引）とされ、施行期日は2026年10月1日とされています。手数料の減額は「生活保護法の要保護者に準ずる程度に困窮」かつ「人道上の配慮が必要」の双方に該当する場合に限られ、永住許可については日本人・永住者・特別永住者の配偶者又は子等に限り対象となり得ます。","fee_note_zh":"另一項修訂：根據令和8年入管法等改正法（令和8年法律第32號，2026年6月5日公布），永住許可手續費的法定上限由1萬日圓提高至30萬日圓。訂定具體金額的政令草案已於2026年7月3日公布，意見公募程序（公眾諮詢，e-Gov案件編號315000136）已於2026年8月2日截止。政令草案訂明永住許可為20萬日圓，在留資格變更及期間更新則按獲批的在留期間由1萬日圓至7萬5千日圓不等（電子申請可獲減免），施行日期為2026年10月1日。手續費減免僅限同時符合「困窮程度相當於生活保護法的要保護者」及「有人道上考慮需要」兩項條件者；就永住許可而言，更僅限日本人、永住者或特別永住者的配偶或子女等方有機會成為減免對象。","fee_note_en":"Separately, the FY2026 amendment to the Immigration Control Act (Act No. 32 of 2026, promulgated 5 June 2026) raised the statutory cap on the permanent-residency fee from ¥10,000 to ¥300,000. The cabinet order setting the actual amounts was published in draft on 3 July 2026; the formal public-comment period (e-Gov case 315000136) closed on 2 August 2026. The draft sets permanent residency at ¥200,000, and status changes and period renewals at ¥10,000 to ¥75,000 depending on the period of stay granted (with a discount for electronic filing), taking effect 1 October 2026. A fee reduction requires BOTH destitution comparable to a person requiring public assistance AND humanitarian grounds; for permanent residency it is available only to spouses and children of Japanese nationals, permanent residents or special permanent residents.","pubcomm":{"active":true,"case_no":"315000140","title_ja":"永住許可に関するガイドライン改定案に係る意見募集について","url":"https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=315000140&Mode=0","opened":"2026-08-04","deadline":"2026-09-04T00:00:00+09:00","deadline_label_ja":"2026年9月4日0時0分（実質9月3日いっぱい）","deadline_label_zh":"2026年9月4日0時0分（實際為9月3日截止）","deadline_label_en":"4 September 2026, 00:00 JST (effectively end of 3 September)","authority":"出入国在留管理庁","effective":"令和9年4月1日（収入に関する要素は改定日から）","case_no_2":"315000141","url_2":"https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=315000141&Mode=0","title_2_ja":"永住者の在留資格の取消しに関するガイドライン案","title_2_zh":"永住者在留資格取消指引草案","title_2_en":"draft guideline on revoking permanent residence","note_2_ja":"取消しガイドラインは別案件です。本ツールは取消しを試算しません。","note_2_zh":"取消指引為另一案件。本工具不試算取消。","note_2_en":"The revocation guideline is a separate case; this tool does not model revocation.","confidence":"primary — e-Gov attachments retrieved and archived 2026-08-04"},"fee_schedule":{"source":"政令案 案文（e-Gov 案件番号315000136）第二十五条","note_ja":"在留資格の変更・在留期間の更新は、決定される在留期間に応じた額。括弧内は電子申請の場合。","permanent_residence":200000,"tiers":[{"period_ja":"三月以下","period_en":"3 months or less","fee":10000,"online":null},{"period_ja":"三月超〜六月以下","period_en":"over 3 up to 6 months","fee":18000,"online":15000},{"period_ja":"六月超〜一年未満","period_en":"over 6 months, under 1 year","fee":25000,"online":21000},{"period_ja":"一年","period_en":"1 year","fee":33000,"online":27000},{"period_ja":"一年超〜三年未満","period_en":"over 1, under 3 years","fee":48000,"online":42000},{"period_ja":"三年以上〜五年未満","period_en":"3 to under 5 years","fee":64000,"online":56000},{"period_ja":"五年以上","period_en":"5 years or more","fee":75000,"online":65000}],"current_fee":6000,"confidence":"fetched-and-read"},"fee_sources":[{"item":"令和8年入管法等改正法について（手数料上限引上げ等）","item_en":"FY2026 amendment to the Immigration Control Act (fee-cap increase, etc.)","publisher":"出入国在留管理庁","url":"https://www.moj.go.jp/isa/01_00643.html","quote":"在留資格の変更許可等に係る手数料に関する改正規定 →令和９年３月３１日までの間において政令で定める日","confidence":"fetched-and-read"},{"item":"改正法の概要（手数料上限額：永住許可30万円）","item_en":"Outline of the amendment (fee cap: ¥300,000 for permanent residency)","publisher":"出入国在留管理庁","url":"https://www.moj.go.jp/isa/content/001464339.pdf","quote":"入管法上の手数料の額の上限額を以下のとおり引き上げる。〇 在留資格の変更許可 → １０万円 〇 在留期間の更新許可 → １０万円 〇 永住許可 → ３０万円","confidence":"fetched-and-read"},{"item":"手数料減額・免除ガイドライン案 意見公募（2026年7月3日掲載）","item_en":"Public comment on the fee reduction/waiver guideline (posted 3 July 2026)","publisher":"出入国在留管理庁","url":"https://www.moj.go.jp/isa/05_00055.html","quote":"経済的困難その他特別の理由により手数料を減額し、又は免除することが相当である者","confidence":"fetched-and-read"},{"item":"政令案の具体額（永住許可 約20万円）","item_en":"Specific amount in the cabinet-order draft (permanent residency ~¥200,000)","publisher":"行政書士法人Tree（二次資料）","url":"https://office-tree.jp/blog/immigration/zairyu-tesuryo-seireian-public-comment-2026/","quote":"永住20万円・更新最大7万5000円","confidence":"secondary"}],"hsp_note_ja":"高度専門職ポイント特例（70点3年・80点1年）は、改定案 第3の6〜8にそのまま残り、点数・年数の変更はありません。ただし在留年数の特例であって、独立生計要件（年収・年金）の免除ではありません。なお日本語能力（B1相当）については、高度人材外国人及びその家族は考慮要素としない旨が明記されています（案 第2の5(8)）。","hsp_note_zh":"高度專門職積分特例（70分3年・80分1年）在修訂草案第3之6至8原樣保留，分數與年數均無變動。惟此僅為在留年數的特例，並非豁免獨立生計要件（年收・年金）。另就日語能力（B1相當），草案明確指出高度人才外國人及其家屬不列為考慮要素（案 第2之5(8)）。","hsp_note_en":"The Highly Skilled Professional points route (70 points/3 years, 80 points/1 year) survives unchanged in the draft at 第3-6 to 8 — no change to points or years. It is an exemption from the residence-period rule only, not from the self-sufficiency test on income and pension. The draft does expressly disapply the B1 language element to highly skilled professionals and their families (第2-5(8)).","nikkei":{"title":"永住許可、年収・年金要件を厳格化へ","date":"2026-07-25","note_ja":"日経も同日に報道。年収・年金の骨子は他3紙と一致。","note_zh":"日經同日報道，年收與年金骨幹與其餘三報一致。","note_en":"Nikkei reported the same package on the same day; the income and pension core matches the other three outlets."},"language_requirement":{"quote_ja":"「日本語教育の参照枠」（令和３年１０月１２日文化審議会国語分科会報告）における日本語能力の熟達度のうち、Ｂ１相当レベル以上の日本語能力を有しているかを考慮要素とします。","gaiyo_ja":"CEFR（日本語教育参照枠）・B1相当（自立した言語使用者）を求める","exemptions_ja":"高度人材外国人・その家族、初等又は中等教育を累計6年以上受けた者、永住者の子（親がB1相当以上かつ本邦出生に限る）等","source":"永住許可に関するガイドライン（案）第2の5（8）／概要","confidence":"primary"},"national_interest":{"reported_by":"朝日新聞 2026-07-29 朝刊3面 囲み記事「新たに永住許可の審査で考慮するポイント」","points":["申請者の世帯年収が、日本人世帯の平均収入を上回る水準に継続して達している","将来の年金の受給見込み額が、上記の年収水準で厚生年金に30年加入していた水準に達している","積極的かつ具体的に日本に利益をもたらす","Ｂ１相当（自立した言語使用者）レベル以上の日本語能力（高度人材外国人などを除く）","日本の制度やルールへの一定水準以上の理解度","学齢期の子がいる場合は、小中学校に通学させている"],"note_ja":"朝日が改定案の考慮ポイントを6項目で報じた。読売は「制度・慣習への理解が不十分な場合は消極評価」と報じている。「一定水準以上の理解度」「積極的かつ具体的に利益をもたらす」の判定基準は示されていない。","note_zh":"朝日就修訂草案的考慮要點報道了6個項目。讀賣則報道「對制度及慣習理解不足者會獲消極評價」。至於「一定水準以上的理解程度」及「積極而具體地帶來利益」應如何判定，草案並未列出任何標準。","note_en":"Asahi itemised six factors from the revision. Yomiuri reported that insufficient understanding of Japanese systems and customs draws a negative assessment. No criterion is given for \"a certain level of understanding\" or for \"bringing positive and concrete benefit to Japan\".","confidence":"press-reported (PI-checked transcription)"},"legal_structure":{"basis":"出入国管理及び難民認定法 第22条第2項","independent_livelihood":["年収","年金の受給見込み額","金融資産"],"national_interest":["日本語能力（共同のみ）","制度・生活習慣への理解（読売のみ）","義務教育年齢の子の就学（読売）"],"note_ja":"報じられた改定案は、永住許可の3要件のうち「独立生計要件」と「国益要件」の2つに手を入れる形。年収・年金・資産は独立生計要件、日本語能力・制度理解・子の就学は国益要件に分類される。","note_zh":"修訂草案所變動者，為永住許可三項要件之中的「獨立生計要件」與「國益要件」兩項。年收、年金及資產屬獨立生計要件；日語能力、制度理解及子女就學則屬國益要件。","note_en":"The reported revision touches two of the three statutory limbs: the independent-livelihood test (income, projected pension, financial assets) and the national-interest test (language, understanding of systems, children's schooling)."},"guideline_pubcomm_note_ja":"永住許可ガイドラインの改定案そのものについて、2026年8月4日から意見公募が実施されている（e-Gov 案件番号315000140、締切2026年9月4日0時0分）。永住者の在留資格の取消しに関するガイドライン案は別案件（315000141、同締切）。手数料の政令案に係る意見公募（315000136・315000137）は2026年8月2日に締め切られた。","guideline_pubcomm_note_zh":"就永住許可指引的修訂草案本身，自2026年8月4日起實施意見公募（e-Gov案件編號315000140，截止2026年9月4日0時0分）。永住者在留資格取消指引草案為另一案件（315000141，截止日期相同）。手續費政令草案的意見公募（315000136及315000137）已於2026年8月2日截止。","guideline_pubcomm_note_en":"The draft revised guideline itself has been open for public comment since 4 August 2026 (e-Gov case 315000140, closing 4 September 2026 00:00 JST). The draft guideline on revoking permanent residence is a separate case (315000141, same deadline). The consultation on the fee cabinet order (315000136 and 315000137) closed on 2 August 2026.","household_income":{"reported_by":"朝日新聞 2026-07-28 デジタル／2026-07-29 朝刊3面（二階堂友紀）","quote":"世帯人数が５人以上の場合は、世帯人数に応じた年収水準額に「生活費などの増加分を加算する」","facts":["年収基準は単一額ではなく世帯人数に応じた額とする","申請者の年収と同じ世帯の家族の年収を合算して判定する","家族滞在等の在留資格の家族が資格外活動許可で得た収入は合算しない","扶養親族は同居でなくてよく、外国に住む親族を含めて世帯人数に算入する","世帯人数5人以上なら生活費などの増加分を加算する"],"note_ja":"世帯人数別の具体的な金額は改定案にも公表されていない。本ツールは国民生活基礎調査 第036表の世帯人員別平均所得を代入し、既定では全世帯平均575.2万円を下限とする。構造上の含意として、海外に住む扶養親族は世帯人数を増やす一方で合算所得には寄与しないため、基準だけが上がる。","note_zh":"按世帯人數的具體金額於修訂草案中亦未公布。本工具採用國民生活基礎調查第036表按世帯人員的平均所得，並以全體住戶平均575.2萬日圓為預設下限。結構上的含意為：居於海外的受扶養親屬會增加世帯人數，卻不計入合算收入，故僅推高門檻。","note_en":"The draft publishes no per-household-size figures either. This tool substitutes the household-size means from Table 036 of the Comprehensive Survey of Living Conditions, floored by default at the 5,752,000 all-household mean. Structurally, dependants living abroad raise the household count without contributing to the aggregated income, so they raise the bar alone.","confidence":"press-reported (PI-checked transcription)"},"livelihood_exception":{"reported_by":"朝日新聞 2026-07-29 朝刊3面","quote":"「公共の負担」になっている場合や、その恐れが現実的で、そうした状況に至ったことに特段の事情が認められない場合は、審査でマイナスの評価をする","note_ja":"入管難民法は日本人・永住者・特別永住者の配偶者や子、難民認定者らについて独立生計要件を満たさなくても永住許可できると定める。改定案はこの例外に、世帯が「公共の負担」になっている等の場合はマイナス評価と明記。ただし「家族単位での在留の安定」「人道的な配慮」を重視して総合判断するとしている。政府関係者は、従来も同様の観点で審査しており今回改めて明記したものと説明している。","note_zh":"入管難民法本身容許日本人、永住者及特別永住者的配偶與子女，以及難民認定者，即使未符合獨立生計要件亦可獲准永住。修訂草案於此例外之上加入一句：倘該住戶現已成為「公共負擔」，或有現實的相關風險，仍可作消極評價。","note_en":"The Act already allows permanent residence without the independent-livelihood test for spouses and children of Japanese nationals, permanent residents and special permanent residents, and for recognised refugees. The revision adds that where such a household is, or realistically risks becoming, a \"public burden\" without special circumstances, this counts against the application — while stability of the family unit and humanitarian considerations are weighed overall.","confidence":"press-reported (PI-checked transcription)"},"edition_divergence":{"note_ja":"朝日の7/28デジタル版と7/29朝刊では記述が異なる。①デジタルにある「悪質な永住者」を容認し続けると「その他の永住者への偏見につながる恐れ」という政府の正当化論理は、朝刊では削除されている（政府の主張の紹介であり朝日の評価ではない）。②遡及適用の明言「今年4月の申請分にさかのぼって適用される」はデジタルのみで、朝刊には適用時期の記述がない。→ 適用時期は各紙の間だけでなく、朝日の版の間でも断定度が異なる。","note_zh":"朝日7月28日電子版與7月29日朝刊的寫法有異。①電子版載有政府的正當化論述——縱容「悪質な永住者」將「導致其他永住者受到偏見」——該段於朝刊中整段刪去（此為政府主張，並非朝日的評價）。②「追溯適用至今年4月的申請」一語僅見於電子版，朝刊並無記載適用時期。由此可見，適用時期不僅各報說法不一，即使同為朝日，不同版本的斷定程度亦有差別。","note_en":"Asahi's 28 July digital and 29 July print texts differ. The government's justification — that tolerating \"malicious permanent residents\" risks prejudice against others — appears only in digital and was cut from print (it is the government's argument, reported, not Asahi's assessment). The flat statement that the income standard applies retroactively to April filings also appears only in digital.","confidence":"PI-checked comparison of both editions"},"asahi_household":{"title":"永住許可の年収水準、外国の親族含む扶養5人以上で加算　入管庁方針","title_print":"永住要件年収、家族数で増　海外含め５人以上なら　入管庁改定案","date":"2026-07-28","date_print":"2026-07-29","edition_note_ja":"デジタル版2026年7月28日15時51分／印刷版は2026年7月29日朝刊3面。見出しと本文が版で異なります。","edition_note_zh":"數碼版2026年7月28日15時51分／印刷版為2026年7月29日朝刊第3版。標題與內文按版本而異。","edition_note_en":"Digital 28 July 2026 15:51; print 29 July 2026, morning edition p.3. Headline and text differ between editions.","byline":"二階堂友紀","url":"https://www.asahi.com/articles/ASV7X1JSJV7XUTIL00KM.html","household_quote":"新たな年収水準は、世帯人数に応じた額とする。改定案は、申請者の年収と、同じ世帯の家族の年収を合算した額でみると説明。","shikakugai_quote":"家族滞在など就労を目的としない在留資格の家族が資格外活動の許可を受けてアルバイトなどで得た収入は合算しないとした。","overseas_quote":"申請者が扶養する親族は同居していなくても世帯人数に含めるとし、外国に住む親族を含むと明記。","fiveplus_quote":"世帯人数が5人以上の場合は、世帯人数に応じた年収水準額に「生活費などの増加分を加算する」","retro_quote":"新たな年収水準については、10月1日のガイドライン改定後、今年4月の申請分にさかのぼって適用される。","retro_note_ja":"この一文はデジタル版のみ。印刷版（7/29）に適用時期の記述はありません。朝日の中でも版によって断定度が異なります。","retro_note_zh":"此句僅見於數碼版。印刷版（7/29）並無適用時期的描述。即使同為朝日，斷定程度亦因版本而異。","retro_note_en":"This sentence appears only in the digital edition; the print edition of 29 July says nothing about timing. Even within Asahi, the degree of assertion differs by edition.","kokueki_quote":"◆Ｂ１相当（自立した言語使用者）レベル以上の日本語能力（高度人材外国人などを除く）／◆日本の制度やルールへの一定水準以上の理解度／◆学齢期の子がいる場合は、小中学校に通学させている","exception_quote":"これらの人たちが属する世帯が「公共の負担」になっている場合や、その恐れが現実的で、そうした状況に至ったことに特段の事情が認められない場合は、審査でマイナスの評価をする","confidence":"print edition transcribed by the author; digital lede and metadata fetched"},"application_timing":{"quote_ja":"本ガイドラインの改定は令和９年４月１日以降の申請から適用します。ただし、上記第２の４（２）及び第２の５（７）は、本ガイドラインの改定日から６か月前の日以降の申請であって、かつ、改定日において申請中である案件にも適用します。","gaiyo_ja":"令和９年４月から（収入に関する要素は本年１０月施行）","note_ja":"「今年4月の申請分から」という報道は、改定日を2026年10月1日と仮定した場合の帰結。正確には改定日の6か月前以降に申請され、かつ改定日時点でなお審査中の案件。改定日は案では空欄（○月○日）。","source":"永住許可に関するガイドライン（案）第6 / 概要1頁","confidence":"primary"},"assets_offset":{"quote_ja":"受給見込額が受給年金水準に達しない場合であっても、申請時点において、受給年金水準に不足する生活資金を補填可能な金融資産（以下「補填資産」といいます。）を有すると認められるときは、受給見込額が受給年金水準の額に達しているものと評価します。","quote_age_ja":"若年であるほど長期にわたって金融資産が形成可能であることを考慮して、補填資産額の基準は、申請時の年齢に応じたものとし、若年の申請者の場合は、年金の受給開始年齢に近い申請者の場合に比べ、補填資産額の基準は低いものとなります。","modelled":false,"why_not_modelled":"金額が案に一切記載されていないため数値化できない。機構のみ説明する。","source":"永住許可に関するガイドライン（案）第2の4（3）","confidence":"primary"},"pension_household_rule":{"quote_ja":"受給年金水準及び補填資産額についても、原則として同一生計世帯単位で判断します。配偶者がいる場合には、申請者及び配偶者の受給見込額を合算し、これが、受給年金水準の額に、配偶者が申請者と同期間被扶養者として国民年金の第３号被保険者であった場合において受給可能な年金の見込額を加算した額に達しているかを考慮要素とし、補填資産額もこれに応じて加算します。","implication_ja":"両辺に第3号相当額が加わるため、非就労の配偶者は厳密に中立。就労配偶者の報酬比例部分のみが純増となる。","source":"永住許可に関するガイドライン（案）第2の4（3）","confidence":"primary"},"spouse_exception":{"quote_ja":"日本人、永住者及び特別永住者の配偶者の場合、実体を伴った婚姻生活が５年以上継続し、かつ、引き続き３年以上本邦に在留していること。","previous_ja":"婚姻3年以上かつ在留1年以上","source":"永住許可に関するガイドライン（案）第3の1","confidence":"primary"},"open_question_average_basis":{"question_ja":"「世帯人数に応じた日本人世帯の平均収入」の平均は、高齢者世帯を含む全世帯で算出するのか、勤労世代に限るのか。","why_it_matters_ja":"単身世帯の平均318.3万円は高齢単身世帯を含む値。除けば単身申請者の基準は大きく上がる。全世帯575.2万に対し高齢者世帯以外は700.7万。","status":"案に記載なし","source":"永住許可に関するガイドライン（案）第2の4（2）／国民生活基礎調査 第036表","confidence":"primary (absence verified in the draft text)"},"international_comparison":{"finding_1":"Eurostat/OECD の生活水準統計の標準指標は median（中央値）。EU は「等価可処分所得の中央値」を用いる。","finding_1_src":"Eurostat Statistics Explained, Glossary: Equivalised disposable income / Living conditions in Europe — income distribution","finding_2":"世帯規模の調整には modified OECD equivalence scale（世帯主1.0／14歳以上の追加成員0.5／14歳未満0.3）を用いるのが標準。","finding_2_src":"Eurostat, modified OECD scale","finding_3":"一方、移民法上の所得要件では平均を使う例もある。EU ブルーカード指令 (EU) 2021/1883 は給与基準を当該加盟国の average gross annual salary の1.0〜1.6倍と定める。","finding_3_src":"Directive (EU) 2021/1883, EUR-Lex CELEX:32021L1883","caveat":"ブルーカードは高度技能労働者の在留許可であり、基準は個人の給与を平均給与と比べるもの。改定案は世帯の所得を世帯人数別の平均世帯所得と比べる点、かつ等価尺度を用いず実人数で割り付ける点が異なる。","confidence":"secondary — official EU/Eurostat sources read 2026-08-04; not an exhaustive survey"},"kyodo_20260804":{"title":"永住許可厳格化、指針案 新たに年収・年金要件","outlet":"共同通信","date":"2026-08-04","url":"https://www.sakigake.jp/news/article/20260804CO0069/","url_2":"https://www.toonippo.co.jp/articles/-/2332910","quote":"総務省の家計調査、厚生労働省の国民生活基礎調査、国税庁の民間給与実態統計調査を参考にする。","note_ja":"この3統計の名指しは案文にも概要にも無い。入管庁の説明として共同通信が報じたもの（二次）。"},"nikkei_20260804":{"title":"入管庁、永住許可ガイドライン改定　日本人世帯の平均年収以上など","outlet":"日本経済新聞","date":"2026-08-04","url":"","quote":"国益要件は「積極的かつ具体的に当該外国人の永住が日本国に利益をもたらす必要がある」と明記した。"},"timing_status":"resolved_by_primary_source_2026-08-04"},"routes":[{"id":"general","ja":"原則（就労等）","zh":"一般（工作等）","en":"General (employment, etc.)","period_ja":"原則として引き続き10年以上在留（うち就労資格・居住資格で引き続き5年以上、技能実習・特定技能1号を除く）","period_zh":"原則上持續在留10年以上（其中須以工作資格或居住資格持續在留5年以上，技能實習及特定技能1號除外）","period_en":"10+ years' continuous residence as a rule (of which 5+ years continuously on a work or residential status; Technical Intern Training and Specified Skilled Worker (i) excluded)","change_ja":"在留期間の変更報道なし。年収・年金基準の対象","change_zh":"在留期間未見變更報道。受年收與年金基準規限","change_en":"No reported change to the residence period. Subject to the income and pension criteria."},{"id":"spouse","ja":"日本人・永住者・特別永住者の配偶者","zh":"日本人・永住者・特別永住者的配偶","en":"Spouse of a Japanese national, permanent resident, or special permanent resident","period_ja":"現行：婚姻3年＋在留1年 → 案：婚姻5年＋在留3年","period_zh":"現行：婚姻3年＋在留1年 → 草案：婚姻5年＋在留3年","period_en":"Current: 3 years married + 1 year residence → Draft: 5 years married + 3 years residence","change_ja":"期間延長を読売が報道。現行は独立生計要件が免除（新基準での扱いは未報道）","change_zh":"讀賣報道年期延長。現行豁免獨立生計要件（新基準下如何處理未見報道）","change_en":"Yomiuri reports the periods will be extended. Currently exempt from the independent-livelihood requirement (treatment under the new criteria not reported)."},{"id":"child","ja":"日本人等の実子等","zh":"日本人等的親生子女等","en":"Biological child, etc., of a Japanese national or the like","period_ja":"在留1年以上","period_zh":"在留1年以上","period_en":"1+ year of residence","change_ja":"変更報道なし","change_zh":"未見變更報道","change_en":"No reported change."},{"id":"teijusha","ja":"定住者","zh":"定住者","en":"Long-Term Resident","period_ja":"定住者資格で在留5年以上","period_zh":"以定住者資格在留5年以上","period_en":"5+ years of residence on Long-Term Resident status","change_ja":"変更報道なし","change_zh":"未見變更報道","change_en":"No reported change."},{"id":"refugee","ja":"難民・補完的保護対象者","zh":"難民及補完保護對象","en":"Recognized refugee / person under complementary protection","period_ja":"認定後5年以上","period_zh":"獲認定後5年以上","period_en":"5+ years of residence after recognition","change_ja":"変更報道なし（現行は独立生計要件が免除）","change_zh":"未見變更報道（現行豁免獨立生計要件）","change_en":"No reported change (currently exempt from the independent-livelihood requirement)."},{"id":"hsp70","ja":"高度専門職ポイント70点","zh":"高度專門職積分70分","en":"Highly Skilled Professional, 70 points","period_ja":"70点以上を維持して3年","period_zh":"維持70分以上滿3年","period_en":"Maintain 70+ points for 3 years","change_ja":"新基準の適用有無は未報道","change_zh":"是否適用新基準未見報道","change_en":"Whether the new criteria apply is not reported."},{"id":"hsp80","ja":"高度専門職ポイント80点","zh":"高度專門職積分80分","en":"Highly Skilled Professional, 80 points","period_ja":"80点以上を維持して1年","period_zh":"維持80分以上滿1年","period_en":"Maintain 80+ points for 1 year","change_ja":"新基準の適用有無は未報道","change_zh":"是否適用新基準未見報道","change_en":"Whether the new criteria apply is not reported."},{"id":"jskip","ja":"特別高度人材（J-Skip）","zh":"特別高度人才（J-Skip）","en":"Special Highly Skilled Professional (J-Skip)","period_ja":"在留1年","period_zh":"在留1年","period_en":"1 year of residence","change_ja":"変更報道なし","change_zh":"未見變更報道","change_en":"No reported change."},{"id":"contribution","ja":"我が国への特別な貢献","zh":"對日本有特別貢獻","en":"Special contribution to Japan","period_ja":"在留5年以上","period_zh":"在留5年以上","period_en":"5+ years of residence","change_ja":"変更報道なし","change_zh":"未見變更報道","change_en":"No reported change."}],"practitioner_baseline":{"note_ja":"参考：現行実務の目安（行政書士等の経験則、公式基準ではありません）は単身で年収300万〜400万円程度、扶養1人につき50万〜80万円の上乗せとされてきました。新基準案の575万円水準はこの実務水準を大きく上回ります。","note_zh":"參考：現行實務指標（行政書士等的經驗法則，並非官方基準）為單身年收約300萬至400萬日圓，每名受養人另加50萬至80萬日圓。新基準案的575萬日圓水準遠高於此實務水準。","note_en":"For reference: the current practical rule of thumb (administrative scriveners' experience, not an official standard) has been roughly ¥3M–4M annual income for a single applicant, plus ¥500k–800k per dependent. The draft's ¥5.75M level is well above this practical benchmark.","sources":[{"url":"https://www.officeohno.com/challenge-permanent-resident/income/","quote":"目安となる年収額が、300万円／扶養家族1名で70～80万円程度、年収額の上乗せが必要"},{"url":"https://eijuu.kyoka-ok.com/content/nensyu.html","quote":"年収350万円前後／300万円でも厳しいです／扶養家族1人増える度に年収が50万円から70万円追加"},{"url":"https://visa-sos.com/16403453373887","quote":"法律上『300万円』という明確な基準はどこにも存在しません／400万円前後か、できれば400万円台前半程度"}]},"household":{"note_ja":"報道は「新たな年収水準は、世帯人数に応じた額とする」と伝えていますが、人数別の具体的な金額は公表されていません。本ツールは公表統計を代入して試算します。","note_zh":"報道指「新的年收水準按世帯人數而定」，但按人數的具體金額並未公布。本工具以公開統計代入試算。","note_en":"The reporting says the new income level will be set according to household size, but the per-size amounts are not published. This tool substitutes published statistics.","scales":[{"id":"t036_floor","label_ja":"国民生活基礎調査 世帯人員別 平均所得（全世帯平均を下限とする・既定／最も厳しい読み）","label_zh":"國民生活基礎調查 按世帯人員平均所得（以全體住戶平均為下限・預設／最嚴格解讀）","label_en":"Mean income by household size, floored at the all-household mean (default — strictest reading)","kind":"published","values":{"1":3183000,"2":5448000,"3":7845000,"4":9101000,"5":10062000,"6":10294000},"open_ended_from":6,"publisher":"厚生労働省","year":"2024年所得（2025年調査）","url":"https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040473395&fileKind=1","locator":"２所得票 第０３６表「平均所得金額－平均有業人員，世帯人員別」","quote":"総　　数,575.2 ／ １　　人,318.3 ／ ２　　人,544.8 ／ ３　　人,784.5 ／ ４　　人,910.1 ／ ５　　人,1006.2 ／ ６人以上,1029.4","caveat_ja":"６人以上が開放区間のため、７人目以降は本ツールの仮定です。また調査の「世帯」は別居者を除いており、報道の「海外に住む親族を含む」世帯人数とは定義が異なります。　なお、この表の「１人」318.3万円は、単身世帯の平均であって独身の勤労者の平均ではありません。単身世帯には年金収入で暮らす高齢単身世帯が多く含まれるため、平均は勤労世代の水準より低く出ます。同じ調査で「高齢者世帯以外の世帯」の平均は700.7万円で、全世帯平均575.2万円を125.5万円上回っており、この構成の影響の大きさを示しています。改定案は「世帯人数に応じた日本人世帯の平均収入」とのみ述べ、その平均を高齢者世帯を含めて算出するのか、勤労世代に限るのかを明らかにしていません。単身申請者の基準額はこの一点で大きく変わり得るため、本ツールは公表値をそのまま用い、推測はしません。","caveat_zh":"「６人以上」屬開放區間，第７人起為本工具的假設。且調查的「世帯」不包括分開居住者，與報道所指「包括海外親族」的世帯人數定義不同。　另須注意，本表「１人」318.3萬日圓為單身住戶的平均，而非單身在職者的平均。單身住戶中包含大量以年金維生的高齡單身住戶，故平均低於勞動世代的水準。同一調查中「非高齡者住戶」的平均為700.7萬日圓，較全體住戶平均575.2萬高出125.5萬，可見此構成影響之大。修訂草案僅稱「按世帯人數的日本人世帯平均收入」，並未說明該平均是否包含高齡者住戶。單身申請人的基準額可因這一點而大幅改變，故本工具直接採用公布值，不作臆測。","caveat_en":"The 6+ category is open-ended, so a 7th member onward is this tool's assumption. The survey's household also excludes people living apart, unlike the reported rule which counts relatives abroad. Note also that the 3,183,000 yen shown for one person is the mean for one-person HOUSEHOLDS, not for single working people. One-person households include many elderly people living on pensions, which pulls the mean below working-age levels. In the same survey, households other than elderly households average 7,007,000 yen — 1,255,000 above the 5,752,000 all-household mean — showing how large this composition effect is. The draft says only 'the average income of Japanese households according to household size', without stating whether that average includes elderly households or is restricted to the working-age population. The threshold for a single applicant turns on this point, so the tool uses the published figure as-is and does not speculate.","confidence":"fetched-and-read","floor":5752000,"floor_rationale_ja":"改定案は「日本人世帯の平均収入を上回る水準」を求めます。第036表の人数別平均は、１人318.3万円・２人544.8万円がいずれも全世帯平均575.2万円を下回るため、人数別の値をそのまま用いると「日本人世帯の平均を上回る」という文言そのものを満たさない基準額になります。本ツールは既定でこの矛盾を避け、全世帯平均575.2万円を下限とします（１人・２人世帯は575.2万円、３人以上は人数別の値）。人数別の値をそのまま使う読みは「国民生活基礎調査 世帯人員別 平均所得（人数別の値をそのまま）」で試せます。","floor_rationale_zh":"修訂草案要求「超過日本人世帯平均收入的水準」。第036表按人數的平均中，１人318.3萬與２人544.8萬均低於全體住戶平均575.2萬，若直接採用按人數的數值，所得基準額本身即不符合「超過日本人世帯平均」的文義。本工具預設避開此矛盾，以全體住戶平均575.2萬為下限（１人及２人世帯為575.2萬，３人以上採按人數數值）。如需直接採用按人數數值，可選擇另一項換算方式。","floor_rationale_en":"The draft requires income \"above the average Japanese household\". In Table 036 the one-person (3,183,000) and two-person (5,448,000) means both fall BELOW the 5,752,000 all-household mean, so using the per-size values unmodified produces a threshold that fails the draft's own wording. By default this tool avoids that contradiction by flooring the bar at the all-household mean: 5,752,000 for one- and two-person households, per-size values from three people up. The unfloored reading remains selectable."},{"id":"t036","label_ja":"国民生活基礎調査 世帯人員別 平均所得（人数別の値をそのまま）","label_zh":"國民生活基礎調查 按世帯人員平均所得（直接採用按人數數值）","label_en":"Mean income by household size (per-size values, unfloored)","kind":"published","values":{"1":3183000,"2":5448000,"3":7845000,"4":9101000,"5":10062000,"6":10294000},"open_ended_from":6,"publisher":"厚生労働省","year":"2024年所得（2025年調査）","url":"https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040473395&fileKind=1","locator":"２所得票 第０３６表「平均所得金額－平均有業人員，世帯人員別」","quote":"総　　数,575.2 ／ １　　人,318.3 ／ ２　　人,544.8 ／ ３　　人,784.5 ／ ４　　人,910.1 ／ ５　　人,1006.2 ／ ６人以上,1029.4","caveat_ja":"６人以上が開放区間のため、７人目以降は本ツールの仮定です。また調査の「世帯」は別居者を除いており、報道の「海外に住む親族を含む」世帯人数とは定義が異なります。　なお、この表の「１人」318.3万円は、単身世帯の平均であって独身の勤労者の平均ではありません。単身世帯には年金収入で暮らす高齢単身世帯が多く含まれるため、平均は勤労世代の水準より低く出ます。同じ調査で「高齢者世帯以外の世帯」の平均は700.7万円で、全世帯平均575.2万円を125.5万円上回っており、この構成の影響の大きさを示しています。改定案は「世帯人数に応じた日本人世帯の平均収入」とのみ述べ、その平均を高齢者世帯を含めて算出するのか、勤労世代に限るのかを明らかにしていません。単身申請者の基準額はこの一点で大きく変わり得るため、本ツールは公表値をそのまま用い、推測はしません。","caveat_zh":"「６人以上」屬開放區間，第７人起為本工具的假設。且調查的「世帯」不包括分開居住者，與報道所指「包括海外親族」的世帯人數定義不同。　另須注意，本表「１人」318.3萬日圓為單身住戶的平均，而非單身在職者的平均。單身住戶中包含大量以年金維生的高齡單身住戶，故平均低於勞動世代的水準。同一調查中「非高齡者住戶」的平均為700.7萬日圓，較全體住戶平均575.2萬高出125.5萬，可見此構成影響之大。修訂草案僅稱「按世帯人數的日本人世帯平均收入」，並未說明該平均是否包含高齡者住戶。單身申請人的基準額可因這一點而大幅改變，故本工具直接採用公布值，不作臆測。","caveat_en":"The 6+ category is open-ended, so a 7th member onward is this tool's assumption. The survey's household also excludes people living apart, unlike the reported rule which counts relatives abroad. Note also that the 3,183,000 yen shown for one person is the mean for one-person HOUSEHOLDS, not for single working people. One-person households include many elderly people living on pensions, which pulls the mean below working-age levels. In the same survey, households other than elderly households average 7,007,000 yen — 1,255,000 above the 5,752,000 all-household mean — showing how large this composition effect is. The draft says only 'the average income of Japanese households according to household size', without stating whether that average includes elderly households or is restricted to the working-age population. The threshold for a single applicant turns on this point, so the tool uses the published figure as-is and does not speculate.","confidence":"fetched-and-read"},{"id":"sqrt","label_ja":"等価尺度（√世帯人員）で按分 ［筆者の構成］","label_zh":"以等價尺度（√世帯人員）換算 ［筆者構成］","label_en":"Equivalence scale (square root of household size) [author's construction]","kind":"constructed","anchor":5752000,"publisher":"厚生労働省（尺度の定義）","url":"https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/07.pdf","locator":"用語の説明 項目16","quote":"「等価可処分所得」とは、世帯の可処分所得を世帯人員の平方根で割って調整したものをいう。","caveat_ja":"√で割る尺度自体は調査の公式な定義ですが、それを年収基準の按分に用いるのは筆者の構成です。","caveat_zh":"以平方根調整的尺度是調查的官方定義，但將其用於年收基準的換算屬筆者構成。","caveat_en":"The square-root scale is the survey's own definition, but applying it to scale an income threshold is the author's construction.","confidence":"fetched-and-read"}],"plus_increment":{"default":232000,"label_ja":"６人超の１人当たり加算額 ［仮定］","label_zh":"超過６人時每人加算額 ［假設］","label_en":"Per-person increment above 6 [assumption]","basis_ja":"第036表の５人（1,006.2万）→６人以上（1,029.4万）の実測差＝23.2万を用いています。報道は「生活費などの増加分を加算する」とのみ述べ、算定方法は公表されていません。４人→５人の増分は96.1万であり、統計自体が一定の人数比例を支持していません。","basis_zh":"採用第036表由５人（1,006.2萬）至６人以上（1,029.4萬）的實測差＝23.2萬。報道僅稱「加算生活費等的增加部分」，計算方法並未公布。由４人至５人的增幅為96.1萬，統計本身並不支持固定的人數比例。","basis_en":"Uses the observed 5-person to 6+ step in Table 036 (23.2万). The reporting says only that an increment for living costs is added; no method is published. The 4-to-5 step is 96.1万, so the statistic itself does not support a constant per-person increment."},"retirement":{"note_ja":"必要年収は「何歳まで厚生年金に加入できるか」で大きく変わります。定年は法律上60歳を下回れず、65歳までの雇用確保は義務、65〜70歳は努力義務にとどまります。","note_zh":"所需年收會因「可加入厚生年金至幾歲」而大幅改變。法律規定退休年齡不得低於60歲，確保僱用至65歲屬義務，65至70歲則僅屬努力義務。","note_en":"The required income depends heavily on how long the applicant can stay in the Employees' Pension. Mandatory retirement cannot be set below 60; securing employment to 65 is an obligation, while 65 to 70 is only a best-effort duty.","law":[{"article":"高年齢者雇用安定法 第8条","quote":"当該定年は、六十歳を下回ることができない。","nature_ja":"下限規制","nature_en":"floor"},{"article":"同 第9条","quote":"六十五歳までの安定した雇用を確保するため、次の各号に掲げる措置…のいずれかを講じなければならない。","nature_ja":"義務","nature_en":"obligation"},{"article":"同 第10条の2","quote":"六十五歳から七十歳までの安定した雇用を確保するよう努めなければならない。","nature_ja":"努力義務","nature_en":"best-effort duty only"}],"law_url":"https://laws.e-gov.go.jp/law/346AC0000000068","distribution":{"publisher":"厚生労働省","title":"令和7年「高年齢者雇用状況等報告」","published":"2025-12-19","url":"https://www.mhlw.go.jp/content/11700000/001609988.pdf","n_companies":237739,"scope_ja":"常時雇用する労働者が21人以上の企業","rows":[{"age":"定年制の廃止","companies":9367,"pct":3.9,"age_zh":"廢除退休年齡制度","age_en":"no mandatory retirement age"},{"age":"60歳","companies":147864,"pct":62.2,"age_zh":"60歲","age_en":"60"},{"age":"61〜64歳","companies":6923,"pct":2.9,"age_zh":"61〜64歲","age_en":"61-64"},{"age":"65歳","companies":64765,"pct":27.2,"age_zh":"65歲","age_en":"65"},{"age":"66〜69歳","companies":2783,"pct":1.2,"age_zh":"66〜69歲","age_en":"66-69"},{"age":"70歳以上","companies":6037,"pct":2.5,"age_zh":"70歲以上","age_en":"70 or above"}],"quote":"定年を60歳とする企業(147,864社）は62.2％／定年を65歳とする企業（64,765社）は27.2％／定年を70歳以上とする企業（6,037社）は2.5％","measures_to_70_pct":34.8,"confidence":"fetched-and-read"}},"benchmarks_for_comparison":[{"id":"mean_household","label_ja":"世帯所得の平均（ガイドラインが用いる物差し）","label_en":"mean household income — the yardstick the guideline uses","value":5752000,"src":"国民生活基礎調査 全世帯平均所得"},{"id":"median_household","label_ja":"世帯所得の中央値","label_en":"median household income","value":4510000,"src":"国民生活基礎調査"},{"id":"salaried_avg","label_ja":"給与所得者の平均給与","label_en":"average salary of wage earners","value":4780000,"src":"国税庁 民間給与実態統計調査 令和6年分"},{"id":"top_8_6","label_ja":"年収900万円超（給与所得者の上位8.6%）","label_en":"over 9,000,000 yen (top 8.6% of wage earners)","value":9000000,"src":"国税庁 第16表（4,411千人／51,366千人＝8.587%）"},{"id":"below_mean_share","label_ja":"平均以下の世帯の割合","label_en":"share of households below the mean","value":null,"display":"61.5%","src":"国民生活基礎調査"}]},"explain":{"legend":{"verified_ja":"一次資料で確認","verified_zh":"已核對一次資料","verified_en":"verified against the primary source","reported_ja":"報道による（未確認）","reported_zh":"報道所述（未經確認）","reported_en":"as reported (not confirmed)","assumed_ja":"筆者の仮定","assumed_zh":"筆者假設","assumed_en":"author's assumption"},"sections":[{"id":"household_intro","status":"mixed","ja":"改定案は、年収基準を「世帯人数に応じた日本人世帯の平均収入を上回る水準」と定めています。ただし人数ごとの金額は案にも示されていません。ここでは国民生活基礎調査 第036表の世帯人員別の平均所得を当てはめ、既定では全世帯平均575.2万円を下限としています。正式な額は、改定案が確定した後に示される可能性があります。","zh":"修訂草案訂明年收基準為「超過按世帯人數的日本人世帯平均收入的水準」，惟各人數對應的金額於草案中亦未列出。此處採用國民生活基礎調查第036表按世帯人員的平均所得，並以全體住戶平均575.2萬日圓為預設下限。正式金額或於草案確定後方會公布。","en":"The draft sets the income bar as a level above the average income of Japanese households according to household size. It publishes no amount for each size. This tool substitutes the household-size means from Table 036 of the Comprehensive Survey of Living Conditions, floored by default at the 5,752,000 all-household mean. An official figure may follow once the draft is settled.","rule_vs_figure_ja":"世帯人数に応じるという規律は改定案 第2の4（2）で確認済み。金額は案にも記載がない。"},{"id":"overseas_dependents","status":"verified","ja":"改定案は「申請者が扶養する親族は同居していなくても世帯人数に加える」とし、「外国に住む親族を含む」と明記しています。海外の親族は世帯人数を増やし、基準額を押し上げます。日本での世帯年収には加わりません。　【2026年8月4日の改定案 第2の4（2） で確認】","zh":"報道指「申請人扶養的親族即使不同住亦計入世帯人數」，並明確表示「包括居於海外的親族」。海外親族會增加世帯人數，推高基準金額，卻不會計入在日本的世帯年收。　【已於2026年8月4日修訂草案 第2の4（2） 確認】","en":"The draft states dependants count toward household size even when they live elsewhere, and states explicitly that this includes relatives abroad. Relatives abroad raise the count and the threshold. They add nothing to the household's income in Japan. [confirmed in the draft of 4 August 2026, 第2の4（2）]","source_provision":"第2の4（2）","source_quote":"申請者が扶養する親族（外国に住む親族を含みます。）がいる場合には、当該親族が申請者と同居していない場合であっても、申請者の属する世帯人数に加算します","confidence":"primary"},{"id":"shikakugai_exclusion","status":"verified","ja":"世帯年収は、申請者と同一世帯の家族の年収を合算して見ると定めています。家族滞在など就労を目的としない在留資格の家族が、資格外活動の許可を受けて得た収入は合算しないとされています。資格外活動の許可は原則として週28時間以内です（出入国管理及び難民認定法施行規則第19条第5項第1号）。　【2026年8月4日の改定案 第2の4（2） で確認】","zh":"報道指世帯年收會合併計算申請人與同一世帯家人的年收。家族滯在等非以就勞為目的的在留資格家人，透過資格外活動許可所得的收入則不予合算。資格外活動許可原則上限於每週28小時（出入國管理及難民認定法施行規則第19條第5項第1號）。　【已於2026年8月4日修訂草案 第2の4（2） 確認】","en":"Household income does combine the applicant's income with that of family in the same household. Income earned under 資格外活動 permission by family on statuses not intended for work, such as 家族滞在, does be left out. That permission is capped at 28 hours a week as a rule (Immigration Control Act Enforcement Regulations, art. 19(5)(i)). [confirmed in the draft of 4 August 2026, 第2の4（2）]","source_provision":"第2の4（2）","source_quote":"資格外活動許可を受けて…収入を得ることができるに過ぎず、このような収入を世帯年収に算入することは適当ではない","confidence":"primary"},{"id":"five_plus","status":"mixed","ja":"世帯人数が5人以上の場合、人数に応じた年収水準額に「生活費などの増加分を加算する」と報じられています。加算の算定方法は公表されていません。ここでは統計上の5人世帯と6人以上世帯の差である23万2千円を1人当たりの加算額として置いています。統計では4人から5人への増加が96万1千円、5人から6人以上への増加が23万2千円であり、人数に比例した増え方をしていません。","zh":"報道指世帯人數達5人或以上時，會在按人數而定的年收水準金額上「加算生活費等的增加部分」。加算的計算方法並未公布。此處以統計上5人世帯與6人以上世帯的差額23萬2千日圓作為每人加算額。統計顯示由4人增至5人為96萬1千日圓，由5人增至6人以上為23萬2千日圓，並非按人數比例遞增。","en":"Where a household reaches five or more people, the reporting says an increment for living costs is added to the size-based level. No method for it is published. The figure used here is 232,000 yen per person, the gap between five-person and six-plus households in the statistics. That gap follows a step of 961,000 yen from four people to five, so the increase does not track headcount.","rule_vs_figure_ja":"5人以上で加算するという規律は改定案 第2の4（2）で確認済み。加算額は案にも記載がない。"},{"id":"pension_consequence","status":"interpretation","ja":"年金基準は「その年収水準で厚生年金に30年加入していた場合に受け取れる額」と定義されています。年収水準が世帯人数で上がれば、年金のハードルも上がります。報道は年金について「受給見込み額」とだけ述べ、世帯での合算には触れていません。この読みに従えば、年収は世帯単位、年金は個人単位で判定されます。配偶者の収入は年収基準には効きますが、年金基準を下げる働きはありません。配偶者が加われば世帯人数が増え、年金基準は上がります。正式な条文での確認が要ります。","zh":"年金基準的定義為「以該年收水準加入厚生年金30年可領取的金額」。年收水準隨世帯人數上升，年金門檻亦隨之上升。報道就年金僅提及「受給見込み額」，並未觸及世帯合算。按此解讀，年收按世帯判定，年金按個人判定。配偶的收入有助達成年收基準，卻不會令年金基準下降；配偶加入反而增加世帯人數，推高年金基準。此點須待正式條文確認。","en":"The pension bar is defined as the amount receivable after thirty years in the Employees' Pension at that income level. When the income level rises with household size, the pension hurdle rises with it. The reporting mentions only the applicant's projected pension and says nothing about aggregating pensions across a household. On that reading, income is judged on the household while the pension is judged on the individual. A spouse's earnings help clear the income bar and do nothing to lower the pension bar. Adding a spouse raises household size, and with it the pension bar. The official text will settle this."},{"id":"pension_no_mangaku","status":"verified","ja":"厚生年金に「満額」はありません。満額があるのは老齢基礎年金で、20歳から60歳までの480月が上限です（国民年金法第27条）。厚生年金の報酬比例部分は上限なく積み上がります。被保険者は原則70歳未満で、法律上の下限年齢はありません（厚生年金保険法第9条）。「厚生年金に30年加入した水準」という数値は、期間と収入水準の両方を固定してはじめて定まります。20歳前や60歳以後の厚生年金の月は老齢基礎年金には乗らず、経過的加算として厚生年金側で調整されます。この試算は経過的加算を含めていないため、結果はわずかに保守的になります。","zh":"厚生年金並無「滿額」。設有滿額的是老齡基礎年金，上限為20歲至60歲的480個月（國民年金法第27條）。厚生年金的報酬比例部分並無上限地累積。被保險人原則上為未滿70歲，法律上並無下限年齡（厚生年金保險法第9條）。「加入厚生年金30年的水準」這一數值，須同時固定期間與收入水準方能確定。20歲前及60歲後的厚生年金月份不會計入老齡基礎年金，而以經過性加算在厚生年金一方調整。本試算未計入經過性加算，結果略為保守。","en":"The Employees' Pension has no full amount. The basic old-age pension has one, capped at 480 months between ages 20 and 60 (National Pension Act art. 27). The earnings-related portion accrues without a ceiling. Coverage runs to under 70 as a rule, and the statute sets no minimum age (Employees' Pension Insurance Act art. 9). A figure described as thirty years of Employees' Pension is fixed only once both the duration and the income level are fixed. Months of coverage before 20 or after 60 do not raise the basic pension; they are settled through the transitional addition on the Employees' Pension side. These estimates leave that addition out, which makes them slightly conservative."},{"id":"retirement_reality","status":"verified","ja":"必要な年収は、何歳まで厚生年金に加入できるかで大きく変わります。定年は60歳を下回れません（高年齢者雇用安定法第8条）。65歳までの雇用確保は事業主の義務で（第9条）、65歳から70歳までは努力義務です（第10条の2）。定年を60歳とする企業は62.2%、65歳は27.2%、70歳以上は2.5%です（厚生労働省 令和7年「高年齢者雇用状況等報告」）。70歳まで働くという前提は、制度の上でも実態の上でも標準ではありません。","zh":"所需年收會因可加入厚生年金至幾歲而大幅改變。定年不得低於60歲（高年齡者僱用安定法第8條）。確保僱用至65歲屬僱主義務（第9條），65歲至70歲則為努力義務（第10條之2）。定年為60歲的企業佔62.2%、65歲佔27.2%、70歲以上佔2.5%（厚生勞動省令和7年「高年齡者僱用狀況等報告」）。工作至70歲的前提，無論制度上或實態上均非標準。","en":"The required income turns on how long the applicant can stay in the Employees' Pension. Mandatory retirement cannot be set below 60 (Act on Stabilization of Employment of Elderly Persons art. 8). Securing employment to 65 is an employer obligation (art. 9); 65 to 70 is a best-effort duty (art. 10-2). Retirement is set at 60 by 62.2% of firms, at 65 by 27.2%, and at 70 or above by 2.5% (MHLW, FY2025 report on the employment of older persons). Working to 70 is standard neither in law nor in practice."},{"id":"new_kokueki","status":"verified","ja":"改定案は、国益要件の考慮事項として、日本語能力（「Ｂ１相当（自立した言語使用者）」）、日本の制度やルールへの理解度、学齢期の子がいる場合の小中学校への就学が挙げられています。高度人材外国人などは日本語要件の対象外とされています。どの試験のどの級がB1相当と認められるかは報道に記載がなく、この試算では扱っていません。　【2026年8月4日の改定案 第2の5（8）〜（10） で確認】","zh":"報道指國益要件的考慮事項包括：日本語能力（「Ｂ１相當（自立的語言使用者）」）、對日本制度及規則的理解程度，以及有學齡子女時是否讓其入讀中小學。高度人才外國人等不受日本語要件規限。哪一項考試的哪一級別會被視為相當於B1，報道並無說明，本試算亦未處理。　【已於2026年8月4日修訂草案 第2の5（8）〜（10） 確認】","en":"The reporting lists, among the factors for the national-interest requirement, Japanese-language ability described as B1-equivalent (an independent user), a degree of understanding of Japan's institutions and rules, and enrolment of school-age children in compulsory education. Highly skilled professionals and similar categories fall outside the language requirement. Which test and level would count as B1-equivalent is absent from the reporting and is not treated here. [confirmed in the draft of 4 August 2026, 第2の5（8）〜（10）]","source_provision":"第2の5（8）〜（10）","source_quote":"「日本語教育の参照枠」…Ｂ１相当レベル以上／我が国の制度・ルール等への理解／学齢期の子の就学","confidence":"primary"},{"id":"exception_note","status":"verified","ja":"入管難民法は、日本人・永住者・特別永住者の配偶者や子、難民認定を受けた者などについて、独立生計要件を満たさなくても永住を許可できると定めています。改定案は、これらの人が属する世帯が「公共の負担」になっている場合、またはその恐れが現実的で特段の事情が認められない場合に、審査で消極的に評価するとしています。そのうえで「家族単位での在留の安定」や「人道的な配慮」を重視して総合的に判断するとされています。政府関係者は、従来も同様の観点で審査しており、今回改めて明記したものと説明しています。　【2026年8月4日の改定案 第2の5（7） で確認】","zh":"入管難民法訂明，日本人、永住者或特別永住者的配偶及子女、獲認定難民者等，即使未符合獨立生計要件亦可獲批永住。報道指改定案訂明，若此等人士所屬的世帯已成為「公共的負擔」，或有現實的相關風險而未見特殊情由，審查時將作消極評價；同時會重視「以家庭為單位的在留穩定」及「人道上的考慮」作綜合判斷。政府相關人士表示，過往亦以同樣觀點審查，今次為重新明文化。　【已於2026年8月4日修訂草案 第2の5（7） 確認】","en":"The Immigration Control and Refugee Recognition Act allows permanent residence for spouses and children of Japanese nationals, permanent residents and special permanent residents, and for recognised refugees, without their meeting the independent-livelihood requirement. The draft states the draft would evaluate such cases negatively where the household has become a public burden, or where that risk is realistic and no special circumstances are found, while giving weight to the stability of residence for the family as a unit and to humanitarian considerations. Government sources say applications were already assessed this way and that the draft states it explicitly. [confirmed in the draft of 4 August 2026, 第2の5（7）]","source_provision":"第2の5（7）","source_quote":"法第２２条第２項ただし書き又は第６１条の２の１４の適用を受ける者","confidence":"primary"},{"id":"paradox_single_household","status":"open_question","ja":"改定案は「世帯人数に応じた日本人世帯の平均収入を上回る水準」を求めます。ところが国民生活基礎調査 第036表の人数別平均は、１人世帯318.3万円、２人世帯544.8万円で、いずれも全世帯平均575.2万円を下回ります。人数別の値をそのまま基準額にすると、単身・二人世帯の申請者に課される額は「日本人世帯の平均」より低くなり、条文の文言そのものを満たさない基準になります。　この逆説には、もう一つの理由があります。第036表の「１人」は単身世帯の平均であって、独身の勤労者の平均ではありません。単身世帯には年金で暮らす高齢単身世帯が多く含まれ、平均を大きく引き下げます。同じ調査で高齢者世帯以外の平均は700.7万円、全世帯平均575.2万円との差は125.5万円です。つまり318.3万円は「日本で独りで働く人の平均」ではありません。　さらに、入管庁自身は概要でこの改定を「基準の引き上げ」と説明しています。しかし人数別の値をそのまま用いると、単身申請者の基準は実務で目安とされてきた水準とほぼ変わらず、引き上げになりません。この点でも人数別の値をそのまま読む解釈は、案の自己説明と整合しません。　案は具体的な金額を一切公表していないため、どちらの読みが正しいかは決まっていません。本ツールは既定で最も厳しい読み、すなわち全世帯平均575.2万円を下限とする読みを採り、１人・２人世帯の基準を575.2万円とします。人数別の値をそのまま用いる読みも「世帯人数スケール」で選択でき、結果を比較できます。どちらを採るかで単身申請者の基準は257万円変わります。","zh":"修訂草案要求「超過按世帯人數的日本人世帯平均收入的水準」。然而國民生活基礎調查第036表按人數的平均中，１人住戶為318.3萬日圓、２人住戶為544.8萬日圓，均低於全體住戶平均575.2萬日圓。若直接以按人數的數值作為基準額，單身及兩人住戶申請人所需金額將低於「日本人世帯的平均」，本身即不符合條文文義。　此悖論另有一因：第036表的「１人」是單身住戶的平均，而非單身在職者的平均。單身住戶中包含大量依靠年金生活的高齡單身住戶，大幅拉低平均。同一調查中非高齡者住戶平均為700.7萬日圓，與全體住戶平均575.2萬相差125.5萬。故318.3萬並非「在日本獨自工作者的平均」。　再者，入管庁在概要中自稱此次修訂為「基準的提高」。但若直接採用按人數數值，單身申請人的基準與實務既有的參考水準幾乎相同，並無提高。此點亦與草案的自我說明不符。　由於草案完全未公布具體金額，何種解讀為正確尚未確定。本工具預設採取最嚴格的解讀，即以全體住戶平均575.2萬為下限，將１人及２人住戶的基準定為575.2萬。直接採用按人數數值的解讀亦可於「世帯人數換算方式」中選擇並比較。兩種解讀之下，單身申請人的基準相差257萬日圓。","en":"The draft requires income above the average Japanese household, according to household size. Yet in Table 036 of the Comprehensive Survey of Living Conditions, the one-person mean is 3,183,000 yen and the two-person mean 5,448,000 — both BELOW the 5,752,000 all-household mean. Taking the per-size values as the threshold would set single and two-person applicants a bar beneath the average Japanese household, failing the draft's own wording. There is a second reason for the paradox. The Table 036 figure for one person is the mean for one-person HOUSEHOLDS, not for single working people. One-person households include many elderly people living on pensions, which drags the mean down sharply. In the same survey, households other than elderly households average 7,007,000 — 1,255,000 above the all-household mean. So 3,183,000 is not 'what a single working person in Japan earns'. Third, the Immigration Services Agency's own summary describes this reform as a RAISING of the standard. But under the unfloored per-size reading, a single applicant's threshold is close to the level practitioners already use as a rule of thumb — no rise at all. On this point too, the unfloored reading sits badly with the draft's self-description. The draft publishes no figures, so neither reading is settled. This tool defaults to the strictest one — flooring the bar at the all-household mean, so one- and two-person households face 5,752,000. The unfloored reading remains selectable under the household-size scale, and the two can be compared. The choice moves a single applicant's threshold by 2,569,000 yen."},{"id":"intl_mean_median","status":"interpretation","ja":"改定案は「日本人世帯の平均収入」を基準に据えます。生活水準を測る統計の国際標準はこれとは異なります。EurostatとOECDは所得分布の代表値として中央値を用い、EUの公式指標は「等価可処分所得の中央値」です。中央値が選ばれるのは、所得分布が高所得側に長い尾を持ち、平均が少数の高所得層に引き上げられるためで、日本でも全世帯の61.5%が平均以下です。さらに国際統計は世帯規模の調整に等価尺度（modified OECD scale：世帯主1.0、14歳以上の追加成員0.5、14歳未満の子0.3）を用います。二人世帯に必要な所得は単身の二倍ではない、という考え方です。改定案はこれを用いず、世帯人数別の平均額をそのまま当てはめます。ただし「平均を使うこと自体が国際的に異例」とは言えません。EUブルーカード指令（(EU) 2021/1883）は給与基準を加盟国の平均総年収の1.0〜1.6倍と定めており、平均を用いる立法例は存在します。相違はむしろ比較の対象にあります。ブルーカードは高度技能労働者の在留許可であり、個人の給与を平均給与と比べます。改定案は永住許可という最も安定した地位の判断において、世帯の所得を世帯人数別の平均世帯所得と比べ、しかも等価尺度による調整を行いません。本ツールは参考として等価尺度（√世帯人員）による按分も選択できるようにしています。以上は制度比較であり、法的評価ではありません。","zh":"修訂草案以「日本人世帯的平均收入」為基準。衡量生活水準的統計國際標準與此不同。Eurostat與OECD以中位數作為所得分布的代表值，歐盟官方指標為「等價可支配所得的中位數」。之所以採用中位數，是因為所得分布向高收入端拖尾，平均會被少數高收入者拉高；在日本，全體住戶的61.5%低於平均。此外，國際統計以等價尺度（modified OECD scale：戶主1.0、14歲以上成員0.5、14歲以下兒童0.3）調整住戶規模，其理念為兩人住戶所需所得並非單身的兩倍。修訂草案並未採用，而是直接套用按人數的平均金額。惟不能斷言「採用平均本身即屬國際異例」。歐盟藍卡指令（(EU) 2021/1883）將薪資門檻定為成員國平均總年收的1.0至1.6倍，可見採用平均的立法例確實存在。差異其實在於比較的對象。藍卡屬高技能勞工的居留許可，比較的是個人薪資與平均薪資；修訂草案則是在永住許可這一最穩定地位的判斷中，以住戶所得對比按人數的平均住戶所得，且未作等價尺度調整。本工具亦提供等價尺度（√世帯人員）換算供參考。以上為制度比較，並非法律評價。","en":"The draft anchors on the average income of Japanese households. The international statistical convention for measuring living standards is different. Eurostat and the OECD use the MEDIAN as the representative value of an income distribution, and the EU's headline indicator is the median equivalised disposable income. The median is preferred because income distributions have a long upper tail and the mean is pulled up by a small number of high earners — in Japan, 61.5% of households fall below the mean. International statistics also adjust for household size using an equivalence scale (the modified OECD scale: 1.0 for the household head, 0.5 for each additional member aged 14+, 0.3 for each child under 14), on the principle that a two-person household does not need twice a single person's income. The draft applies per-size mean amounts directly, without any such adjustment. That said, it would be wrong to claim that using a mean is itself internationally unusual. The EU Blue Card Directive (EU) 2021/1883 sets its salary threshold at 1.0 to 1.6 times the average gross annual salary of the Member State, so legislating against an average has precedent. The real difference lies in what is being compared. The Blue Card is a permit for highly skilled workers and compares an individual's salary to the average salary. The draft governs permanent residence — the most secure status available — and compares a household's income to the mean household income for its raw headcount, with no equivalence adjustment. This tool offers a square-root equivalence scale as an alternative for comparison. This is an institutional comparison, not a legal assessment."}]},"guideline_generations":{"g1":{"label_ja":"令和6年11月18日改訂","label_zh":"令和6年11月18日修訂","label_en":"revised 18 Nov 2024","src":"Wayback 20250929065143（本フォルダに保存）"},"g2":{"label_ja":"令和8年2月24日改訂（現行）","label_zh":"令和8年2月24日修訂（現行）","label_en":"revised 24 Feb 2026 (in force)","src":"moj.go.jp/isa/applications/resources/nyukan_nyukan50.html（2026-08-04取得）"},"g3":{"label_ja":"改定案（令和8年8月4日公表）","label_zh":"修訂草案（令和8年8月4日公布）","label_en":"draft published 4 Aug 2026","src":"e-Gov 案件315000140 添付PDF"},"rows":[{"item_ja":"独立生計要件の書き方","item_zh":"獨立生計要件的寫法","item_en":"How the self-sufficiency test is written","g1":"公共の負担にならず、資産・技能から将来安定した生活が見込まれること（定性のみ）","g2":"同左（変更なし）","g3":"「現在及び将来において、日本人と同等水準以上の経済条件」を明記","changed":true,"g2_zh":"不成為公共負擔，並就資產或技能而言可預期將來生活安定（僅屬定性描述）","g3_zh":"明文訂為「現在及將來具備與日本人同等水準以上的經濟條件」","g2_en":"Not a public burden, with stable future livelihood expected from assets or skills (qualitative only)","g3_en":"States expressly: economic conditions at or above the level of Japanese nationals, now and in future"},{"item_ja":"年収の数値基準","item_zh":"年收的數值基準","item_en":"Numeric income threshold","g1":"なし","g2":"なし","g3":"世帯人数に応じた日本人世帯の平均収入を上回る水準に継続して到達","changed":true,"g2_zh":"無","g3_zh":"須持續達到超過按世帯人數的日本人世帯平均收入的水準","g2_en":"None","g3_en":"Must continuously reach a level above the average income of Japanese households for that household size"},{"item_ja":"年金の要件","item_zh":"年金要件","item_en":"Pension requirement","g1":"保険料を納付していること（公的義務の履行）","g2":"同左","g3":"受給見込額が「その年収で30年間 厚生年金に加入」した水準に到達。不足は補填資産で代替可","changed":true,"g2_zh":"已繳納保險費（履行公的義務）","g3_zh":"受領預計額須達到「以該年收加入厚生年金30年」的水準；不足部分可以補填資產替代","g2_en":"Contributions paid (a public duty)","g3_en":"Projected pension must reach the level of 30 years of Employees' Pension cover at that income; a shortfall may be met with offsetting assets"},{"item_ja":"判定単位","item_zh":"判定單位","item_en":"Unit of assessment","g1":"申請者個人（納付義務）","g2":"同左","g3":"収入・年金とも 同一生計世帯単位","changed":true,"g2_zh":"申請人個人（繳納義務）","g3_zh":"收入與年金均以同一生計世帯為單位","g2_en":"The applicant individually (a duty to pay)","g3_en":"Both income and pension are judged on the same-livelihood household"},{"item_ja":"日本語能力","item_zh":"日語能力","item_en":"Japanese language","g1":"要件なし","g2":"要件なし","g3":"「日本語教育の参照枠」B1相当レベル以上（除外類型あり）","changed":true,"g2_zh":"無要求","g3_zh":"「日本語教育の参照枠」B1相當程度以上（設有豁免類型）","g2_en":"No requirement","g3_en":"B1 or above on the Reference Framework for Japanese Language Education (with exemptions)"},{"item_ja":"制度・ルールの理解","item_zh":"制度規則的理解","item_en":"Understanding of rules","g1":"要件なし","g2":"要件なし","g3":"長官指定の方法で確認、乏しければ消極評価","changed":true,"g2_zh":"無要求","g3_zh":"以長官指定的方法確認，理解不足者作消極評價","g2_en":"No requirement","g3_en":"Checked by a method the Commissioner designates; poor understanding is assessed negatively"},{"item_ja":"学齢期の子の就学","item_zh":"學齡子女的就學","item_en":"School attendance of children","g1":"要件なし","g2":"要件なし","g3":"小中学校に通学していること。不就学は消極評価","changed":true,"g2_zh":"無要求","g3_zh":"須就讀小學或中學；不就學者作消極評價","g2_en":"No requirement","g3_en":"Children must attend primary or lower-secondary school; non-attendance is assessed negatively"},{"item_ja":"配偶者特例","item_zh":"配偶特例","item_en":"Spouse fast-track","g1":"婚姻3年以上＋在留1年以上","g2":"同左","g3":"婚姻5年以上＋在留3年以上","changed":true,"g2_zh":"婚姻3年以上＋在留1年以上","g3_zh":"婚姻5年以上＋在留3年以上","g2_en":"Married 3 years or more, resident 1 year or more","g3_en":"Married 5 years or more, resident 3 years or more"},{"item_ja":"在留期間の要件","item_zh":"在留期間要件","item_en":"Period-of-stay condition","g1":"最長の在留期間をもって在留","g2":"＋上陸許可基準等への適合を追加。3年を最長扱いは令和9年3月31日まで","g3":"10年在留＋うち5年以上の就労・居住資格（案 第2の5(6)）","changed":true,"g2_zh":"新增「須符合上陸許可基準等」；將在留期間「3年」視為最長者，適用至令和9年3月31日","g3_zh":"在留10年，其中須以工作資格或居住資格在留5年以上（草案第2之5(6)）","g2_en":"Adds conformity with landing-permission criteria; a 3-year period counts as the longest until 31 March 2027","g3_en":"Ten years resident, of which five or more under a work or residence status (draft 2-5(6))"},{"item_ja":"公共の負担","item_zh":"公共負擔","item_en":"Public burden","g1":"配偶者・子等は独立生計要件そのものが不要","g2":"同左","g3":"独立生計要件が不要な類型でも、負担のおそれが現実的なら消極評価","changed":true,"g2_zh":"配偶及子女等本身即不適用獨立生計要件","g3_zh":"即使屬不適用獨立生計要件的類型，若成為負擔的風險屬現實者亦作消極評價","g2_en":"Spouses and children are exempt from the self-sufficiency test itself","g3_en":"Even for categories exempt from the self-sufficiency test, a realistic risk of becoming a burden is assessed negatively"},{"item_ja":"「我が国への貢献」ガイドライン","item_zh":"「對我國貢獻」指引","item_en":"Contribution guideline","g1":"有効","g2":"有効","g3":"廃止","changed":true,"g2_zh":"有效","g3_zh":"廢止","g2_en":"In force","g3_en":"Abolished"},{"item_ja":"素行善良要件","item_zh":"素行善良要件","item_en":"Good-conduct test","g1":"法令遵守・社会的に非難されない生活","g2":"同左（拘禁刑へ用語変更）","g3":"特段の変更なし（概要の明記）","changed":false,"g2_zh":"遵守法令、生活上不受社會非難（用語由懲役刑改為拘禁刑）","g3_zh":"無特別變動（概要所載）","g2_en":"Law-abiding, leading a life not open to social censure (terminology changed to 拘禁刑)","g3_en":"No particular change (per the summary)"}],"translation_note_ja":"改定案の公式言語は日本語のみです。中文・英語の記載は本ツールによる仮訳であり、正文ではありません。","translation_note_zh":"修訂草案的正式語言僅為日語。中文及英文記載為本工具的暫譯，並非正文。","translation_note_en":"The draft exists only in Japanese. The Chinese and English wording here is this tool’s unofficial rendering, not an authoritative text."},"nta_table16":{"publisher":"国税庁","title":"令和6年分 民間給与実態統計調査 （第16表）給与階級別給与所得者数・構成割合","column":"令和6年分・男女計","unit":"千人","total_published":51366,"total_of_brackets":51364,"rounding_note_ja":"各階級は千人単位で四捨五入されているため、階級の合計51,364千人は公表合計51,366千人と2千人（0.004%）ずれます。割合は公表合計を分母とします。","scope_ja":"1年を通じて勤務した給与所得者","url":"https://www.nta.go.jp/publication/statistics/kokuzeicho/minkan2024/pdf/R06_001.pdf","brackets":[{"from":0,"to":1000000,"thousands":3934},{"from":1000000,"to":2000000,"thousands":5707},{"from":2000000,"to":3000000,"thousands":6767},{"from":3000000,"to":4000000,"thousands":8258},{"from":4000000,"to":5000000,"thousands":7870},{"from":5000000,"to":6000000,"thousands":6059},{"from":6000000,"to":7000000,"thousands":3907},{"from":7000000,"to":8000000,"thousands":2710},{"from":8000000,"to":9000000,"thousands":1741},{"from":9000000,"to":10000000,"thousands":1208},{"from":10000000,"to":15000000,"thousands":2306},{"from":15000000,"to":20000000,"thousands":576},{"from":20000000,"to":25000000,"thousands":147},{"from":25000000,"to":null,"thousands":174}],"check_ja":"900万円超＝1,208+2,306+576+147+174＝4,411千人／51,366千人＝8.59%（本ツール既存の8.6%と一致）","confidence":"primary — PDF fetched and table read 2026-08-04"}}</script>
 <script type="application/json" id="fastview-data">{"generated_from":"scripts/generate_fastview.py","H_used":5752000,"benchmark_P1":1581273,"benchmark_P2":1793097,"table_a":[{"years":10,"P1":{"x_min":null,"feasible":false,"shortfall_at_H":1054182,"assets_at_H":26354556},"P2":{"x_min":null,"feasible":false,"shortfall_at_H":1266006,"assets_at_H":31650156}},{"years":15,"P1":{"x_min":null,"feasible":false,"shortfall_at_H":790637,"assets_at_H":19765917},"P2":{"x_min":null,"feasible":false,"shortfall_at_H":1002461,"assets_at_H":25061517}},{"years":20,"P1":{"x_min":10560348,"feasible":true,"shortfall_at_H":527091,"assets_at_H":13177278},"P2":{"x_min":null,"feasible":false,"shortfall_at_H":738915,"assets_at_H":18472878}},{"years":25,"P1":{"x_min":7675339,"feasible":true,"shortfall_at_H":263546,"assets_at_H":6588639},"P2":{"x_min":9221218,"feasible":true,"shortfall_at_H":475370,"assets_at_H":11884239}},{"years":30,"P1":{"x_min":5752000,"feasible":true,"shortfall_at_H":0,"assets_at_H":0},"P2":{"x_min":7040232,"feasible":true,"shortfall_at_H":211824,"assets_at_H":5295600}},{"years":35,"P1":{"x_min":5752000,"feasible":true,"shortfall_at_H":0,"assets_at_H":0},"P2":{"x_min":5752000,"feasible":true,"shortfall_at_H":0,"assets_at_H":0}},{"years":40,"P1":{"x_min":5752000,"feasible":true,"shortfall_at_H":0,"assets_at_H":0},"P2":{"x_min":5752000,"feasible":true,"shortfall_at_H":0,"assets_at_H":0}}],"table_b":[{"arrival_age":22,"apply_age":32,"years_by_65":43,"x_min":5752000,"feasible":true,"shortfall_at_H":0,"assets_at_H":0},{"arrival_age":25,"apply_age":35,"years_by_65":40,"x_min":5752000,"feasible":true,"shortfall_at_H":0,"assets_at_H":0},{"arrival_age":28,"apply_age":38,"years_by_65":37,"x_min":5752000,"feasible":true,"shortfall_at_H":0,"assets_at_H":0},{"arrival_age":30,"apply_age":40,"years_by_65":35,"x_min":5752000,"feasible":true,"shortfall_at_H":0,"assets_at_H":0},{"arrival_age":33,"apply_age":43,"years_by_65":32,"x_min":5752000,"feasible":true,"shortfall_at_H":0,"assets_at_H":0},{"arrival_age":35,"apply_age":45,"years_by_65":30,"x_min":5752000,"feasible":true,"shortfall_at_H":0,"assets_at_H":0},{"arrival_age":38,"apply_age":48,"years_by_65":27,"x_min":6820522,"feasible":true,"shortfall_at_H":158127,"assets_at_H":3953183},{"arrival_age":40,"apply_age":50,"years_by_65":25,"x_min":7675339,"feasible":true,"shortfall_at_H":263546,"assets_at_H":6588639},{"arrival_age":43,"apply_age":53,"years_by_65":22,"x_min":9248980,"feasible":true,"shortfall_at_H":421673,"assets_at_H":10541822},{"arrival_age":45,"apply_age":55,"years_by_65":20,"x_min":10560348,"feasible":true,"shortfall_at_H":527091,"assets_at_H":13177278},{"arrival_age":48,"apply_age":58,"years_by_65":17,"x_min":null,"feasible":false,"shortfall_at_H":685218,"assets_at_H":17130461},{"arrival_age":50,"apply_age":60,"years_by_65":15,"x_min":null,"feasible":false,"shortfall_at_H":790637,"assets_at_H":19765917},{"arrival_age":53,"apply_age":63,"years_by_65":12,"x_min":null,"feasible":false,"shortfall_at_H":948764,"assets_at_H":23719100},{"arrival_age":55,"apply_age":65,"years_by_65":10,"x_min":null,"feasible":false,"shortfall_at_H":1054182,"assets_at_H":26354556}]}</script>
 
 <script>
@@ -412,6 +646,7 @@ function fmtManSen(v){
   return man.toLocaleString('ja-JP')+m+(sen?sen+'千'+tail:tail);
 }
 function L(ja,zh,en){return lang==='ja'?ja:lang==='zh'?zh:(en!==undefined?en:ja);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 const PUB_EN={'厚生労働省':'Ministry of Health, Labour and Welfare','国税庁':'National Tax Agency','総務省統計局':'Statistics Bureau, MIC','日本年金機構':'Japan Pension Service','出入国在留管理庁':'Immigration Services Agency'};
 function pubL(p){return lang==='en'?(PUB_EN[p]||p):p;}
 function itemL(s){return lang==='en'&&s.item_en?s.item_en:s.item;}
@@ -435,6 +670,110 @@ document.getElementById('btn-theme').addEventListener('click',()=>{
   html.setAttribute('data-theme',cur==='dark'?'light':'dark');
 });
 
+function populateHouseholdUI(){
+  const sel=document.getElementById('in-hh-scale');
+  const cur=sel.value;
+  sel.innerHTML=HH.scales.map(s=>
+    `<option value="${s.id}">${esc(L(s.label_ja,s.label_zh,s.label_en))}</option>`).join('');
+  if(cur) sel.value=cur;
+  const m=document.getElementById('in-mode-hh');
+  const mcur=m.value||'household';
+  m.innerHTML=
+    `<option value="household">${esc(L('世帯人数に応じた額（報道の新方式）','按世帯人數而定（報道的新方式）','Scaled by household size (the reported new method)'))}</option>`+
+    `<option value="single">${esc(L('単一の全国平均（従来）','單一全國平均（原有）','A single national average (as before)'))}</option>`;
+  m.value=mcur;
+  document.getElementById('hh-mode-help').textContent=L(HH.note_ja,HH.note_zh,HH.note_en);
+  const sc=hhScale();
+  document.getElementById('hh-scale-note').textContent=L(sc.caveat_ja,sc.caveat_zh,sc.caveat_en);
+  document.getElementById('hh-abroad-help').textContent=L(
+    '改定案は「申請者が扶養する親族（外国に住む親族を含む）は同居していなくても世帯人数に加算する」としています。'
+    +'この欄は「うち」の内訳です ― 該当する人数を上の「世帯人数」に含めてから、その内数をここに入力してください。'
+    +'この欄だけを増やしても必要額は変わりません（人数は上の欄で数えます）。海外の扶養親族は人数に入り、収入には加わりません。',
+    '修訂草案指「申請人扶養的親族（包括居於海外者）即使不同住亦加算入世帯人數」。'
+    +'本欄為「其中」的內訳 ― 請先將相關人數計入上方「世帯人數」，再於此填寫其中的數目。'
+    +'單獨增加本欄不會改變所需金額（人數以上方欄位計算）。海外受扶養親族計入人數，不計入收入。',
+    'The draft states that dependent relatives — expressly including those living abroad — are ADDED to the household count even if they do not live with the applicant. '
+    +'This box is a breakdown of that count: include them in Household size above first, then record how many of them live abroad here. '
+    +'Raising this box alone does not change the required amount — the count comes from the field above. They add to the headcount, not to income.');
+  document.getElementById('shikakugai-help').textContent=L(
+    '家族滞在など就労を目的としない在留資格の家族が資格外活動の許可を受けて得た収入は合算しない、と報じられています。',
+    '報道指家族滯在等非以就勞為目的的在留資格家人，透過資格外活動許可所得的收入不予合算。',
+    'Reported: income earned under 資格外活動 permission by family on non-work statuses is not counted.');
+  const pu=document.getElementById('in-pension-unit');
+  const pucur=pu.value||'household';
+  pu.innerHTML=
+    `<option value="individual">${esc(L('個人（申請者本人の年金のみ）','個人（僅申請人本人的年金）','the individual (applicant only)'))}</option>`+
+    `<option value="household">${esc(L('世帯（配偶者の年金も合算）','世帯（合併配偶的年金）','the household (spouse\'s pension counted too)'))}</option>`;
+  pu.value=pucur;
+  document.getElementById('punit-help').textContent=L(
+    '改定案は年金も「原則として同一生計世帯単位で判断」すると明記しています。配偶者がいる場合は二人の受給見込額を合算する一方、基準額にも「配偶者が同期間 第3号被保険者だった場合の見込額」を加算します。つまり専業配偶者は差引き中立で、就労配偶者の報酬比例部分だけが有利に働きます。既定は世帯です。',
+    '改定案明確指出年金亦「原則以同一生計世帯為單位判斷」。有配偶者時合併兩人的受給見込額，同時亦在基準額加上「配偶於同期間身為第3號被保險者可領取的見込額」。因此無業配偶實際上中立，只有就業配偶的報酬比例部分帶來優勢。預設為世帯。',
+    'The draft states that the pension is also judged on a same-livelihood household basis. Where there is a spouse, both projections are added — but the bar is raised by what the spouse would have received as a Category-3 dependent over the same period. A non-earning spouse is therefore neutral; only a working spouse\'s earnings-related pension helps. The default is household.');
+  const sm=document.getElementById('in-sp-mode');
+  const smcur=sm.value||'auto';
+  sm.innerHTML=
+    `<option value="auto">${esc(L('自動（申請者と同じ加入期間・上の家族年収を使用）','自動（與申請人相同的加入期間，採用上方家人年收）','automatic (same coverage as the applicant, using the family income above)'))}</option>`+
+    `<option value="manual">${esc(L('手動で入力する','手動輸入','enter manually'))}</option>`;
+  sm.value=smcur;
+  document.getElementById('sp-help').textContent=L(
+    '配偶者の年収は左の欄に入力します。自動では、厚生年金の加入期間を申請者と同じとみなします。加入年数を分けて入力したい場合は手動を選んでください。',
+    '配偶的年收請輸入左方欄位。自動模式會將厚生年金的加入期間視為與申請人相同。若需另行輸入加入年數，請選擇手動。',
+    "Enter the spouse's income in the field on the left. Automatic assumes the spouse's Employees' Pension period matches the applicant's; choose manual to enter the years yourself.");
+  document.getElementById('sp-years-help').textContent=L(
+    'この年数は報酬比例部分にのみ使われます。基礎年金は被扶養配偶者（第3号被保険者）でも60歳まで積み上がるため、この年数によって減ることはありません。',
+    '此年數僅用於報酬比例部分。基礎年金即使身為受扶養配偶（第3號被保險者）亦可累積至60歲，不會因此年數而減少。',
+    "These years affect only the earnings-related portion. The basic pension accrues to age 60 even for a dependent spouse (Category 3), so it is not reduced by this figure.");
+  // The spouse's income is a gate-1 (household income) input and is always available in
+  // household mode. Only the PENSION estimate depends on the gate-2 unit toggle.
+  const punitHh=(document.getElementById('in-pension-unit').value||'household')==='household';
+  document.getElementById('sp-mode-wrap').hidden = !punitHh;
+  document.getElementById('sp-manual').hidden = !punitHh || sm.value!=='manual';
+  document.getElementById('sp-block').hidden = m.value!=='household';
+  /* Presets anchored on the three statutory ages, so a user picks a legal position rather than
+     an arbitrary number. The free field stays authoritative — the preset only writes into it. */
+  const ep=document.getElementById('in-endage-preset');
+  const epcur=ep.value||'';
+  ep.innerHTML=
+    '<option value="60">'+esc(L('60歳 ― 定年の下限（最多62.2%）','60歲 ― 退休年齡下限（最多62.2%）','60 — the statutory floor for retirement (most common, 62.2%)'))+'</option>'+
+    '<option value="65">'+esc(L('65歳 ― 雇用確保義務の上限','65歲 ― 僱用確保義務上限','65 — upper end of the employment-securing obligation'))+'</option>'+
+    '<option value="70">'+esc(L('70歳 ― 就業確保の努力義務／厚年加入の上限','70歲 ― 就業確保努力義務／厚年加入上限','70 — best-effort duty, and the ceiling for Employees\' Pension cover'))+'</option>'+
+    '<option value="">'+esc(L('その他（右の欄に入力）','其他（於右欄輸入）','other — type a value'))+'</option>';
+  const ev=document.getElementById('in-endage').value;
+  ep.value = ['60','65','70'].indexOf(ev)>=0 ? ev : '';
+  if(epcur==='' && ep.value==='') ep.value='';
+  // claim-age options, labelled with the statutory adjustment each one carries
+  const ca=document.getElementById('in-claim-age');
+  if(ca){
+    const cur=ca.value||'65';
+    let html='';
+    for(let a=60;a<=75;a++){
+      const fpc=Math.round((claimFactor(a)-1)*1000)/10;
+      const tag = a===65 ? L('（本来・調整なし）','（原則・無調整）',' (standard, no adjustment)')
+                         : (fpc<0?'':'+')+fpc+'%';
+      html+='<option value="'+a+'">'+esc(a+L('歳 ','歲 ',' — ')+tag)+'</option>';
+    }
+    ca.innerHTML=html; ca.value=cur;
+  }
+  document.getElementById('claim-help').textContent=L(
+    '国民年金法第28条・厚生年金保険法第44条の3等により、受給開始は60〜75歳の間で選べます。65歳より早めると1か月あたり0.4%減（60歳で−24%）、遅らせると1か月あたり0.7%増（75歳で+84%）となり、いずれも生涯続きます。減額率0.4%は昭和37年4月2日以後生まれの人の率で、それ以前の生まれは0.5%です。⚠ 改定案は「受給見込額」としか述べておらず、繰上げ・繰下げを織り込んだ額で判定するのか、本来の65歳時点の額で判定するのかを明らかにしていません。繰下げを選べば見込額は増えますが、入管がそれを認める保証はありません。既定は65歳（調整なし）です。なお本ツールは、この調整を<b>申請者本人の見込額にのみ</b>適用します。改定案の基準額に加算される「配偶者が第3号被保険者だった場合の見込額」は本来の65歳時点の額として定義されているため、配偶者側にも同じ調整を掛けると、案が意図した相殺関係が崩れるからです。',
+    '依國民年金法第28條、厚生年金保險法第44條之3等，受領開始可於60至75歲之間選擇。較65歲提前者每月減0.4%（60歲為−24%），延後者每月增0.7%（75歲為+84%），且終身適用。減額率0.4%適用於昭和37年4月2日以後出生者，之前出生者為0.5%。⚠ 修訂草案僅稱「受給見込額」，並未說明是以計入提前或延後後的金額判斷，抑或以原則65歲時的金額判斷。選擇延後雖可提高見込額，但入管是否認可並無保證。預設為65歲（無調整）。另本工具僅將此調整適用於<b>申請人本人的見込額</b>。因修訂草案於基準額加算的「配偶身為第3號被保險者時的見込額」係以原則65歲時的金額定義，若對配偶亦作相同調整，將破壞草案設定的相抵關係。',
+    'Under Article 28 of the National Pension Act and Article 44-3 of the Employees\' Pension Insurance Act among others, the pension may be claimed at any age from 60 to 75. Claiming before 65 reduces it by 0.4% per month (−24% at 60); deferring adds 0.7% per month (+84% at 75). Either adjustment is permanent. The 0.4% rate applies to people born on or after 2 April 1962; earlier cohorts face 0.5%. ⚠ The draft says only "projected pension amount" and does not state whether it is assessed on an early or deferred figure or on the standard amount at 65. Deferring raises the projection, but there is no assurance the Immigration Services Agency would accept it. The default is 65, with no adjustment. Note that this tool applies the adjustment to the APPLICANT\'s projection only. The Category-3 amount the draft adds to the bar is defined at the standard age, so applying the same adjustment to the spouse would break the offset the draft sets up.');
+  document.getElementById('endage-help').textContent=L(
+    '既定は60歳です。厚生労働省「令和7年高年齢者雇用状況等報告」（21人以上の企業23万7,739社）では定年60歳が62.2%と最も多く、65歳は27.2%です。ただし高年齢者雇用安定法第9条により65歳までの雇用確保は義務であり、定年60歳でも継続雇用で厚生年金に加入し続ける場合が多い一方、その期間の賃金は下がるのが一般的です。本ツールは入力した年収が終了年齢まで続く前提で計算するため、60歳を既定とするのは保守的な置き方です。65歳・70歳に変えると表A・表Bも同じ前提で再計算されます。',
+    '預設為60歲。厚生勞動省「令和7年高年齡者僱用狀況等報告」（21人以上企業237,739間）中，退休年齡60歲佔62.2%為最多，65歲佔27.2%。惟依高年齡者僱用安定法第9條，確保僱用至65歲屬義務，故退休年齡60歲者多以繼續僱用形式續繳厚生年金，但該期間工資一般會下降。本工具假設所輸入年收持續至結束年齡，故以60歲為預設屬保守設定。改為65或70歲時，表A與表B亦會依同一前提重算。',
+    "The default is 60. In the Ministry of Health, Labour and Welfare's FY2025 report on employment of older workers (237,739 firms with 21+ employees), a mandatory retirement age of 60 is the most common at 62.2%, against 27.2% for 65. Article 9 of the Older Persons' Employment Stabilisation Act nonetheless obliges employers to secure work to 65, so someone retiring at 60 often stays in the Employees' Pension through continued employment — usually at reduced pay. Because this tool assumes the income you enter continues until the end age, defaulting to 60 is the conservative choice. Changing it to 65 or 70 recalculates Tables A and B on the same basis.");
+  document.getElementById('sp-inc-help').textContent=L(
+    'ゲート1の世帯年収に必ず算入されます。下の「家族の年収」には配偶者を含めないでください。',
+    '必定計入閘門1的世帯年收。下方「家人的年收」請勿再包含配偶。',
+    'Always counted in the gate-1 household income. Do not include the spouse again in "family income" below.');
+  // the spouse now has a field of their own, so 家族の年収 always excludes them
+  const famLab=document.querySelector('label[for="in-fam-income"]');
+  if(famLab) famLab.innerHTML =
+    `<span class="lang-ja">配偶者<b>以外</b>の家族の年収（合算対象・万円）</span><span class="lang-zh">配偶<b>以外</b>家人的年收（可合算・萬日圓）</span><span class="lang-en">Family income <b>excluding</b> the spouse (× ¥10,000)</span>`;
+  document.getElementById('hh-fields').hidden = m.value!=='household';
+  document.getElementById('wrap-benchmark').hidden = m.value==='household';
+}
+
 function populateBenchmarkSelect(){
   const sel=document.getElementById('in-benchmark');
   sel.innerHTML='';
@@ -454,13 +793,46 @@ function currentBenchmarkH(){
   return b.value;
 }
 
+/* ---- household-size model (Asahi 2026-07-28/29). Amounts per size are NOT published;
+   we substitute a published statistic and label the substitution. ---- */
+const HH=PARAMS.household;
+function hhScale(){ return HH.scales.find(s=>s.id===document.getElementById('in-hh-scale').value)||HH.scales[0]; }
+function hhIncrement(){ return HH.plus_increment.default; }
+function hhBar(n,scale){
+  scale=scale||hhScale();
+  if(scale.kind==='published'){
+    const v=scale.values, top=scale.open_ended_from;
+    const raw = n<=top ? v[String(n)]
+                       : v[String(top)]+(n-top)*hhIncrement();   // beyond the table = assumption
+    /* The draft demands income ABOVE the average Japanese household. The 1- and 2-person means
+       sit below that all-household average, so the unfloored per-size values would set a bar the
+       draft's own wording is not met by. The default scale floors at the all-household mean. */
+    return scale.floor ? Math.max(raw, scale.floor) : raw;
+  }
+  // constructed: equivalence scale anchored on the all-household mean at the survey's own mean size
+  return scale.anchor*Math.sqrt(n)/Math.sqrt(2.2);
+}
+function hhIsAssumed(n,scale){ scale=scale||hhScale(); return scale.kind!=='published' || n>scale.open_ended_from; }
+
 function readInputs(){
+  const hhOn=(document.getElementById('in-mode-hh').value||'household')==='household';
+  const n=Math.max(1,+document.getElementById('in-hh-size').value||1);
   return {
+    hhOn:hhOn,
+    pensionUnit:(document.getElementById('in-pension-unit').value||'household'),
+    spMode:(document.getElementById('in-sp-mode').value||'auto'),
+    spIncome:(+document.getElementById('in-sp-income').value||0)*10000,
+    spYears:(+document.getElementById('in-sp-years').value||0),
+    hhSize:n,
+    hhAbroad:Math.min(n-0,+document.getElementById('in-hh-abroad').value||0),
+    famIncome:(+document.getElementById('in-fam-income').value||0)*10000,
+    famShikakugai:(+document.getElementById('in-fam-shikakugai').value||0)*10000,
     age:+document.getElementById('in-age').value,
     income:(+document.getElementById('in-income').value)*10000,
     mKoseiPast:(+document.getElementById('in-kosei').value)*12,
     mKokuminPast:(+document.getElementById('in-kokumin').value)*12,
     endAge:+document.getElementById('in-endage').value,
+    claimAge:+(document.getElementById('in-claim-age')||{}).value||65,
     teikibin: document.getElementById('in-teikibin').value===''?null:(+document.getElementById('in-teikibin').value)*10000,
     mode: document.querySelector('input[name="mode"]:checked').value,
     ycap: +document.getElementById('in-ycap').value,
@@ -469,22 +841,100 @@ function readInputs(){
 }
 
 // single source of truth for the panel AND the share card
+/* Spouse's projected pension. A spouse with no earnings still accrues the basic pension as a
+   第3号被保険者 dependant, so a non-earning spouse is not worth zero. Same coverage period as the
+   applicant is assumed — a simplification, flagged in the interface. */
+/* SINGLE SOURCE OF TRUTH for "what must the applicant personally earn so that the pension
+   projection reaches the benchmark". The results panel, the ordinary-case section, the matrix
+   and the reference tables all call this. Do not reimplement it anywhere.
+   Not floored at the income bar: that bar is a household test the applicant need not meet alone. */
+function requiredIncome(o){
+  const months=Math.max(0,(o.endAge-o.age)*12);
+  if(months<=0) return {x:null,feasible:false,months:0};
+  const p={...P, n_bonus:(o.nbonus||P.n_bonus)};
+  // the basic pension accrues only between 20 and 60 (National Pension Act art. 27)
+  const mBasic=Math.min(480,Math.max(0,(60-o.age)*12)+(o.mKoseiPast||0)+(o.mKokuminPast||0));
+  const fac=o.factor||1;                          // early/deferred claiming scales the projection
+  const rem=benchmark(p,o.h,o.mode||'P1')-(o.spousePension||0)-fac*P.F*mBasic/480;
+  if(rem<=0) return {x:0,feasible:true,months};
+  const x=rem*12/(fac*P.k*months);
+  const cap=12*p.cap_m+p.n_bonus*p.cap_b;
+  return {x,feasible:x<=cap,months};
+}
+
+/* The spouse's basic pension accrues to age 60 whether the spouse is Category 2 (employed)
+   or Category 3 (a dependant of the applicant), so it does NOT depend on the years entered
+   in manual mode — those govern only the earnings-related (報酬比例) portion. Modelling the
+   two separately keeps the estimate monotonic: more years worked can never lower the total.
+   The 20–60 window is 国年法第27条, the same rule applied to the applicant. */
+/* What the spouse would receive as a Category-3 (dependent) insured person over the same
+   period. The draft adds exactly this to the pension bar when the spouse is counted, so it is
+   computed by re-running the spouse projection with no earnings — guaranteeing the two cancel. */
+/* 繰上げ受給 reduces the benefit 0.4% for each month claimed before 65 (cohorts born on or after
+   2 April 1962; 0.5% for older cohorts), to a floor of −24% at 60. 繰下げ受給 adds 0.7% per month
+   deferred, to +84% at 75. The adjustment is permanent and applies to both the basic and the
+   earnings-related pension. */
+function claimFactor(a){
+  const age=Math.min(75,Math.max(60,+a||65));
+  if(age<65) return 1-0.004*((65-age)*12);
+  if(age>65) return 1+0.007*((age-65)*12);
+  return 1;
+}
+
+function spouseCategory3(inp,p){ return spousePension({...inp, spIncome:0},p); }
+
+function spousePension(inp,p){
+  const months=Math.max(0,(inp.endAge-inp.age)*12);
+  const mBasic=Math.min(480,Math.max(0,(60-inp.age)*12)+inp.mKoseiPast+inp.mKokuminPast);
+  // automatic ⇒ the spouse is covered for the whole projection window
+  const mEarn=inp.spMode==='manual' ? Math.max(0,inp.spYears)*12 : months;
+  const earned=inp.spIncome>0 ? bMonth(inp.spIncome,p)*mEarn : 0;
+  return P.F*mBasic/480 + earned;
+}
+
 function computeResults(){
   const inp=readInputs();
   const p={...P, n_bonus: inp.nbonus, y_cap: inp.ycap};
-  const h=currentBenchmarkH();
-  const B = benchmark(p,h,inp.mode);
-  const Pproj = projectApplicant(inp,p);
+  // Income bar: a single national statistic, or the household-size-dependent bar.
+  const h = inp.hhOn ? hhBar(inp.hhSize) : currentBenchmarkH();
+  // Gate 1 counts the household aggregate. 資格外活動 income is excluded by the reported rule.
+  // The spouse's income always counts here: gate 1 is the reported household-income rule
+  // (申請者の年収と同じ世帯の家族の年収を合算), independent of how gate 2 treats pensions.
+  const spouseIncomeForG1 = inp.hhOn ? inp.spIncome : 0;
+  /* 資格外活動 income is expressly NOT aggregated (draft 第2-4(2)): family members on a
+     non-work status may earn only exceptionally, so that portion is deducted from the
+     family income entered above before gate 1 is measured. */
+  const famCounted = Math.max(0, inp.famIncome - (inp.famShikakugai||0));
+  const householdIncome = inp.hhOn ? (inp.income + famCounted + spouseIncomeForG1) : inp.income;
+  /* Gate 2 is judged 同一生計世帯単位 (guideline draft 第2-4(3), e-Gov case 315000140):
+     the applicant's and spouse's projections are ADDED, but the bar is raised by exactly what
+     the spouse would receive had they been a Category-3 (dependent) insured person for the same
+     period. A non-earning spouse is therefore precisely neutral — only a working spouse's
+     earnings-related portion is a net gain. */
+  const cf = claimFactor(inp.claimAge);          // permanent early/deferred adjustment
+  const selfP = projectApplicant(inp,p)*cf;
+  const hhPen = inp.hhOn && inp.pensionUnit==='household';
+  const spouseP  = hhPen ? spousePension(inp,p) : 0;
+  const spouse3go = hhPen ? spouseCategory3(inp,p) : 0;   // added to BOTH sides
+  const B = benchmark(p,h,inp.mode) + spouse3go;
+  const Pproj = selfP + spouseP;
   const S = Math.max(0,B-Pproj);
+  const indivNeeded = requiredIncome({age:inp.age,endAge:inp.endAge,mKoseiPast:inp.mKoseiPast,
+    mKokuminPast:inp.mKokuminPast,h:h,mode:inp.mode,nbonus:inp.nbonus,
+    spousePension:spouseP-spouse3go, factor:cf});         // only the NET spouse contribution
   return {
-    inp:inp, p:p, h:h,
-    gate1pass: inp.income >= h,
-    margin1: inp.income - h,
+    inp:inp, p:p, h:h, selfP:selfP, spouseP:spouseP, spouse3go:spouse3go,
+    spouseIncomeForG1:spouseIncomeForG1,
+    householdIncome: householdIncome, famCounted: famCounted,
+    gate1pass: householdIncome >= h,
+    margin1: householdIncome - h,
     B:B, Pproj:Pproj,
     gate2pass: Pproj >= B,
     S:S,
     assets: S*inp.ycap,
-    pct: Math.max(4,Math.min(100,Math.round(Pproj/B*100)))
+    pct: Math.max(4,Math.min(100,Math.round(Pproj/B*100))),
+    indivNeeded: indivNeeded,
+    hhAssumed: inp.hhOn && hhIsAssumed(inp.hhSize)
   };
 }
 
@@ -497,14 +947,16 @@ function renderResults(){
   const el=document.getElementById('results-body');
   el.innerHTML = `
     <div class="gate">
-      <div><div style="font-size:.82rem;color:var(--ink-soft)">${L('年収基準（ゲート1）','年收基準（第一關）','Income (Gate 1)')}</div>
-      <div class="figure tabular">${fmtYen(inp.income)} / ${fmtYen(h)}</div>
+      <div><div style="font-size:.82rem;color:var(--ink-soft)">${inp.hhOn?L('世帯年収基準（ゲート1）','世帯年收基準（第一關）','Household income (Gate 1)'):L('年収基準（ゲート1）','年收基準（第一關）','Income (Gate 1)')}</div>
+      <div class="figure tabular">${fmtYen(R.householdIncome)} / ${fmtYen(h)}</div>
+      ${inp.hhOn?`<div style="font-size:.75rem;color:var(--ink-soft)">${L('本人 '+fmtYen(inp.income)+(R.spouseIncomeForG1?' ＋ 配偶者 '+fmtYen(R.spouseIncomeForG1):'')+' ＋ 家族 '+fmtYen(R.famCounted)+(inp.famShikakugai>0?'（資格外活動 '+fmtYen(inp.famShikakugai)+' を控除）':'')+'（世帯'+inp.hhSize+'人'+(inp.hhAbroad>0?'・うち海外'+inp.hhAbroad+'人':'')+'）','本人 '+fmtYen(inp.income)+(R.spouseIncomeForG1?' ＋ 配偶 '+fmtYen(R.spouseIncomeForG1):'')+' ＋ 家人 '+fmtYen(R.famCounted)+(inp.famShikakugai>0?'（已扣除資格外活動 '+fmtYen(inp.famShikakugai)+'）':'')+'（世帯'+inp.hhSize+'人'+(inp.hhAbroad>0?'・うち海外'+inp.hhAbroad+'人':'')+'）','applicant '+fmtYen(inp.income)+(R.spouseIncomeForG1?' + spouse '+fmtYen(R.spouseIncomeForG1):'')+' + family '+fmtYen(R.famCounted)+(inp.famShikakugai>0?' (less '+fmtYen(inp.famShikakugai)+' from 資格外活動)':'')+' (household of '+inp.hhSize+')')}</div>`:''}
       <div style="font-size:.78rem" class="tabular">${L('差','差額','Diff')}: ${margin1>=0?'+':''}${fmtYen(margin1)}</div></div>
       <span class="badge ${gate1pass?'pass':'fail'}">${gate1pass?L('達成','達標','Met'):L('未達','未達標','Below')}</span>
     </div>
     <div class="gate">
       <div><div style="font-size:.82rem;color:var(--ink-soft)">${L('年金基準（ゲート2・'+inp.mode+'）','年金基準（第二關・'+inp.mode+'）','Pension (Gate 2 · '+inp.mode+')')}</div>
       <div class="figure tabular">${fmtYen(Pproj)} / ${fmtYen(B)}</div>
+      ${R.spouseP>0?`<div style="font-size:.75rem;color:var(--ink-soft)">${L('本人 '+fmtYen(R.selfP)+' ＋ 配偶者 '+fmtYen(R.spouseP)+'（第3号被保険者と仮定）','本人 '+fmtYen(R.selfP)+' ＋ 配偶 '+fmtYen(R.spouseP)+'（假設為第3號被保險人）','applicant '+fmtYen(R.selfP)+' + spouse '+fmtYen(R.spouseP)+' (assumes Category 3 coverage)')}</div>`:''}
       <div style="font-size:.78rem" class="tabular">${L('月換算','按月','Monthly')}: ${fmtYen(Pproj/12)} / ${fmtYen(B/12)}</div></div>
       <span class="badge ${gate2pass?'pass':'fail'}">${gate2pass?L('達成','達標','Met'):L('未達','未達標','Below')}</span>
     </div>
@@ -617,7 +1069,7 @@ function paintCard(ctx,T,R,extra){
   y=drawPara(ctx,L('永住許可 新基準シミュレーター（非公式）','日本永住許可 新基準試算工具（非官方）','Japan PR New-Criteria Simulator (Unofficial)'),X,y,CW,50);
   y+=8;
   ctx.fillStyle=T.soft;ctx.font=F(400,20);
-  y=drawPara(ctx,L('2026年7月25日時点の報道に基づく試算。法令ではありません。','根據2026年7月25日報道製作的試算。並非法令。','An estimate based on news reports as of 25 July 2026. Not law.'),X,y,CW,27);
+  y=drawPara(ctx,L('2026年8月4日公表のガイドライン改定案（意見公募中）に基づく試算。法令ではありません。','根據2026年8月4日公布的指引修訂草案（徵求意見中）製作的試算。並非法令。','An estimate based on the draft guideline published 4 Aug 2026 (out for comment). Not law.'),X,y,CW,27);
   y+=10;
   ctx.fillStyle=T.accent;ctx.font='500 21px "Fira Code",ui-monospace,Menlo,monospace';
   ctx.fillText('www.samyip.net/jp-pr-calculator/',X,y);y+=30;
@@ -810,10 +1262,266 @@ function saveShareCard(){
 }
 document.getElementById('btn-share').addEventListener('click',saveShareCard);
 
+/* ============================================================
+   「普通のケース」— an ordinary worker with an ordinary family.
+   Every figure here is primary-sourced; the only assumption is the
+   per-person increment beyond the published 6+ bucket.
+   ============================================================ */
+const ORD_AGE=30, ORD_ENDS=[70,65,60];
+/* Gate-2 requirement ONLY: the income the applicant must personally earn so that their own
+   projection reaches the benchmark. Unlike xMin() this is NOT floored at the income bar, because
+   here the bar is a HOUSEHOLD test the applicant need not meet alone.
+   Note the identity: the benchmark is defined as "30 years at income H", so an applicant whose
+   career is exactly 30 years needs exactly H. Fewer years -> more; more years -> less. */
+function ordRequired(n,endAge){
+  return requiredIncome({age:ORD_AGE,endAge:endAge,mKoseiPast:0,mKokuminPast:0,
+                         h:hhBar(n,HH.scales[0]),mode:'P1'});
+}
+function renderOrdinary(){
+  const R=HH.retirement, D=R.distribution;
+  const cmp={}; (HH.benchmarks_for_comparison||[]).forEach(b=>cmp[b.id]=b.value);
+  const MED=cmp.median_household, AVG=cmp.salaried_avg, TOP=cmp.top_8_6;
+
+  document.getElementById('ord-lead').textContent=L(
+    '必要な年収は、世帯の人数と、何歳まで厚生年金に加入できるかで決まります。30歳で来日した場合を例に、その二つを変えたときの動きを示します。',
+    '所需年收由世帯人數，以及可加入厚生年金至幾歲決定。以下以30歲來日者為例，顯示改變這兩項時的變化。',
+    'The required income is set almost entirely by two things: how many people are in the household, and how long the applicant can stay in the Employees\' Pension. Neither is much within the applicant\'s control. Taking someone who arrives at 30, here is how the requirement moves.');
+
+  /* ---- chart: household size (x) vs required individual income (y), one line per retirement age */
+  const W=880,H=380,Lm=76,Rm=150,T=26,Bm=48;
+  const xs=[2,3,4,5,6];
+  const series=ORD_ENDS.map(e=>({end:e,pts:xs.map(n=>({n,r:ordRequired(n,e)}))}));
+  const maxV=Math.max(TOP*1.12,...series.flatMap(s=>s.pts.map(p=>p.r.feasible?p.r.x:0)))*1.02;
+  const X=n=>Lm+(W-Lm-Rm)*((n-2)/(xs.length-1));
+  const Y=v=>H-Bm-(H-T-Bm)*(Math.min(v,maxV)/maxV);
+  const col=cssv('--accent'), soft=cssv('--ink-soft'), line=cssv('--line'), red=cssv('--red');
+  let g='';
+  for(let v=0;v<=maxV;v+=2000000){
+    g+=`<line x1="${Lm}" y1="${Y(v)}" x2="${W-Rm}" y2="${Y(v)}" stroke="${line}"/>`;
+    g+=`<text x="${Lm-8}" y="${Y(v)+4}" font-size="11" fill="${soft}" text-anchor="end">${(v/10000).toLocaleString('ja-JP')}万</text>`;
+  }
+  [[MED,L('世帯所得の中央値 451万','住戶所得中位數 451萬','median household 451万')],
+   [AVG,L('給与所得者の平均 478万','受薪者平均 478萬','salaried average 478万')],
+   [TOP,L('年収900万超＝上位8.6%','年收900萬以上＝上位8.6%','over 900万 = top 8.6%')]].forEach(([v,lab],i)=>{
+    g+=`<line x1="${Lm}" y1="${Y(v)}" x2="${W-Rm}" y2="${Y(v)}" stroke="${i===2?red:soft}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    g+=`<text x="${W-Rm+6}" y="${Y(v)+4}" font-size="11" fill="${i===2?red:soft}" font-weight="${i===2?700:400}">${esc(lab)}</text>`;
+  });
+  xs.forEach(n=>{ g+=`<text x="${X(n)}" y="${H-Bm+18}" font-size="11" fill="${soft}" text-anchor="middle">${n}${L('人','人','')}</text>`; });
+  g+=`<text x="${(Lm+W-Rm)/2}" y="${H-6}" font-size="11" fill="${soft}" text-anchor="middle">${esc(L('世帯人数','世帯人數','household size'))}</text>`;
+  const dash=['2 3','',''][0];
+  series.forEach((s,i)=>{
+    const style=s.end===65?'':(s.end===70?'stroke-dasharray="2 3"':'stroke-dasharray="6 3"');
+    const opacity=s.end===60?1:0.55;
+    let d='';
+    s.pts.forEach((p,j)=>{ if(p.r.feasible) d+=(d?'L':'M')+X(p.n)+' '+Y(p.r.x); });
+    g+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="${s.end===60?3:2}" opacity="${opacity}" ${style}/>`;
+    s.pts.forEach(p=>{ if(p.r.feasible) g+=`<circle cx="${X(p.n)}" cy="${Y(p.r.x)}" r="${s.end===60?4.5:3.5}" fill="${col}" opacity="${opacity}"/>`; });
+    const last=s.pts[s.pts.length-1];
+    if(last.r.feasible) g+=`<text x="${X(last.n)+8}" y="${Y(last.r.x)+4}" font-size="11" fill="${col}" opacity="${opacity}" font-weight="${s.end===60?700:400}">${esc(L(s.end+'歳まで',s.end+'歲',''+s.end))}</text>`;
+  });
+  g+=`<text x="0" y="14" font-size="12" font-weight="700" fill="${cssv('--ink')}">${esc(L('30歳で来日した場合に、申請者ひとりで必要な年収','30歲來日者，申請人一人所需的年收','Income the applicant alone must earn, arriving at 30'))}</text>`;
+  document.getElementById('ord-chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
+  document.getElementById('ord-figcap').textContent=L(
+    '太線＝定年60歳（企業の62.2%）。細線＝定年65歳（27.2%）と70歳（2.5%）。赤の破線は給与所得者の上位8.6%の水準です。',
+    '粗線＝退休年齡60歲（佔企業62.2%）。細線＝退休年齡65歲（27.2%）與70歲（2.5%）。紅色虛線為受薪者上位8.6%的水準。',
+    'Thick line = retirement at 60 (62.2% of firms). Thin lines = 65 (27.2%) and 70 (2.5%). The red dashed line is the top 8.6% of salaried workers.');
+
+  /* ---- table 1: required income by household size, at 定年60 */
+  document.getElementById('ord-h2').textContent=L(
+    '定年60歳の会社に勤めた場合（企業の62.2%）','在退休年齡60歲的公司工作（佔企業62.2%）','If the employer\'s retirement age is 60 (62.2% of firms)');
+  let t=`<thead><tr><th>${L('世帯','世帯','Household')}</th><th>${L('申請者ひとりに必要な年収','申請人一人所需年收','Applicant alone must earn')}</th><th>${L('中央値451万の','中位數451萬的','× median')}</th><th>${L('給与所得者平均478万の','受薪者平均478萬的','× salaried avg')}</th><th>${L('上位8.6%（900万）超','超過上位8.6%（900萬）','Top 8.6%?')}</th></tr></thead><tbody>`;
+  [[2,L('夫婦のみ','夫婦二人','couple')],[3,L('＋子1人','＋子女1名','+1 child')],[4,L('＋子2人','＋子女2名','+2 children')],[5,L('＋子2人と海外の親1人','＋子女2名及海外父母1名','+2 children, 1 parent abroad')],[6,L('＋子2人と海外の親2人','＋子女2名及海外父母2名','+2 children, 2 parents abroad')]].forEach(([n,lab])=>{
+    const r=ordRequired(n,60);
+    const over=r.feasible&&r.x>TOP;
+    t+=`<tr><td>${n}${L('人','人','')} <span style="color:var(--ink-soft);font-size:.9em">${esc(lab)}</span></td>`+
+       `<td class="num ${over?'hit':''}">${r.feasible?fmtMan(r.x):L('年収のみでは不可','僅靠年收無法達標','not reachable on income')}</td>`+
+       `<td class="num">${r.feasible?(r.x/MED).toFixed(2)+L('倍','倍','×'):'—'}</td>`+
+       `<td class="num">${r.feasible?(r.x/AVG).toFixed(2)+L('倍','倍','×'):'—'}</td>`+
+       `<td class="num ${over?'hit':''}">${over?L('★ 超える','★ 超過','★ yes'):'—'}</td></tr>`;
+  });
+  document.getElementById('ord-table').innerHTML=t+'</tbody>';
+  const r4=ordRequired(4,60), r4b=ordRequired(4,65);
+  document.getElementById('ord-note').innerHTML=L(
+    `30歳で来日し、定年60歳の会社に勤め、子ども2人を育てる。どこにも特別な要素のない世帯で、申請者ひとりに<b>年収${fmtMan(r4.x)}</b>が必要になります。給与所得者の<b>上位8.6%</b>が届く水準です。定年65歳の会社なら${fmtMan(r4b.x)}に下がります。<b>同じ働き方・同じ家族でも、勤め先の定年制度だけで必要年収が${fmtMan(r4.x-r4b.x)}変わります。</b>`,
+    `30歲來日、在退休年齡60歲的公司工作、養育兩名子女。這樣一個毫無特殊之處的世帯，申請人一人便需要<b>年收${fmtMan(r4.x)}</b>，屬受薪者中<b>上位8.6%</b>的水準。若公司退休年齡為65歲則降至${fmtMan(r4b.x)}。<b>同樣的工作方式、同樣的家庭，僅因僱主的退休年齡制度不同，所需年收便相差${fmtMan(r4.x-r4b.x)}。</b>`,
+    `Arrive at 30, work at a firm whose retirement age is 60, raise two children. In a household with nothing unusual about it, the applicant alone needs <b>${fmtMan(r4.x)}</b> — the level reached by the <b>top 8.6%</b> of salaried workers. At a firm retiring at 65 it falls to ${fmtMan(r4b.x)}. <b>Same work, same family: the employer's retirement policy alone moves the requirement by ${fmtMan(r4.x-r4b.x)}.</b>`);
+
+  /* ---- table 2: the 定年 distribution, as proof that 60 is the ordinary case */
+  document.getElementById('ord-h3').textContent=L(
+    'なぜ「定年60歳」を普通の前提とするのか','為何以「退休年齡60歲」為一般前提','Why 60 is the ordinary assumption');
+  let t2=`<thead><tr><th>${L('定年年齢','退休年齡','Retirement age')}</th><th>${L('企業数','企業數','Firms')}</th><th>${L('割合','比例','Share')}</th></tr></thead><tbody>`;
+  D.rows.forEach(r=>{
+    const big=r.pct>50;
+    t2+=`<tr><td>${esc(L(r.age, r.age_zh||r.age, r.age_en||r.age))}</td><td class="num">${r.companies.toLocaleString('ja-JP')}</td><td class="num ${big?'hit':''}">${r.pct}%</td></tr>`;
+  });
+  document.getElementById('teinen-table').innerHTML=t2+'</tbody>';
+  document.getElementById('teinen-note').innerHTML=L(
+    `${esc(D.publisher)}「${esc(D.title)}」（${esc(D.published)}公表、${D.n_companies.toLocaleString('ja-JP')}社）。70歳までの就業確保措置を実施済みの企業は<b>${D.measures_to_70_pct}%</b>にとどまります。<br>法律上、定年は<b>60歳を下回れず</b>（高年齢者雇用安定法第8条）、<b>65歳までの雇用確保は義務</b>（第9条）ですが、<b>65〜70歳は努力義務</b>にとどまります（第10条の2「努めなければならない」）。つまり「70歳まで働く」前提は制度上保証されていません。`,
+    `${esc(D.publisher)}「${esc(D.title)}」（${esc(D.published)}公布，${D.n_companies.toLocaleString('ja-JP')}間企業）。已實施確保就業至70歲措施的企業僅佔<b>${D.measures_to_70_pct}%</b>。<br>法律上定年<b>不得低於60歲</b>（高年齡者僱用安定法第8條），<b>確保僱用至65歲屬義務</b>（第9條），但<b>65至70歲僅屬努力義務</b>（第10條之2「努めなければならない」）。故「工作至70歲」的前提在制度上並無保障。`,
+    `${esc(D.publisher)}, "${esc(D.title)}" (published ${esc(D.published)}, ${D.n_companies.toLocaleString('en-US')} firms). Only <b>${D.measures_to_70_pct}%</b> have implemented any measure securing work to 70.<br>By statute, retirement age <b>cannot be set below 60</b> (高年齢者雇用安定法 art. 8) and securing employment to 65 is an <b>obligation</b> (art. 9), but 65 to 70 is only a <b>best-effort duty</b> (art. 10-2, 「努めなければならない」). Working to 70 is not something the system guarantees.`);
+}
+
+/* Quick matrix. Assumes only the applicant and one partner earn.
+   Gate 1 is the household total; gate 2 is the applicant alone. */
+function renderMatrix(){
+  const inp=readInputs();
+  const p={...P, n_bonus:inp.nbonus};
+  const n=inp.hhOn?inp.hhSize:1;
+  const h=inp.hhOn?hhBar(n):currentBenchmarkH();
+  const months=Math.max(0,(inp.endAge-inp.age)*12);
+  const mBasic=Math.min(480,Math.max(0,(60-inp.age)*12)+inp.mKoseiPast+inp.mKokuminPast);
+  const B=benchmark(p,h,inp.mode);
+  const capAnnual=12*P.cap_m+inp.nbonus*P.cap_b;
+  const hhPension = inp.hhOn && inp.pensionUnit==='household';
+
+  const selfPen = x => P.F*mBasic/480 + bMonth(x,p)*months;
+  /* Only the spouse's NET contribution moves the bar: the draft adds the Category-3 amount to
+     both sides, so the dependent-spouse basic pension cancels and just the earnings-related
+     portion remains. In manual mode the pinned entry is used instead of the column. */
+  const spNet = b => {
+    if(!hhPension) return 0;
+    if(inp.spMode==='manual') return spousePension(inp,p)-spouseCategory3(inp,p);
+    return b>0 ? bMonth(b,p)*months : 0;
+  };
+  // applicant income needed for the pension gate, given this spouse column
+  const need2 = b => {
+    const r=requiredIncome({age:inp.age,endAge:inp.endAge,mKoseiPast:inp.mKoseiPast,
+      mKokuminPast:inp.mKokuminPast,h:h,mode:inp.mode,nbonus:inp.nbonus,spousePension:spNet(b)});
+    return r.feasible ? r.x : null;
+  };
+
+  const X2base = need2(0);
+  const STEP=1000000;
+  const anchor = (X2base==null? h : Math.min(X2base,h));
+  const lo=Math.max(0,Math.floor((anchor-2*STEP)/STEP)*STEP);
+  const rows=[]; for(let i=0;i<8;i++) rows.push(lo+i*STEP);
+  const cols=[0,1000000,2000000,3000000,4000000,5000000];
+  const man0=v=>Math.round(v/10000).toLocaleString('ja-JP');
+
+  let html=`<thead><tr><th class="rh">${L('本人 ＼ 配偶者','本人 ＼ 配偶','You \\ spouse')}</th>`+
+    cols.map(c=>`<th>${man0(c)}${L('万','萬','')}</th>`).join('')+'</tr></thead><tbody>';
+  rows.forEach(a=>{
+    html+=`<tr><th class="rh">${man0(a)}${L('万','萬','')}</th>`;
+    cols.forEach((b,ci)=>{
+      const req=need2(b);                       // may differ per column when the household reads
+      const reqPrev=ci>0?need2(cols[ci-1]):null;
+      const g2 = req!==null && a>=req-1;
+      const g2up = req!==null && (a-STEP)>=req-1;
+      const g1 = (a+b)>=h-1;
+      const g1prev = (a+b-STEP)>=h-1;
+      let cls,txt;
+      if(!g2){ cls='no'; txt = req===null ? '—' : L('本人+','本人+','you +')+man0(req-a); }
+      else if(!g1){ cls='short'; txt=L('世帯+','世帯+','hh +')+man0(h-a-b); }
+      else { cls='ok'; txt='✓'; }
+      const edgeH = g2 && !g2up && g1;
+      const edgeD = g2 && g1 && !g1prev;
+      html+=`<td class="${cls}${edgeD?' edge-d':(edgeH?' edge-h':'')}">${txt}</td>`;
+    });
+    html+='</tr>';
+  });
+  document.getElementById('mx-table').innerHTML=html+'</tbody>';
+
+  const rb=document.getElementById('mx-refresh');
+  rb.textContent=L('再計算','重新計算','Recalculate');
+  document.getElementById('mx-sync-note').textContent=L(
+    '個別試算の入力に合わせて自動で更新されます。','會隨個人試算的輸入自動更新。',
+    'Updates automatically as you change the calculator inputs above.');
+
+  document.getElementById('mx-lead').textContent=L(
+    `${inp.age}歳・世帯${n}人・${inp.endAge}歳まで就労。年金の判定単位は${hhPension?'世帯':'個人'}。稼ぐのは本人と配偶者の2人だけと仮定しています。`,
+    `${inp.age}歲・世帯${n}人・工作至${inp.endAge}歲。年金判定單位為${hhPension?'世帯':'個人'}。假設只有本人與配偶兩人有收入。`,
+    `Age ${inp.age}, household of ${n}, working to ${inp.endAge}. Pension assessed on the ${hhPension?'household':'individual'}. Assumes only the applicant and one spouse earn.`);
+
+  document.getElementById('mx-key').innerHTML=
+    `<span><i style="background:var(--red-soft)"></i>${L('本人+n＝年金基準に届くまで本人があと何万円必要か','本人+n＝距年金基準本人尚欠多少萬','you +n = how much more the applicant needs for the pension gate')}</span>`+
+    `<span><i style="background:var(--amber-soft)"></i>${L('世帯+n＝世帯年収まであと何万円か','世帯+n＝距世帯年收尚欠多少萬','hh +n = how much more household income is needed')}</span>`+
+    `<span><i style="background:var(--green-soft)"></i>${L('✓ 両方満たす','✓ 兩關皆過','✓ both gates')}</span>`+
+    `<span><i style="border-top:3px solid var(--red);background:transparent"></i>${L('年金基準の境界','年金基準界線','pension-gate boundary')}</span>`+
+    `<span><i style="outline:2px solid var(--accent);background:transparent"></i>${L('世帯年収の境界','世帯年收界線','household-income boundary')}</span>`;
+
+  const yrs=months/12;
+  const band = X2base==null?0:Math.max(0,h-X2base);
+  let note;
+  if(X2base===null){
+    note=L('この条件では、本人の年収をいくら上げても年金基準に届きません（標準報酬月額の上限による）。不足分は資産で補うことになります。',
+           '在此條件下，本人年收無論多高亦無法達到年金基準（受標準報酬月額上限所限）。差額須以資產補足。',
+           'Under these settings no level of applicant income reaches the pension gate, because of the standard-remuneration ceiling. The shortfall must be covered by assets.');
+  } else if(hhPension){
+    note=L(`年金を<b>世帯</b>で見る読み方では、配偶者の年金も合算されるため、赤の行も配偶者の年収によって動きます。個人で見る読み方とは結論が変わります。報道はどちらとも明記していません。`,
+           `以<b>世帯</b>判定年金時，配偶的年金亦會合併計算，故紅色行亦會隨配偶年收而變動。與按個人判定的結論不同。報道並未明確說明採用何者。`,
+           `Reading the pension test on the <b>household</b> counts the spouse's pension too, so even the red rows move with the spouse's income. The conclusion differs from the individual reading, and the reporting specifies neither.`);
+  } else if(band<10000){
+    note = yrs>=29.9 && yrs<=30.1
+      ? L(`厚生年金の加入が<b>ちょうど30年</b>のため、二つの基準が同じ額（<b>${fmtMan(h)}</b>）で重なります。配偶者の収入が効く範囲（黄色）はありません。`,
+          `厚生年金加入<b>剛好30年</b>，兩項基準重疊於同一金額（<b>${fmtMan(h)}</b>）。並無配偶收入可發揮作用的區間（黃色）。`,
+          `With <b>exactly 30 years</b> of coverage the two gates land on the same figure (<b>${fmtMan(h)}</b>). There is no amber band where a spouse's income can help.`)
+      : L(`厚生年金の加入が<b>30年未満（${Math.round(yrs)}年）</b>のため、本人に必要な年収（<b>${fmtMan(X2base)}</b>）が世帯基準（${fmtMan(h)}）を上回ります。判定は本人の年収だけで決まります。`,
+          `厚生年金加入<b>不足30年（${Math.round(yrs)}年）</b>，本人所需年收（<b>${fmtMan(X2base)}</b>）高於世帯基準（${fmtMan(h)}）。判定僅取決於本人年收。`,
+          `With <b>under 30 years (${Math.round(yrs)})</b> of coverage, the applicant's own requirement (<b>${fmtMan(X2base)}</b>) exceeds the household bar (${fmtMan(h)}). The outcome turns on the applicant's income alone.`);
+  } else {
+    note=L(`赤の行は、配偶者がいくら稼いでも変わりません。年金基準は本人の年収だけで決まるためです。本人が<b>${fmtMan(X2base)}</b>に届いてはじめて、配偶者の年収が意味を持ちます。世帯年収の基準は<b>${fmtMan(h)}</b>で、黄色の幅（<b>${fmtMan(band)}</b>）が配偶者の収入で埋められる範囲です。`,
+           `紅色的行不會因配偶收入多寡而改變，因為年金基準只取決於本人年收。本人達到<b>${fmtMan(X2base)}</b>後，配偶的年收才開始起作用。世帯年收基準為<b>${fmtMan(h)}</b>，黃色區間（<b>${fmtMan(band)}</b>）即配偶收入可填補的範圍。`,
+           `The red rows do not change however much the spouse earns, because the pension gate looks only at the applicant. A spouse's income begins to matter once the applicant reaches <b>${fmtMan(X2base)}</b>. The household bar is <b>${fmtMan(h)}</b>, and the amber width (<b>${fmtMan(band)}</b>) is what a spouse can close.`);
+  }
+  document.getElementById('mx-note').innerHTML=note;
+}
+
+/* The reference tables are generated offline against the all-household mean. When the household
+   model is active the bar differs, so recompute against whichever bar is in force. Same
+   requiredIncome() as everything else, so the tables cannot disagree with the calculator. */
+function activeBar(){
+  const inp=readInputs();
+  return inp.hhOn ? hhBar(inp.hhSize) : currentBenchmarkH();
+}
+function fvRowsA(){
+  const h=activeBar(), inp=readInputs();
+  return FASTVIEW.table_a.map(r=>{
+    const out={years:r.years};
+    ['P1','P2'].forEach(m=>{
+      // an applicant who reaches 65 with r.years of coverage started at (65 - r.years)
+      const age=Math.max(15,65-r.years);
+      const q=requiredIncome({age:age,endAge:inp.endAge,mKoseiPast:0,mKokuminPast:0,h:h,mode:m,nbonus:inp.nbonus});
+      const p2={...P,n_bonus:inp.nbonus};
+      const sa=shortfallAssets(r.years*12,h,p2,h,m);
+      out[m]={x_min:q.x,feasible:q.feasible,shortfall_at_H:sa.s,assets_at_H:sa.s*inp.ycap};
+    });
+    return out;
+  });
+}
+function fvRowsB(){
+  const h=activeBar(), inp=readInputs();
+  return FASTVIEW.table_b.map(r=>{
+    // follow the simulator's end age rather than assuming 65: 定年60 is the modal practice
+    const endAge=inp.endAge, yrs=Math.max(0,endAge-r.arrival_age);
+    const base={age:r.arrival_age,endAge:endAge,mKoseiPast:0,mKokuminPast:0,h:h,nbonus:inp.nbonus};
+    const q =requiredIncome({...base,mode:'P1'});
+    const q2=requiredIncome({...base,mode:'P2'});   // the stricter reading of the basic pension
+    const pp={...P,n_bonus:inp.nbonus};
+    const sa=shortfallAssets(yrs*12,h,pp,h,'P1');
+    return {arrival_age:r.arrival_age,apply_age:r.apply_age,years_by_65:yrs,
+            x_min:q.x,feasible:q.feasible,
+            x_min_p2:q2.x,feasible_p2:q2.feasible,
+            shortfall_at_H:sa.s,assets_at_H:sa.s*inp.ycap};
+  });
+}
+
+/* These tables answer gate 2 only. Read alone they understate the requirement badly: a long
+   contribution history lowers the income needed for the PENSION, but gate 1 still demands the
+   household income bar in its own right. The operative figure is the higher of the two. */
+function renderFastviewGateNote(){
+  const h=activeBar();
+  const t=L(
+    'この表は<b>年金基準（ゲート2）だけ</b>を満たす最低年収です。<b>世帯年収基準（ゲート1）は別途かかります。</b>加入年数が長いほど年金は少ない年収でも積み上がるため、この列は'+fmtManSen(h)+'を下回ることがありますが、それは年金基準を満たす額であって、申請に必要な年収ではありません。単身世帯であれば、ゲート1として'+fmtManSen(h)+'が別に求められるため、<b>実際に必要な年収は両者のうち高い方</b>になります。多くの行ではゲート1の方が高く、そちらが実質的な下限です。',
+    '本表為<b>僅滿足年金基準（閘門2）</b>的最低年收。<b>世帯年收基準（閘門1）另行適用。</b>加入年數越長，年金即使以較低年收亦可累積，故本欄可能低於'+fmtManSen(h)+'；惟該金額只是滿足年金基準，並非申請所需年收。單身住戶另須符合閘門1的'+fmtManSen(h)+'，故<b>實際所需年收為兩者中的較高者</b>。多數列中閘門1較高，即為實質下限。',
+    'This table shows only the income needed to clear the <b>pension gate (gate 2)</b>. <b>The household-income gate (gate 1) applies separately.</b> A longer contribution record lets the pension accumulate on a lower salary, so this column can fall below '+fmtManSen(h)+' — but that is the amount that satisfies the pension test, not the income an application requires. A single applicant must also meet '+fmtManSen(h)+' under gate 1, so <b>the income actually required is the higher of the two</b>. On most rows gate 1 is the higher, and it is the effective floor.');
+  ['fv-gate-note','fv-gate-note-b'].forEach(id=>{const e=document.getElementById(id); if(e) e.innerHTML=t;});
+}
+
 function renderTableA(){
-  const rows=FASTVIEW.table_a;
-  let h=`<caption>${L('65歳までの加入年数 → 最低年収と必要資産（基準：全世帯平均'+fmtManSen(FASTVIEW.H_used)+'）','至65歲的加入年數 → 最低年收與所需資產（基準：全體住戶平均'+fmtManSen(FASTVIEW.H_used)+'）','Years enrolled by 65 → minimum income and required assets (benchmark: all-household average '+fmtManSen(FASTVIEW.H_used)+')')}</caption>
-  <thead><tr><th>${L('加入年数','加入年數','Years enrolled')}</th><th>${L('最低年収 P1','最低年收 P1','Min income P1')}</th><th>${L('最低年収 P2','最低年收 P2','Min income P2')}</th><th>${L('年収=平均時の不足（年）','年收=平均時的差額（年）','Shortfall if income = avg (yr)')}</th><th>${L('必要資産（P1・仮定）','所需資產（P1・假設）','Assets needed (P1, assumption)')}</th></tr></thead><tbody>`;
+  const rows=fvRowsA();
+  const _ea=readInputs().endAge;   // the caption must name the age the figures actually use
+  let h=`<caption>${L(_ea+'歳までの加入年数 → 年金基準を満たす最低年収と必要資産（基準：全世帯平均'+fmtManSen(activeBar())+'）','至'+_ea+'歲的加入年數 → 滿足年金基準的最低年收與所需資產（基準：全體住戶平均'+fmtManSen(activeBar())+'）','Years enrolled by '+_ea+' → income and assets needed to clear the pension gate (benchmark: all-household mean '+fmtManSen(activeBar())+')')}</caption>
+  <thead><tr><th>${L('加入年数','加入年數','Years enrolled')}</th><th>${L('年金基準の最低年収 P1','滿足年金基準的最低年收 P1','Income to clear the pension gate (P1)')}</th><th>${L('年金基準の最低年収 P2','滿足年金基準的最低年收 P2','Income to clear the pension gate (P2)')}</th><th>${L('年収=平均時の不足（年）','年收=平均時的差額（年）','Shortfall if income = avg (yr)')}</th><th>${L('必要資産（P1・仮定）','所需資產（P1・假設）','Assets needed (P1, assumption)')}</th></tr></thead><tbody>`;
   rows.forEach(r=>{
     const p1=r.P1,p2=r.P2;
     h+=`<tr><td>${r.years}${L('年','年',' yrs')}</td>
@@ -827,12 +1535,13 @@ function renderTableA(){
 }
 
 function renderTableB(){
-  const rows=FASTVIEW.table_b;
-  let h=`<caption>${L('来日年齢別：原則10年ルートで65歳まで厚生年金加入した場合','按來日年齡：一般10年路線加入厚生年金至65歲的情況','By age on arrival: enrolled in Employees\' Pension to 65 on the general 10-year route')}</caption>
-  <thead><tr><th>${L('来日年齢','來日年齡','Age on arrival')}</th><th>${L('申請可能年齢（10年）','可申請年齡（10年）','Earliest to apply (10y)')}</th><th>${L('65歳時加入年数','至65歲加入年數','Years enrolled by 65')}</th><th>${L('最低年収 P1','最低年收 P1','Min income P1')}</th><th>${L('必要資産（仮定）','所需資產（假設）','Assets needed (assumption)')}</th></tr></thead><tbody>`;
+  const rows=fvRowsB();
+  let h=`<caption>${L('来日年齢別：原則10年ルートで'+readInputs().endAge+'歳まで厚生年金に加入した場合','按來日年齡：一般10年路線加入厚生年金至'+readInputs().endAge+'歲的情況','By age on arrival: enrolled in Employees\' Pension to '+readInputs().endAge+' on the general 10-year route')}</caption>
+  <thead><tr><th>${L('来日年齢','來日年齡','Age on arrival')}</th><th>${L('申請可能年齢（10年）','可申請年齡（10年）','Earliest to apply (10y)')}</th><th>${L(readInputs().endAge+'歳時加入年数',"至"+readInputs().endAge+'歲加入年數','Years enrolled by '+readInputs().endAge)}</th><th>${L('年金基準の最低年収 P1','滿足年金基準的最低年收 P1','Income to clear the pension gate (P1)')}</th><th>${L('年金基準の最低年収 P2','滿足年金基準的最低年收 P2','Income to clear the pension gate (P2)')}</th><th>${L('必要資産（P1・仮定）','所需資產（P1・假設）','Assets needed (P1, assumption)')}</th></tr></thead><tbody>`;
   rows.forEach(r=>{
     h+=`<tr><td>${r.arrival_age}</td><td>${r.apply_age}</td><td>${r.years_by_65}${L('年','年',' yrs')}</td>
       <td class="tabular">${r.feasible?fmtMan(r.x_min):'<span class="infeasible">'+L('年収のみでは不可','僅靠年收無法達標','Income alone insufficient')+'</span>'}</td>
+      <td class="tabular">${r.feasible_p2?fmtMan(r.x_min_p2):'<span class="infeasible">'+L('年収のみでは不可','僅靠年收無法達標','Income alone insufficient')+'</span>'}</td>
       <td class="tabular">${fmtMan(r.assets_at_H)}</td></tr>`;
   });
   h+='</tbody>';
@@ -840,8 +1549,8 @@ function renderTableB(){
 }
 
 function renderRoutes(){
-  let h=`<caption>${L('在留資格別の永住申請ルートと報道による変更点','按在留資格分類的永住申請路線及報道所述變更','Permanent-residency routes by residence status and reported changes')}</caption>
-  <thead><tr><th>${L('資格','資格','Status')}</th><th>${L('在留期間要件','在留期間要求','Residence-period requirement')}</th><th>${L('報道による扱い','報道所述情況','As reported')}</th></tr></thead><tbody>`;
+  let h=`<caption>${L('在留資格別の永住申請ルートと改定案による変更点','按在留資格分類的永住申請路線及草案所述變更','Permanent-residency routes by residence status and what the draft changes')}</caption>
+  <thead><tr><th>${L('資格','資格','Status')}</th><th>${L('在留期間要件','在留期間要求','Residence-period requirement')}</th><th>${L('改定案による扱い','草案所述情況','Per the draft')}</th></tr></thead><tbody>`;
   PARAMS.routes.forEach(r=>{
     h+=`<tr><td>${L(r.ja,r.zh,r.en)}</td><td>${L(r.period_ja,r.period_zh,r.period_en)}</td><td>${L(r.change_ja,r.change_zh,r.change_en)}</td></tr>`;
   });
@@ -898,7 +1607,7 @@ S (shortfall) = max(0, B − P)   assets ≈ S * Y_cap`)}</pre>
     <li>${L(pol.asset_rule_note_ja,pol.asset_rule_note_zh,pol.asset_rule_note_en)}</li>
     <li>${L(pol.hsp_note_ja,pol.hsp_note_zh,pol.hsp_note_en)}</li>
     <li>${L(pol.current_guideline.spouse_exemption_note_ja,pol.current_guideline.spouse_exemption_note_zh,pol.current_guideline.spouse_exemption_note_en)}</li>
-    <li>${L('報道された2026年10月1日付改定の確定文言は未公表です（現行は2026年2月24日改訂版）。','報道所述2026年10月1日修訂的確定文本尚未公布（現行為2026年2月24日修訂版）。','The finalized text of the reported 1 October 2026 revision has not been published (the current version is the 24 February 2026 revision).')}</li>
+    <li>${L('改定案の全文は2026年8月4日に公表されましたが、確定版ではありません。表紙の改定日は「令和８年○月○日」と空欄で、現行の運用は2026年2月24日改訂版のままです。','修訂草案全文已於2026年8月4日公布，惟並非確定版本。封面的修訂日期為「令和8年○月○日」，仍屬從缺；現行實務仍適用2026年2月24日修訂版。','The full text of the draft was published on 4 August 2026, but it is not the final version. The revision date on its cover is left blank, and the guideline in force remains the version revised 24 February 2026.')}</li>
     <li>${L(pol.fee_note_ja,pol.fee_note_zh,pol.fee_note_en)}</li>
   </ul>`;
 }
@@ -908,11 +1617,150 @@ function srcRow(title,publisher,dateOrYear,url,quote){
     <a href="${url}" target="_blank" rel="noopener">${url}</a>
     ${quote?'<div class="quote">「'+quote+'」</div>':''}</li>`;
 }
+const NAV=[
+  ['calc-section','個別試算','個人試算','Calculator'],
+  ['matrix-section','早見マトリクス','快速矩陣','Matrix'],
+  ['compare-section','一目で比較','一目比較','At a glance'],
+  ['ordinary-section','普通に働くと','普通地工作','The ordinary case'],
+  ['fastview-section','早見表','快速對照表','Tables'],
+  ['routes-section','在留資格別','按在留資格','Routes'],
+  ['explain-section','読み方','解讀','How to read it'],
+  ['model-section','計算モデル','計算模型','Model'],
+  ['sources-section','出典','資料來源','Sources']
+];
+function renderNav(){
+  const box=document.getElementById('secnav-inner');
+  box.innerHTML=NAV.filter(n=>{
+    const el=document.getElementById(n[0]);
+    return el && !el.hidden;
+  }).map(n=>`<a href="#${n[0]}">${esc(L(n[1],n[2],n[3]))}</a>`).join('');
+  // back-to-top at the end of every section
+  document.querySelectorAll('main > section').forEach(sec=>{
+    let a=sec.querySelector(':scope > .totop');
+    if(!a){ a=document.createElement('a'); a.className='totop'; sec.appendChild(a); }
+    a.href='#secnav';
+    a.textContent=L('↑ ページ先頭へ','↑ 返回頁首','↑ Back to top');
+  });
+}
+/* highlight the section currently in view */
+let navObs=null;
+function watchNav(){
+  if(navObs) navObs.disconnect();
+  const links={}; document.querySelectorAll('#secnav-inner a').forEach(a=>links[a.getAttribute('href').slice(1)]=a);
+  navObs=new IntersectionObserver(es=>{
+    es.forEach(e=>{ const a=links[e.target.id]; if(!a) return;
+      if(e.isIntersecting){ Object.values(links).forEach(x=>x.classList.remove('here')); a.classList.add('here'); } });
+  },{rootMargin:'-20% 0px -70% 0px'});
+  Object.keys(links).forEach(id=>{ const el=document.getElementById(id); if(el) navObs.observe(el); });
+}
+
+function renderExplain(){
+  const E=PARAMS.explain, lg=E.legend;
+  const titles={
+    paradox_single_household:['単身世帯の逆説 ― 「平均超」の基準が平均を下回る','單身住戶的悖論 ― 「高於平均」的基準卻低於平均','The single-household paradox — an "above average" test landing below the average'],
+    intl_mean_median:['「平均」を基準にすることは国際標準か','以「平均」為基準是否符合國際標準','Is benchmarking on the mean an international standard?'],
+    household_intro:['世帯人数で基準額が変わる','基準金額按世帯人數而變','The bar changes with household size'],
+    overseas_dependents:['海外に住む扶養親族','居於海外的受扶養親族','Dependants living abroad'],
+    shikakugai_exclusion:['資格外活動による収入は合算しない','資格外活動所得不予合算','Income under 資格外活動 is not counted'],
+    five_plus:['5人以上の加算','5人或以上的加算','The increment from five people'],
+    pension_consequence:['世帯人数は年金基準も動かす','世帯人數同時牽動年金基準','Household size moves the pension bar too'],
+    pension_no_mangaku:['厚生年金に「満額」はない','厚生年金並無「滿額」','There is no full amount in the Employees\' Pension'],
+    retirement_reality:['何歳まで働けるかで大きく変わる','可工作至幾歲影響甚大','How long you can work matters greatly'],
+    new_kokueki:['国益要件に加わる考慮事項','國益要件新增的考慮事項','New factors in the national-interest test'],
+    exception_note:['独立生計要件の例外','獨立生計要件的例外','The exception to the independent-livelihood test']
+  };
+  const stLabel=st=>st==='verified'?L(lg.verified_ja,lg.verified_zh,lg.verified_en)
+    :st==='assumed'?L(lg.assumed_ja,lg.assumed_zh,lg.assumed_en)
+    :st==='interpretation'?L('現時点の解釈','現階段的解讀','an interpretation')
+    :st==='mixed'?L('規律は一次資料で確認・金額は未公表','規律已核對一次資料・金額未公布','rule verified, figures unpublished')
+    :st==='open_question'?L('案が答えていない論点','草案未予回答的爭點','the draft does not resolve this')
+    :L(lg.reported_ja,lg.reported_zh,lg.reported_en);
+  document.getElementById('ex-lead').textContent=L(
+    '各項目は、2026年8月4日公表の改定案（一次資料）で確認できたもの、規律は確認できるが金額が未公表のもの、案が答えていない論点、筆者の仮定、現時点の解釈に区別して示しています。',
+    '各項目已區分為：已依2026年8月4日公布的修訂草案（一次資料）核實者、規律可核實但金額未公布者、草案未予回答的爭點、筆者的假設，以及現階段的解讀。',
+    'Each item is marked to distinguish what is verified against the draft published on 4 August 2026, where the rule is verified but the figures remain unpublished, what the draft does not resolve, the author\'s assumptions, and interpretations.');
+  document.getElementById('explain-body').innerHTML=E.sections.map(sec=>{
+    const t=titles[sec.id]||[sec.id,sec.id,sec.id];
+    return `<div class="explain-sec ${esc(sec.status)}">`+
+      `<h3>${esc(L(t[0],t[1],t[2]))}<span class="st ${esc(sec.status)}">${esc(stLabel(sec.status))}</span></h3>`+
+      `<p>${esc(L(sec.ja,sec.zh,sec.en))}</p></div>`;
+  }).join('');
+}
+
 function renderSources(){
   const pol=PARAMS.policy;
   let items=[];
+  // ---- PRIMARY: the draft this version is built on (2026-08-04) ----
+  const pc=pol.pubcomm;
+  if(pc){
+    items.push(srcRow(
+      L('永住許可に関するガイドライン改定案（本体・13頁）','永住許可相關指引修訂草案（本文・13頁）','Draft revised guideline on permanent residence (13 pp.)'),
+      L('出入国在留管理庁／e-Gov 意見公募 案件'+pc.case_no,'出入國在留管理廳／e-Gov 意見公募 案件'+pc.case_no,'Immigration Services Agency / e-Gov consultation case '+pc.case_no),
+      pc.opened, pc.url, (pol.pension_household_rule||{}).quote_ja||''));
+    items.push(srcRow(
+      L('同・概要（1頁）','同・概要（1頁）','Same draft — one-page summary'),
+      L('出入国在留管理庁','出入國在留管理廳','Immigration Services Agency'),
+      pc.opened, pc.url, (pol.language_requirement||{}).gaiyo_ja||''));
+    items.push(srcRow(
+      L('補填資産（年金の不足を金融資産で補う規定）','補填資產（以金融資產補足年金不足的規定）','Offsetting financial assets for a pension shortfall'),
+      L('同 第2の4（3）','同 第2之4（3）','ibid., 2-4(3)'), pc.opened, '', (pol.assets_offset||{}).quote_ja||''));
+    items.push(srcRow(
+      L('適用時期','適用時期','Application timing'),
+      L('同 第6','同 第6','ibid., section 6'), pc.opened, '', (pol.application_timing||{}).quote_ja||''));
+    items.push(srcRow(
+      L('原則10年在留の特例（配偶者：婚姻5年・在留3年）','一般10年在留的特例（配偶：婚姻5年・在留3年）','Spouse fast-track (5 years married, 3 years resident)'),
+      L('同 第3の1','同 第3之1','ibid., 3-1'), pc.opened, '', (pol.spouse_exception||{}).quote_ja||''));
+    if(pc.case_no_2) items.push(srcRow(
+      L(pc.title_2_ja,pc.title_2_zh,pc.title_2_en),
+      L('出入国在留管理庁／e-Gov 案件'+pc.case_no_2,'出入國在留管理廳／e-Gov 案件'+pc.case_no_2,'Immigration Services Agency / e-Gov case '+pc.case_no_2),
+      pc.opened, pc.url_2, ''));
+  }
+  const ky=pol.kyodo_20260804;
+  if(ky) items.push(srcRow(ky.title,ky.outlet,ky.date,ky.url,ky.quote));
+  const nk=pol.nikkei_20260804;
+  if(nk) items.push(srcRow(nk.title,nk.outlet,nk.date,nk.url,nk.quote));
+  const t16=PARAMS.nta_table16;
+  if(t16) items.push(srcRow(t16.title,t16.publisher,t16.column,t16.url,t16.check_ja));
   items.push(srcRow(pol.yomiuri.title,L('読売新聞','讀賣新聞','Yomiuri Shimbun'),pol.yomiuri.date,pol.yomiuri.url,pol.yomiuri.income_quote));
   items.push(srcRow(pol.asahi.title,L('朝日新聞','朝日新聞','Asahi Shimbun'),pol.asahi.date,pol.asahi.url,pol.asahi.pension_quote));
+  // v2 (household-size criteria) — the article this version is built on, both editions
+  const ah=pol.asahi_household;
+  if(ah){
+    items.push(srcRow(
+      ah.title+L('（デジタル版）','（數碼版）',' (digital edition)'),
+      L('朝日新聞デジタル　'+ah.byline,'朝日新聞數碼版　'+ah.byline,'Asahi Shimbun Digital, '+ah.byline),
+      ah.date, ah.url, ah.household_quote));
+    items.push(srcRow(
+      ah.title_print+L('（印刷版）','（印刷版）',' (print edition)'),
+      L('朝日新聞 朝刊 ３総合 3面','朝日新聞 朝刊 ３總合 第3版','Asahi Shimbun, morning edition, p.3'),
+      ah.date_print, '', ah.overseas_quote));
+    items.push(srcRow(
+      L('同上：資格外活動による収入の取扱い','同上：資格外活動所得的處理','Same article: treatment of 資格外活動 income'),
+      '', '', '', ah.shikakugai_quote));
+    items.push(srcRow(
+      L('同上：5人以上の加算','同上：5人或以上的加算','Same article: the increment from five people'),
+      '', '', '', ah.fiveplus_quote));
+    items.push(srcRow(
+      L('同上：適用時期（デジタル版のみの記述）','同上：適用時期（僅見於數碼版）','Same article: timing (digital edition only)'),
+      '', '', '', ah.retro_quote));
+    items.push(srcRow(
+      L('同上：国益要件の考慮事項','同上：國益要件的考慮事項','Same article: national-interest factors'),
+      '', '', '', ah.kokueki_quote));
+    items.push(srcRow(
+      L('同上：独立生計要件の例外','同上：獨立生計要件的例外','Same article: exception to the independent-livelihood test'),
+      '', '', '', ah.exception_quote));
+  }
+  // primary sources added for the v2 household analysis
+  const hh=PARAMS.household;
+  hh.scales.filter(x=>x.kind==='published').forEach(x=>{
+    items.push(srcRow(L(x.label_ja,x.label_zh,x.label_en),x.publisher,x.year,x.url,x.quote));
+  });
+  const rd=hh.retirement.distribution;
+  items.push(srcRow(rd.title,rd.publisher,rd.published,rd.url,rd.quote));
+  items.push(srcRow(
+    L('高年齢者等の雇用の安定等に関する法律（定年年齢・雇用確保措置）','高年齡者等僱用安定等相關法律（退休年齡・僱用確保措置）','Act on Stabilization of Employment of Elderly Persons (retirement age; employment-securing measures)'),
+    L('e-Gov 法令検索','e-Gov 法令檢索','e-Gov'),'',hh.retirement.law_url,
+    hh.retirement.law.map(a=>a.article+'「'+a.quote+'」').join('　')));
   items.push(srcRow(pol.kyodo.title,L('共同通信（時事通信社配信）','共同通信社（時事通信社轉載）','Kyodo News (via Jiji)'),pol.kyodo.date,pol.kyodo.url,pol.kyodo.quote));
   items.push(srcRow(pol.current_guideline.title,L('法務省出入国在留管理庁','日本法務省出入國在留管理廳','Immigration Services Agency, MOJ'),'',pol.current_guideline.url,''));
   PARAMS.benchmarks.forEach(b=>{
@@ -943,6 +1791,173 @@ function renderFooterDate(){
 
 /* Citation block. The DOI is minted on deposit; until then meta.doi_concept is null and the
    reference falls back to the canonical URL. Never render a placeholder DOI. */
+/* Two tables that answer "how much higher is this?" in one look:
+   (A) the three most recent generations of the guideline side by side, and
+   (B) the drafted income bar against what Japanese households and wage earners actually earn.
+   Both read from params so the figures cannot drift from their sources. */
+/* Where this tool came from and what it is built on — stated plainly so a reader can judge
+   the provenance before trusting a number. Collapsed by default to keep the header light. */
+function renderBackground(){
+  document.getElementById('bg-h').textContent=L(
+    'このツールについて（作成の経緯と根拠資料）',
+    '關於本工具（製作經過與依據資料）',
+    'About this tool — how it came about and what it is built on');
+  document.getElementById('bg-body').textContent=L(
+    '2026年7月24〜25日の各紙報道で、永住許可の独立生計要件に「日本人世帯の平均を上回る年収」と「厚生年金30年加入相当の年金見込額」が導入されると伝えられたことを受け、報道内容を数値で確かめるために作りました。当初は報道のみが根拠でしたが、2026年8月4日に出入国在留管理庁が改定案の全文（13頁）をe-Govの意見公募（案件番号315000140、締切2026年9月4日）で公表したため、現在は一次資料に基づいて計算しています。年収水準の具体的な金額は案にも示されていないため、国民生活基礎調査の世帯人員別平均所得を代入しています。年金の判定単位、補填資産の金額など案で数値が示されていない点は、推測せずその旨を明示しています。すべての数値は出典付きで、計算式と限界は「計算モデル」の項に記載しています。作成者は行政書士でも弁護士でもなく、本ツールは法的助言ではありません。',
+    '2026年7月24至25日各報報道指出，永住許可的獨立生計要件將引入「超過日本人世帯平均的年收」及「相當於厚生年金加入30年的年金見込額」。本工具最初是為以數字核實報道內容而製作。當時僅以報道為依據，其後入管庁於2026年8月4日在e-Gov意見公募（案件編號315000140，截止2026年9月4日）公布修訂草案全文（13頁），故現時已改以一次資料計算。由於草案亦未列出年收水準的具體金額，本工具代入國民生活基礎調查的世帯人員別平均所得。凡草案未列數值者（如年金的判定單位、補填資產金額）均明確標示，不作臆測。所有數字均附出處，算式與限制載於「計算模型」一節。製作者並非行政書士或律師，本工具不構成法律意見。',
+    'Japanese newspapers reported on 24–25 July 2026 that the self-sufficiency test for permanent residency would acquire two new elements: household income above the Japanese household average, and a projected pension equal to 30 years of Employees\' Pension coverage. This tool began as a way to check those reports against actual numbers. It initially rested on press reporting alone; since 4 August 2026, when the Immigration Services Agency published the full 13-page draft through the e-Gov consultation (case 315000140, closing 4 September 2026), the calculations run on the primary text. The draft still publishes no figures for the income threshold, so the tool substitutes the household-size averages from the Comprehensive Survey of Living Conditions. Where the draft gives no number — the pension unit of assessment, the offsetting-asset thresholds — that is stated rather than guessed. Every figure carries its source, and the formulas and limitations are set out under "Calculation model". The author is neither an immigration lawyer nor a licensed practitioner, and this is not legal advice.');
+}
+
+/* One standard for every row: the share of year-round wage earners whose salary exceeds a given
+   amount, from 国税庁 第16表 (令和6年分, n=51,366千人) — the same table and denominator that already
+   produced the 8.6% figure for 9,000,000. Within the bracket containing the amount the count is
+   apportioned linearly, which is an assumption and is labelled as such wherever it is used. */
+function shareAbove(x){
+  const T=PARAMS.nta_table16; if(!T) return null;
+  let above=0, interpolated=false;
+  T.brackets.forEach(b=>{
+    const lo=b.from, hi=(b.to==null?Infinity:b.to);
+    if(lo>=x){ above+=b.thousands; return; }
+    if(hi>x && isFinite(hi)){ above += b.thousands*(hi-x)/(hi-lo); interpolated=true; }
+  });
+  return {pct: above/T.total_published*100, interpolated:interpolated};
+}
+
+/* Quick access to the consultation this tool is about. Self-expiring: once the deadline passes
+   the box disappears rather than inviting submissions that can no longer be made. */
+function renderPcBox(){
+  const pc=PARAMS.policy.pubcomm, box=document.getElementById('pc-box');
+  if(!box) return;
+  if(!pc||!pc.active){ box.hidden=true; return; }
+  const end=new Date(pc.deadline), now=new Date();
+  if(!(now<end)){ box.hidden=true; return; }          // closed — say nothing rather than mislead
+  const days=Math.ceil((end-now)/86400000);
+  box.hidden=false;
+  document.getElementById('pc-box-h').textContent=
+    L('この改定案は意見公募中です ― 誰でも意見を出せます',
+      '本修訂草案正在徵集意見 ― 任何人均可提交',
+      'This draft is open for public comment — anyone may submit');
+  document.getElementById('pc-box-body').innerHTML=
+    L('本ツールが試算している「永住許可に関するガイドライン改定案」について、出入国在留管理庁が意見公募手続を実施しています。締切は<b>'+esc(pc.deadline_label_ja)+'</b>。日本に住んでいるかどうか、国籍を問わず提出できます。',
+      '出入國在留管理廳正就本工具所試算的「永住許可相關指引修訂草案」進行意見公募。截止時間為<b>'+esc(pc.deadline_label_zh)+'</b>。不論是否居於日本、不論國籍，均可提交。',
+      'The Immigration Services Agency is consulting on the draft guideline this tool models. The deadline is <b>'+esc(pc.deadline_label_en)+'</b>. Anyone may submit, regardless of nationality or residence.')
+    +'<span class="days">'+esc(L('あと'+days+'日','尚餘'+days+'日',days+' day'+(days===1?'':'s')+' left'))+'</span>';
+  document.getElementById('pc-box-links').innerHTML=
+    '<a href="'+esc(pc.url)+'" target="_blank" rel="noopener">'+
+    esc(L('① 永住許可ガイドライン改定案（案件 '+pc.case_no+'）','① 永住許可指引修訂草案（案件 '+pc.case_no+'）','① the guideline draft (case '+pc.case_no+')'))+'</a>'+
+    (pc.case_no_2?' 　<a href="'+esc(pc.url_2)+'" target="_blank" rel="noopener">'+
+      esc(L('② '+pc.title_2_ja+'（案件 '+pc.case_no_2+'）','② '+pc.title_2_zh+'（案件 '+pc.case_no_2+'）','② '+pc.title_2_en+' (case '+pc.case_no_2+')'))+'</a>':'');
+}
+
+function renderCompare(){
+  const G=PARAMS.guideline_generations, HB=PARAMS.household;
+  document.getElementById('cmp-lead').textContent=L(
+    '改定案は、これまで定性的な一文だった独立生計要件に、初めて数値基準を持ち込みます。下の2つの表は、①現行のガイドラインと改定案で何がどう変わるか、②その新しい年収水準が日本の実勢とどれだけ離れているか、を並べたものです。',
+    '修訂草案首次為過往僅屬定性描述的獨立生計要件引入數值基準。以下兩表分別列出：①現行指引與草案之別，②新的年收水準與日本實際收入的距離。',
+    'The draft puts a numeric threshold into a self-sufficiency test that until now was one qualitative sentence. The two tables below show what the draft changes against the guideline in force, and how far the new income bar sits from what people in Japan actually earn.');
+  document.getElementById('cmp-h-a').textContent=L('① 現行と改定案の比較','① 現行與草案比較','① The current guideline against the draft');
+  document.getElementById('cmp-h-b').textContent=L('② 新しい年収水準と「普通の日本」との距離','② 新年收水準與「普通日本」的距離','② The new income bar against ordinary Japan');
+
+  // ---- (A) the guideline in force against the draft ----
+  const gl=k=>L(G[k].label_ja,G[k].label_zh,G[k].label_en);
+  /* Two columns only: what is in force now against what is proposed. The 令和6年11月 generation
+     changed nothing substantive (see the note below), so carrying it as a third column pushed the
+     decisive column off-screen for no analytical gain. Its text stays in params and the archive. */
+  let a='<thead><tr><th>'+esc(L('項目','項目','Item'))+'</th><th>'+esc(gl('g2'))+
+    '</th><th class="cmp-new">'+esc(gl('g3'))+'</th></tr></thead><tbody>';
+  G.rows.forEach(r=>{
+    // 同左 only makes sense next to the column it referred to; resolve it against g1
+    // 同左 referred to a column that is no longer shown, so resolve it against g1 first
+    const curJa = /^同左/.test(r.g2) ? r.g1 + (r.g2.length>2 ? '（'+r.g2.replace(/^同左[（(]?/,'').replace(/[）)]$/,'')+'）' : '') : r.g2;
+    const cur = L(curJa, r.g2_zh||curJa, r.g2_en||curJa);
+    const nxt = L(r.g3,  r.g3_zh||r.g3,  r.g3_en||r.g3);
+    a+='<tr'+(r.changed?' class="cmp-chg"':'')+'><th scope="row">'+esc(L(r.item_ja,r.item_zh,r.item_en))+'</th>'+
+       '<td>'+esc(cur)+'</td><td class="cmp-new">'+esc(nxt)+'</td></tr>';
+  });
+  document.getElementById('cmp-gen').innerHTML=a+'</tbody>';
+  const nchg=G.rows.filter(r=>r.changed).length;
+  const tn=document.getElementById('cmp-gen-trans');
+  if(tn) tn.textContent=L(G.translation_note_ja,G.translation_note_zh,G.translation_note_en);
+  document.getElementById('cmp-gen-note').textContent=L(
+    '網掛けの'+nchg+'行が改定案で変わる項目です。表は現行と改定案の二つに絞っています。ひとつ前の令和6年11月18日改訂と現行との差は、在留期間について「上陸許可基準等への適合」を加えた点と、在留期間「3年」を最長扱いする経過措置（令和9年3月31日まで）、および懲役刑から拘禁刑への用語変更にとどまり、年収・年金・日本語などの要件の水準は一切動いていません。水準が動くのは改定案が初めてです。令和6年版の条文は本ツールのデータと検証用アーカイブに保存しています。',
+    '有底色的'+nchg+'行為草案改變的項目。本表僅列現行與草案兩者。前一版令和6年11月18日修訂與現行之差異，僅在於在留期間新增「須符合上陸許可基準等」、將在留期間「3年」視為最長的過渡措施（至令和9年3月31日），以及由懲役刑改稱拘禁刑的用語調整，年收、年金、日語等要件水準完全未變。水準出現變動，草案是首次。令和6年版條文已保存於本工具的資料與驗證用存檔。',
+    'The '+nchg+' shaded rows are what the draft changes. The table shows only what is in force against what is proposed. The preceding generation (revised 18 November 2024) differs from the current text only in adding conformity with landing-permission criteria to the period-of-stay condition, a transitional rule treating a 3-year period as the longest until 31 March 2027, and a terminology change from 懲役刑 to 拘禁刑. No requirement level — income, pension, language — moved at all. The draft is the first time one does. The 2024 text is retained in this tool\'s data and in the verification archive.');
+
+  // ---- (B) the bar against actual Japanese incomes ----
+  // Use the same scale the calculator uses, or the table will contradict gate 1.
+  const scDef=HB.scales[0], scRaw=HB.scales.find(x=>x.id==='t036');
+  const barDef=n=>hhBar(n,scDef), barRaw=n=>hhBar(n,scRaw);
+  const bm=HB.benchmarks_for_comparison||[];
+  const med=(bm.find(b=>b.id==='median_household')||{}).value;
+  const sal=(bm.find(b=>b.id==='salaried_avg')||{}).value;
+  const top=(bm.find(b=>b.id==='top_8_6')||{}).value;
+  // Say in one sentence what the 9M line IS, before any cell refers to it.
+  document.getElementById('cmp-wall').innerHTML=L(
+    '<b>基準の物差しは「平均」であって「中央値」ではありません。</b>ガイドライン改定案は「日本人世帯の<b>平均</b>収入を上回る水準」を求めます。所得の分布は高所得側に長く尾を引くため平均は中央値より高く、国民生活基礎調査では<b>全世帯の61.5%が平均以下</b>です。つまり「平均以上」を求めた時点で、すでに世帯の過半数が届かない水準になります。下の「必要な世帯年収」は、第036表の世帯人員別の<b>平均所得そのもの</b>です。<br>'
+    +'<b>「900万円の壁」とは：</b>給与所得者5,136.6万人のうち年収900万円を超えるのは441.1万人＝<b>8.6%</b>だけです（国税庁）。必要額がこの線を越える世帯人数では、申請者は日本の給与所得者のおおむね<b>上位1割</b>の収入を、単年ではなく継続して維持しなければなりません。',
+    '<b>基準的量尺是「平均」而非「中位數」。</b>修訂草案要求「超過日本人世帯<b>平均</b>收入的水準」。由於所得分布向高收入端拖尾，平均高於中位數；據國民生活基礎調查，<b>全國61.5%住戶低於平均</b>。一旦要求「高於平均」，已是過半數住戶無法達到的水準。下表「所需世帯年收」即為第036表按世帯人數的<b>平均所得本身</b>。<br>'
+    +'<b>「900萬日圓之牆」是指：</b>全國5,136.6萬名受薪者中，年收超過900萬日圓者僅441.1萬人＝<b>8.6%</b>（國稅廳）。當所需金額越過此線，申請人便須持續維持大致相當於日本受薪者<b>前一成</b>的收入。',
+    '<b>The yardstick is the mean, not the median.</b> The draft requires income above the <b>average</b> Japanese household. Income distributions have a long upper tail, so the mean sits above the median: in the Comprehensive Survey of Living Conditions, <b>61.5% of households fall below the mean</b>. Requiring "above average" therefore already sets a level most households do not reach. The "required" column below <b>is</b> the Table 036 mean for that household size.<br>'
+    +'<b>What the "9M line" means:</b> of 51.366 million wage earners, only 4.411 million — <b>8.6%</b> — earn above 9,000,000 yen (National Tax Agency). Where the requirement crosses this line, an applicant must hold roughly a <b>top-decile</b> income, continuously rather than in a single year.');
+
+  let b='<thead><tr><th>'+esc(L('世帯人数','世帯人數','Household size'))+'</th><th>'+
+    esc(L('必要な世帯年収 ＝ その人数の平均所得','所需世帯年收 ＝ 該人數的平均所得','Required = the mean for that size'))+'</th><th>'+
+    esc(L('中央値（ふつうの世帯）の何倍か','是中位數（普通住戶）的幾倍','× the median household'))+'</th><th>'+
+    esc(L('ふつうの会社員の何倍か','是普通受薪者的幾倍','× a typical wage earner'))+'</th><th>'+
+    esc(L('この額を超える給与所得者の割合','超過此額的受薪者比例','share of wage earners above this'))+'</th></tr></thead><tbody>';
+  for(let n=1;n<=6;n++){
+    const v=barDef(n); if(!v) continue;
+    const raw=barRaw(n), floored=(raw<v);
+    const over=v>top;
+    // Plain-language verdict, so no reader has to infer what "above" implies.
+    /* Say how many people actually reach the level. Two distribution points are published:
+       61.5% of households sit below the all-household mean (so 38.5% reach it), and 8.6% of wage
+       earners exceed 9,000,000. Between those points only a bound can be stated honestly, so a
+       bound is what is shown — never an interpolated percentage. */
+    const sh = shareAbove(v);
+    const pct = sh ? (sh.pct<1 ? sh.pct.toFixed(2) : sh.pct.toFixed(1)) : null;
+    const approx = sh && sh.interpolated;
+    const verdict = pct===null ? '—' : L(
+      '給与所得者の' + (approx?'約':'') + pct + '%',
+      '受薪者的' + (approx?'約':'') + pct + '%',
+      (approx?'about ':'') + pct + '% of wage earners');
+    const cls = !sh ? '' : (sh.pct<10 ? 'cmp-hard' : (sh.pct<33 ? 'cmp-mid' : 'cmp-easy'));
+    b+='<tr><th scope="row">'+n+(n===6?'+':'')+'</th>'+
+       '<td class="num"><b>'+fmtYen(v)+'</b>'+(floored
+          ? '<div class="raw-alt">'+esc(L('人数別の値なら '+fmtYen(raw),'按人數數值為 '+fmtYen(raw),'per-size value: '+fmtYen(raw)))+'</div>'
+          : '')+'</td>'+
+       '<td class="num">'+(med?(v/med).toFixed(2)+'×':'—')+'</td>'+
+       '<td class="num">'+(sal?(v/sal).toFixed(2)+'×':'—')+'</td>'+
+       '<td class="'+cls+'">'+esc(verdict)+'</td></tr>';
+  }
+  b+='</tbody><tfoot>';
+  bm.forEach(x=>{ b+='<tr class="cmp-ref'+(x.id==='mean_household'?' cmp-yard':'')+'"><th scope="row">'+
+     esc(L(x.label_ja,x.label_ja,x.label_en))+'</th><td class="num">'+
+     (x.value==null ? esc(x.display||'—') : fmtYen(x.value))+
+     '</td><td colspan="3" class="cmp-src">'+esc(x.src)+'</td></tr>'; });
+  b+='</tfoot>';
+  document.getElementById('cmp-ord').innerHTML=b;
+
+  // colour legend — never leave a colour unexplained
+  document.getElementById('cmp-legend').innerHTML=
+    '<span class="key cmp-easy">'+esc(L('33%以上','33%以上','33% or more'))+'</span>'+
+    '<span class="key cmp-mid">'+esc(L('10〜33%','10〜33%','10-33%'))+'</span>'+
+    '<span class="key cmp-hard">'+esc(L('10%未満','10%未滿','under 10%'))+'</span>'+
+    '<span class="key-note">'+esc(L('⚠ 割合は<b>全世帯</b>または<b>給与所得者全体</b>に対する比率であり、<b>その世帯人数の中での割合ではありません</b>。単身世帯の平均は318.3万円ですから、単身世帯のうち575.2万円に届く割合は38.5%よりはるかに低いはずですが、世帯人数別の所得分布は本ツールの出典には公表がなく、推測しません。同様に1,000万円超・1,500万円超の割合も未検証のため示していません。色が濃いほど、求められる収入は日本の実勢から離れています。割合は公表値です ― 全世帯の61.5%が全世帯平均以下（国民生活基礎調査）、給与所得者の8.6%が900万円超（国税庁）。両者の間は上限のみを示し、按分した数値は出しません。',
+      '⚠ 百分比為<b>全體住戶</b>或<b>全體受薪者</b>的比率，<b>並非該世帯人數之內的比例</b>。單身住戶平均為318.3萬，故單身住戶中達到575.2萬者應遠低於38.5%，惟本工具出處未公布按世帯人數的所得分布，故不作推測。超過1,000萬及1,500萬的比例亦未經核實，故不列出。顏色越深，所需收入距離日本實際水準越遠。百分比為公布值 ― 全體住戶61.5%低於全體平均（國民生活基礎調查）、受薪者8.6%超過900萬（國稅廳）。兩者之間僅示上限，不作內插推算。',
+      '⚠ The shares are proportions of <b>all households</b> or <b>all wage earners</b> — <b>not</b> proportions within that household size. The mean for one-person households is 3,183,000, so far fewer than 38.5% of one-person households reach 5,752,000; but our sources publish no income distribution by household size, and it is not guessed. Shares above 10M and 15M are likewise unverified and not shown. The darker the marker, the further the requirement sits from what people in Japan actually earn. The two percentages are published figures — 61.5% of households below the all-household mean (Comprehensive Survey of Living Conditions) and 8.6% of wage earners above 9,000,000 (National Tax Agency). Between them only a bound is stated, never an interpolated figure.'))
+    '<span class="key-note">'+esc(L(
+      '割合はすべて同一の基準です ― 国税庁「令和6年分 民間給与実態統計調査」第16表、1年を通じて勤務した給与所得者5,136.6万人に対する、その額を超える人の割合。「約」は、その額を含む給与階級の中で人数を按分した推計であることを示します（階級の幅は100万円、1,000万円超は500万円）。⚠ 比較の対象は個人の給与です。2人以上の世帯では複数の稼ぎ手で世帯年収に届く場合があるため、この割合は「1人でこの額を稼ぐ人がどれだけ少ないか」を示すものであり、その世帯人数の中での到達割合ではありません。',
+      '所有比例均採同一基準 ― 國稅廳「令和6年分民間給與實態統計調查」第16表，以全年在職受薪者5,136.6萬人為分母，計算超過該金額者的比例。「約」表示於涵蓋該金額的給與階級內按人數比例推算（階級幅度為100萬，超過1,000萬者為500萬）。⚠ 比較對象為個人薪資。2人以上住戶可由多名收入者合計達到世帯年收，故此比例僅顯示「單獨一人賺取該金額者何等稀少」，並非該世帯人數之內的達成比例。',
+      'All shares use one standard: National Tax Agency, FY2024 Private Salary Survey, Table 16 — the proportion of the 51.366 million year-round wage earners whose salary exceeds the amount. "About" marks figures apportioned linearly within the bracket containing the amount (brackets are 1,000,000 wide, or 5,000,000 above 10,000,000). \u26a0 The comparison is against INDIVIDUAL salaries. A household of two or more may reach the bar with several earners, so this share shows how rare it is for ONE person to earn that much — it is not the share of households of that size that qualify.'))+'</span>';
+
+
+  document.getElementById('cmp-ord-note').textContent=L(
+    '既定では、1人・2人世帯の基準額は全世帯平均の575.2万円です。これは世帯所得の中央値451.0万円、給与所得者の平均478.0万円のいずれをも上回ります。つまり単身の申請者であっても、日本の世帯の過半数・給与所得者の平均を超える収入を継続して求められることになります。人数別の値をそのまま用いる読み（1人318.3万円）を選べば単身者の基準は中央値を下回りますが、その額は全世帯平均を下回るため「日本人世帯の平均を上回る水準」という条文の文言と整合しません。この分岐は「読み方」の単身世帯の逆説で詳しく述べています。負担が最も重いのは扶養家族のいる世帯で、4人世帯の910.1万円は給与所得者の平均の約1.9倍、上位8.6%の線を超えます。年金基準はこれとは別に課され、不足分は補填資産で代替できます。',
+    '預設下，1人及2人住戶的基準額為全體住戶平均575.2萬日圓，高於世帯所得中位數451.0萬與受薪者平均478.0萬。即使是單身申請人，亦須持續維持超過日本過半數住戶及受薪者平均的收入。若選擇直接採用按人數數值的解讀（1人318.3萬），單身者的基準將低於中位數，但該金額低於全體住戶平均，與「超過日本人世帯平均的水準」的條文文義不符。此一分歧詳見「解讀」中的單身住戶悖論。負擔最重的是有受扶養家屬的住戶，4人世帯的910.1萬約為受薪者平均的1.9倍，並超過前8.6%的界線。年金基準另行課予，不足部分可以補填資產替代。',
+    'By default, one- and two-person households face 5,752,000 — the all-household mean — which exceeds both the median household (4,510,000) and the average wage earner (4,780,000). Even a single applicant must therefore hold, continuously, an income above most Japanese households and above the average wage earner. Choosing the unfloored per-size reading (3,183,000 for one person) puts a single applicant below the median, but that amount is itself below the all-household mean and so does not match the draft\'s wording of a level "above the average Japanese household". The two readings are set out under the single-household paradox in "How to read it". The heaviest burden falls on households with dependants: the 9,101,000 for four people is about 1.9 times the average wage earner and above the top-8.6% line. The pension test applies separately, and a shortfall may be met with offsetting assets.');
+}
+
 function renderCitation(){
   const m=PARAMS.meta;
   const year=(m.generated||'').slice(0,4);
@@ -961,25 +1976,44 @@ function renderCitation(){
 
 function renderFvLead(){
   document.getElementById('fv-lead').textContent =
-    L('年収は基準統計を国民生活基礎調査全世帯平均（'+fmtManSen(FASTVIEW.H_used)+'）に固定して試算しています。',
-      '以下試算將基準統計固定為國民生活基礎調查全體住戶平均（'+fmtManSen(FASTVIEW.H_used)+'）。',
-      'These estimates fix the benchmark to the all-household average of the Comprehensive Survey of Living Conditions ('+fmtManSen(FASTVIEW.H_used)+').');
+    L('上で選んでいる年収基準（'+fmtManSen(activeBar())+'）で試算しています。世帯人数を変えると表も変わります。',
+      '以上方選定的年收基準（'+fmtManSen(activeBar())+'）試算。變更世帯人數，表格亦會隨之改變。',
+      'These tables use the income bar currently selected above ('+fmtManSen(activeBar())+').');
 }
 
 function renderAll(){
+  populateHouseholdUI();
   populateBenchmarkSelect();
   renderFvLead();
   renderResults();
-  renderTableA();
+  renderMatrix();
+  renderOrdinary();
+  renderTableA();renderFastviewGateNote();
   renderTableB();
   renderRoutes();
   renderModel();
+  renderExplain();
   renderSources();
   renderTimingNote();
   renderFooterDate();
   renderCitation();
+  renderBackground();
+  renderPcBox();
+  renderCompare();
+  renderNav();
 }
 
+document.getElementById('calc-form').addEventListener('change',e=>{
+  if(e.target.id==='in-claim-age'){populateHouseholdUI();renderResults();renderMatrix();renderTableA();renderTableB();renderFastviewGateNote();renderOrdinary();return;}
+  if(e.target.id==='in-endage-preset'){const v=e.target.value;
+    if(v){document.getElementById('in-endage').value=v;}
+    populateHouseholdUI();renderResults();renderMatrix();renderTableA();renderTableB();renderOrdinary();return;}
+  if(e.target.id==='in-mode-hh'||e.target.id==='in-hh-scale'||e.target.id==='in-pension-unit'||e.target.id==='in-sp-mode'){populateHouseholdUI();renderOrdinary();}
+  renderResults();
+  renderMatrix();
+  renderTableA();
+  renderTableB();
+});
 document.getElementById('calc-form').addEventListener('input',e=>{
   document.getElementById('share-status').textContent='';
   if(e.target.id==='in-age-r'){document.getElementById('in-age').value=e.target.value;}
@@ -989,11 +2023,22 @@ document.getElementById('calc-form').addEventListener('input',e=>{
     document.getElementById('ycap-out-zh').textContent=e.target.value;
     document.getElementById('ycap-out-en').textContent=e.target.value;
   }
-  if(e.target.id==='in-benchmark'){renderResults();return;}
+  if(e.target.id==='in-mode-hh'||e.target.id==='in-hh-scale'){populateHouseholdUI();renderOrdinary();}
+  // every input path refreshes both the result panel and the matrix
   renderResults();
+  renderMatrix();
+  renderTableA();
+  renderTableB();
 });
 
 renderAll();
+watchNav();
+document.getElementById('mx-refresh').addEventListener('click',()=>{
+  renderResults(); renderMatrix();
+  const tb=document.getElementById('mx-table');
+  tb.style.transition='none'; tb.style.opacity='.35';
+  requestAnimationFrame(()=>{ tb.style.transition='opacity .35s'; tb.style.opacity='1'; });
+});
 })();
 </script>
 </body>
