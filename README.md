@@ -3,14 +3,16 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21650248.svg)](https://doi.org/10.5281/zenodo.21650248)
 
 
-An unofficial calculator for the **reported** 2026 tightening of Japan's permanent-residency
+An unofficial calculator for the **drafted** 2026 tightening of Japan's permanent-residency
 (永住許可) requirements. Trilingual — 日本語 / 繁體中文 / English — in a single self-contained HTML
 file: no build step, no dependencies, no external network requests.
 
 **Live:** <https://www.samyip.net/jp-pr-calculator/>
 
-> **This is not law.** It models how the Yomiuri Shimbun (25 July 2026), Asahi Shimbun
-> (24 July 2026) and Kyodo News reported a draft plan. No official guideline text has been
+> **This is not law.** It models the draft revised guideline published by the Immigration
+> Services Agency on 4 August 2026 (e-Gov consultation case 315000140, closing 4 September
+> 2026). The draft is a consultation document, not settled law, and its revision date is still
+> blank. Figures for the income level are not
 > published, and the government has not said which income statistic "the average Japanese
 > household" is meant to track. Treat every figure as a rough guide and consult an immigration
 > specialist about your own case.
@@ -107,9 +109,9 @@ repository is built without it, so a fork can be deployed as-is.
 
 ## Updating the parameters
 
-When the official guideline text is published (reported for 1 October 2026), the figures in the
+The draft publishes no monetary figures, so the income levels in the
 embedded `params-data` JSON block need to be refilled and the reference tables regenerated. Until
-then the tool deliberately presents *reported* values only.
+then the tool substitutes published statistics and labels every substitution.
 
 ## Licence
 
@@ -132,8 +134,8 @@ See [`CITATION.cff`](CITATION.cff). Concept DOI: [10.5281/zenodo.21650248](https
 which always resolves to the newest version, unless you specifically mean the draft-stage
 snapshot you are reading.
 
-> **If you cite this, cite what it is.** Version 1.0.0 models a *reported draft*. No official
-> guideline text existed when it was released; a revision was reported for 1 October 2026. A
+> **If you cite this, cite what it is.** Version 2.0.0 models the *published draft* of
+> 4 August 2026, read from the primary text. It is not the final guideline. A
 > version reflecting the official text will follow once that text is published.
 
 ## Author
